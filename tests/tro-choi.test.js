@@ -12,7 +12,11 @@ import {
   saveState,
   shuffle,
   sliceAt,
+  TRIAL_PER_DAY,
+  trialLeft,
   upsertClass,
+  useTrial,
+  vnDay,
   wheelAngle,
 } from "../public/tro-choi/logic.js";
 
@@ -176,5 +180,31 @@ describe("pinballPaths", () => {
     const { paths } = pinballPaths(10, 0, seeded(9));
     const kicks = paths.flat().filter((q) => q[2] === 3).length;
     expect(kicks).toBeGreaterThan(10);
+  });
+});
+
+describe("chơi thử khi chưa đăng nhập", () => {
+  const memory = () => {
+    const m = new Map();
+    return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  };
+  it("cho 3 lượt mỗi ngày, hết thì dừng, sang ngày mới (giờ Việt Nam) thì có lại", () => {
+    const s = memory();
+    const day = vnDay(Date.UTC(2026, 11, 8, 16, 59)); // 23:59 ngày 8/12 giờ VN
+    expect(day).toBe("2026-12-08");
+    expect(trialLeft(s, day)).toBe(TRIAL_PER_DAY);
+    expect(useTrial(s, day)).toBe(2);
+    expect(useTrial(s, day)).toBe(1);
+    expect(useTrial(s, day)).toBe(0);
+    expect(useTrial(s, day)).toBe(0);
+    expect(trialLeft(s, day)).toBe(0);
+    const next = vnDay(Date.UTC(2026, 11, 8, 17, 0)); // 00:00 ngày 9/12 giờ VN
+    expect(next).toBe("2026-12-09");
+    expect(trialLeft(s, next)).toBe(TRIAL_PER_DAY);
+  });
+  it("dữ liệu hỏng thì coi như chưa dùng lượt nào", () => {
+    const s = memory();
+    s.setItem("lopso.tro-choi.trial", "{hỏng");
+    expect(trialLeft(s, "2026-12-08")).toBe(TRIAL_PER_DAY);
   });
 });

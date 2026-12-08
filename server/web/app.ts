@@ -28,8 +28,9 @@ export interface WebConfig {
   publicUrl: string;
   google: GoogleConfig | null;
   ai: LocalAiConfig;
-  /** AI designs given on first sign-in. */
-  freeCredits: number;
+  /** Free AI uses per account each month (Vietnam time); unused ones do not
+   * carry over. Bought credits are spent after these. */
+  freeMonthly: number;
   sessionDays: number;
   /** Folder with the built editor (vite build output). */
   staticDir?: string;
@@ -77,7 +78,9 @@ const STUDIO = "/giao-vien";
 /** Where sign-in may send the user back to: the studio or a student app.
  * Only these plain paths, so the address can never lead off the site. */
 const returnPath = (next: string | null) =>
-  next && /^\/(giao-vien|hoc-sinh\/[a-z0-9-]+\/?)$/.test(next) ? next : STUDIO;
+  next && /^\/(giao-vien|tro-choi|hoc-sinh\/[a-z0-9-]+\/?)$/.test(next)
+    ? next
+    : STUDIO;
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -111,6 +114,11 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
   const origin = new URL(config.publicUrl).origin;
   const redirectUri = `${config.publicUrl}/auth/google/callback`;
   const busy = new Set<string>(); // users with an AI design running
+  /** This month in Vietnam time (UTC+7), e.g. "2026-12". */
+  const month = () => new Date(now() + 7 * 3_600_000).toISOString().slice(0, 7);
+  /** Free uses left this month plus bought credits. */
+  const usesLeft = (userId: string) =>
+    store.available(userId, month(), config.freeMonthly);
 
   // Light in-memory rate limiting (per process). Enough to blunt bursts such
   // as someone hammering sign-in or spamming payment-link creation on a small
@@ -387,12 +395,10 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
         transport,
         now(),
       );
-      const { user, created } = store.upsertUser({
+      const { user } = store.upsertUser({
         provider: "google",
         ...profile,
       });
-      if (created && config.freeCredits > 0)
-        store.addCredits(user.id, config.freeCredits, "welcome", user.id);
       const days = config.sessionDays;
       const token = store.createSession(user.id, days * 86_400_000);
       redirect(res, back, {
@@ -443,7 +449,7 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
   ) {
     const user = userOf(req);
     if (!user) return send(res, 401, { error: "AUTH_REQUIRED" });
-    if (store.balance(user.id) < 1)
+    if (usesLeft(user.id) < 1)
       return send(res, 402, { error: "AI_NO_CREDITS" });
     if (busy.has(user.id)) return send(res, 429, { error: "AI_ONE_AT_A_TIME" });
     busy.add(user.id);
@@ -470,9 +476,9 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
         ok: true,
         error: "",
       });
-      store.spendCredit(user.id, ref);
+      store.spendUse(user.id, ref, month(), config.freeMonthly);
       send(res, 200, plan, {
-        "X-Credits-Left": String(store.balance(user.id)),
+        "X-Credits-Left": String(usesLeft(user.id)),
       });
     } catch (error) {
       const code =
@@ -600,7 +606,9 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
             });
           return send(res, 200, {
             user: { name: user.name, email: user.email, picture: user.picture },
-            credits: store.balance(user.id),
+            credits: usesLeft(user.id),
+            freeLeft: store.freeLeft(user.id, month(), config.freeMonthly),
+            freeMonthly: config.freeMonthly,
             // Student-app content this account has bought, e.g. ENGLISH_A1.
             owns: store
               .paidPlans(user.id)
@@ -616,7 +624,7 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
             imageModel: "",
             hosted: true,
             signedIn: !!user,
-            credits: user ? store.balance(user.id) : 0,
+            credits: user ? usesLeft(user.id) : 0,
           });
         }
         if (method === "POST" && path === "/api/lesson-ai/studio/design") {

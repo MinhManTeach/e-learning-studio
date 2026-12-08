@@ -105,7 +105,7 @@ function setup(payos = true) {
       publicUrl: base,
       google: null,
       ai: {},
-      freeCredits: 10,
+      freeMonthly: 0,
       sessionDays: 30,
       payos: payos ? { clientId: "cid", apiKey: "key", checksumKey } : null,
     },

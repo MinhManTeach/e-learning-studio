@@ -16,7 +16,11 @@ import {
   saveState,
   shuffle,
   sliceAt,
+  TRIAL_PER_DAY,
+  trialLeft,
   upsertClass,
+  useTrial,
+  vnDay,
   wheelAngle,
 } from "./logic.js";
 
@@ -100,6 +104,72 @@ let state = loadState(store);
 let game = "wheel";
 let called = [];
 let busy = false;
+
+// ---------- Đăng nhập: chưa đăng nhập Google thì chỉ được chơi thử ----------
+// "signed": đã đăng nhập; "trial": chưa đăng nhập, mỗi ngày TRIAL_PER_DAY lượt
+// gọi; "open": máy chủ chưa bật đăng nhập Google (chạy thử trên máy) thì chơi tự do.
+let access = "trial";
+const LOGIN_URL = "/auth/google?next=%2Ftro-choi";
+const accessReady = fetch("/api/me", { credentials: "same-origin" })
+  .then(async (res) => {
+    if (res.ok) {
+      const me = await res.json();
+      access = "signed";
+      return me.user?.name ?? "";
+    }
+    const body = await res.json().catch(() => ({}));
+    if (
+      res.status === 401 &&
+      Array.isArray(body.providers) &&
+      !body.providers.length
+    )
+      access = "open";
+    return "";
+  })
+  .catch(() => "")
+  .then((name) => {
+    renderLogin(name);
+  });
+
+function renderLogin(name = "") {
+  const box = $("tc-login");
+  if (!box) return;
+  if (access === "open") {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  box.classList.toggle("signed", access === "signed");
+  const text = $("tc-login-text");
+  const link = $("tc-login-link");
+  if (access === "signed") {
+    text.textContent = name
+      ? `Đã đăng nhập: ${name}. Chơi không giới hạn.`
+      : "Đã đăng nhập. Chơi không giới hạn.";
+    link.hidden = true;
+    return;
+  }
+  const left = trialLeft(store, vnDay(Date.now()));
+  text.textContent = left
+    ? `Bạn đang chơi thử: còn ${left}/${TRIAL_PER_DAY} lượt gọi hôm nay. Đăng nhập Google để chơi không giới hạn.`
+    : "Đã hết lượt chơi thử hôm nay. Đăng nhập Google (miễn phí) để chơi tiếp.";
+  link.hidden = false;
+}
+
+/** Cho chơi tiếp không; chưa đăng nhập thì trừ một lượt chơi thử. */
+async function allowTurn() {
+  await accessReady;
+  if (access !== "trial") return true;
+  const day = vnDay(Date.now());
+  if (trialLeft(store, day) <= 0) {
+    renderLogin();
+    $("tc-login-dialog")?.showModal?.();
+    return false;
+  }
+  useTrial(store, day);
+  renderLogin();
+  return true;
+}
 
 // ---------- Âm thanh tự tạo ----------
 let audio = null;
@@ -219,6 +289,8 @@ async function go() {
   if (busy) return;
   const names = currentNames();
   if (names.length < 2) return openDialog(!state.classes.length);
+  if (!(await allowTurn())) return;
+  if (busy) return;
   hideResult();
   // Đưa cả sân chơi vào giữa màn hình (máy chiếu thường thấp, dễ bị khuất).
   if (!document.fullscreenElement)
@@ -1113,9 +1185,12 @@ document.addEventListener("fullscreenchange", () => {
     : "Toàn màn hình";
   if (game === "wheel" && currentNames().length >= 2) wheel.draw();
 });
+$("tc-login-close")?.addEventListener("click", () =>
+  $("tc-login-dialog").close(),
+);
 document.addEventListener("keydown", (e) => {
   if (e.code !== "Space" && e.key !== "Enter") return;
-  if ($("tc-dialog").open) return;
+  if ($("tc-dialog").open || $("tc-login-dialog")?.open) return;
   const t = e.target;
   if (
     t instanceof HTMLElement &&

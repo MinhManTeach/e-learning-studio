@@ -88,7 +88,7 @@ const config = (): WebConfig => ({
   publicUrl: base,
   google: { clientId: "client-1", clientSecret: "secret" },
   ai: { provider: "anthropic", apiKey: "sk-ant-test" },
-  freeCredits: 2,
+  freeMonthly: 2,
   sessionDays: 30,
   staticDir: dir,
   appsDir: apps,
@@ -180,7 +180,7 @@ const post = (
     body: JSON.stringify(body),
   });
 
-it("signs a teacher in with Google, with state, nonce and PKCE, and gives free credits once", async () => {
+it("signs a teacher in with Google, with state, nonce and PKCE, and shows this month's free uses", async () => {
   fresh();
   expect((await fetch(`${base}/api/me`)).status).toBe(401);
   const { to, back, session } = await signIn();
@@ -204,9 +204,11 @@ it("signs a teacher in with Google, with state, nonce and PKCE, and gives free c
       picture: "https://lh3.googleusercontent.com/a.png",
     },
     credits: 2,
+    freeLeft: 2,
+    freeMonthly: 2,
     owns: [],
   });
-  // Signing in again does not give the free credits again.
+  // Signing in again does not add more free uses.
   const again = await signIn();
   const me2 = await (
     await fetch(`${base}/api/me`, { headers: { cookie: again.session } })
@@ -317,6 +319,60 @@ it("needs a signed-in teacher from this site for AI, one design at a time", asyn
   );
   release();
   expect((await first).status).toBe(200);
+});
+
+it("gives the free uses again each month (Vietnam time) without carrying them over, then spends bought credits", async () => {
+  fresh();
+  const { session } = await signIn();
+  // 2026-12-31 16:59 UTC is still December in Vietnam (23:59).
+  let clock = Date.UTC(2026, 11, 31, 16, 59);
+  handler = createWebHandler(
+    { ...config(), freeMonthly: 1 },
+    {
+      store,
+      transport: googleFetch,
+      now: () => clock,
+      design: async () => ({ ok: true }),
+    },
+  );
+  const me = async () =>
+    (await fetch(`${base}/api/me`, { headers: { cookie: session } })).json();
+  expect(await me()).toMatchObject({ credits: 1, freeLeft: 1, freeMonthly: 1 });
+  const used = await post("/api/lesson-ai/studio/design", session);
+  expect(used.status).toBe(200);
+  expect(used.headers.get("x-credits-left")).toBe("0");
+  expect((await post("/api/lesson-ai/studio/design", session)).status).toBe(
+    402,
+  );
+  // One minute later it is 1 January in Vietnam: one free use again.
+  clock += 60_000;
+  expect(await me()).toMatchObject({ credits: 1, freeLeft: 1 });
+  // An unused month does not add up: still 1 two months later.
+  clock = Date.UTC(2027, 2, 15);
+  expect(await me()).toMatchObject({ credits: 1, freeLeft: 1 });
+  // Bought credits are kept for after the free use.
+  const userId = store.sessionUser(session.split("=")[1])!.id;
+  store.addCredits(userId, 5, "payment", "order-1");
+  expect(await me()).toMatchObject({ credits: 6, freeLeft: 1 });
+  await post("/api/lesson-ai/studio/design", session);
+  expect(await me()).toMatchObject({ credits: 5, freeLeft: 0 });
+  expect(store.balance(userId)).toBe(5);
+  await post("/api/lesson-ai/studio/design", session);
+  expect(store.balance(userId)).toBe(4);
+});
+
+it("sends the teacher back to the name game after signing in from it", async () => {
+  fresh();
+  const start = await fetch(`${base}/auth/google?next=%2Ftro-choi`, {
+    redirect: "manual",
+  });
+  const to = new URL(start.headers.get("location")!);
+  lastNonce = to.searchParams.get("nonce")!;
+  const back = await fetch(
+    `${base}/auth/google/callback?code=good-code&state=${to.searchParams.get("state")}`,
+    { redirect: "manual", headers: { cookie: cookieOf(start, "gv_login") } },
+  );
+  expect(back.headers.get("location")).toBe("/tro-choi");
 });
 
 it("tells the editor it is hosted, whether the teacher is signed in and how many credits are left", async () => {

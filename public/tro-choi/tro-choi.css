@@ -1224,3 +1224,29 @@
     animation: none;
   }
 }
+
+/* Đăng nhập / chơi thử */
+.tc-login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff4d6;
+  color: #6b4b00;
+  font-weight: 700;
+}
+.tc-login[hidden] {
+  display: none;
+}
+.tc-login.signed {
+  background: #e3f4ea;
+  color: #1d5b3f;
+}
+.tc-login a.tc-btn,
+.tc-dialog a.tc-btn {
+  text-decoration: none;
+}

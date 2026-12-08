@@ -259,6 +259,45 @@ export class Store {
     });
   }
 
+  /**
+   * Free AI uses left this month. They are not credits: an unused one does
+   * not carry over, so each month starts again at `perMonth`. Each use is a
+   * ledger row with delta 0 (reason "free-month", ref "<user>:<month>:<n>").
+   */
+  freeLeft(userId: string, month: string, perMonth: number): number {
+    const r = this.db
+      .prepare(
+        "select count(*) as used from credit_ledger where user_id = ? and reason = 'free-month' and ref like ?",
+      )
+      .get(userId, `${userId}:${month}:%`) as Row;
+    return Math.max(0, perMonth - Number(r.used));
+  }
+  /** Free uses left this month plus bought credits. */
+  available(userId: string, month: string, perMonth: number): number {
+    return this.freeLeft(userId, month, perMonth) + this.balance(userId);
+  }
+  /**
+   * Spends this month's free use first, then a bought credit, atomically.
+   * Returns which was spent, or false when nothing is left.
+   */
+  spendUse(
+    userId: string,
+    ref: string,
+    month: string,
+    perMonth: number,
+  ): "free" | "paid" | false {
+    return this.tx(() => {
+      const left = this.freeLeft(userId, month, perMonth);
+      if (left > 0) {
+        const n = perMonth - left;
+        this.addCredits(userId, 0, "free-month", `${userId}:${month}:${n}`);
+        return "free" as const;
+      }
+      if (this.balance(userId) < 1) return false;
+      return this.addCredits(userId, -1, "ai", ref) ? ("paid" as const) : false;
+    });
+  }
+
   recordAiCall(c: AiCallRecord): string {
     const id = randomUUID();
     this.db
