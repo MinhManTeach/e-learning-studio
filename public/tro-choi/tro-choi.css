@@ -321,10 +321,11 @@
   border-radius: 12px;
   aspect-ratio: 16 / 10;
 }
-.tc-thumb svg {
+.tc-thumb img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 .tc-games strong,
 .tc-games small {
@@ -636,13 +637,10 @@
   font-weight: 800;
 }
 .tc-card-back {
-  border: 3px solid #ffffffb3;
-  background:
-    radial-gradient(circle at 50% 50%, #ffffff2e 0 34%, transparent 35%),
-    var(--c);
-  color: #fff;
-  font-size: clamp(20px, 3vw, 38px);
-  text-shadow: 0 2px 0 #0003;
+  /* Số thẻ màu xanh đậm nằm giữa ngôi sao vàng của hình mặt sau. */
+  background: url("/tro-choi/img/card-back.webp") center / 100% 100% no-repeat;
+  color: #1f2a44;
+  font-size: clamp(18px, 2.6vw, 34px);
   box-shadow: 0 5px 0 #0004;
 }
 .tc-card-face {
@@ -710,11 +708,11 @@
 .tc-runner {
   --p: 0;
   position: absolute;
-  left: calc(30% + var(--p) * (70% - 92px));
+  left: calc(30% + var(--p) * (70% - 110px));
   z-index: 2;
-  font-size: clamp(26px, calc(300px / var(--lanes)), 44px);
-  line-height: 1;
-  transform: scaleX(-1);
+  display: block;
+  height: 92%;
+  width: auto;
   filter: drop-shadow(0 3px 2px #0005);
 }
 .tc-runner.win {
@@ -722,7 +720,7 @@
 }
 @keyframes tc-jump {
   50% {
-    transform: scaleX(-1) translateY(-14px);
+    transform: translateY(-14px);
   }
 }
 .tc-race-note {
@@ -962,56 +960,38 @@
   font: inherit;
   cursor: pointer;
 }
-.tc-roof {
+.tc-house img {
+  display: block;
   width: 100%;
-  height: 0;
-  padding-bottom: 34%;
-  background: var(--c);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  filter: brightness(0.9);
+  height: auto;
+  filter: drop-shadow(0 4px 0 #0003);
+  transition:
+    filter 0.15s,
+    transform 0.15s;
 }
-.tc-house-body {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6%;
-  width: 84%;
-  aspect-ratio: 5 / 4;
-  padding: 10% 10% 0;
-  border-radius: 0 0 6px 6px;
-  background: #fff6e4;
-  box-shadow: 0 5px 0 #0003;
+.tc-house.lit img {
+  filter: drop-shadow(0 0 10px #ffe066) drop-shadow(0 0 4px #ffe066);
+  transform: scale(1.06);
 }
-.tc-window {
-  height: 0;
-  padding-bottom: 80%;
-  border: 3px solid #8a5a2b;
-  border-radius: 4px;
-  background: #9fd3f5;
-  transition: background 0.15s;
+.tc-house.open img {
+  filter: saturate(0.35) brightness(1.08);
 }
-.tc-house.lit .tc-window {
-  background: #ffe066;
-  box-shadow: 0 0 14px #ffe066;
-}
+/* Số nhà: biển tròn đặt lên cửa của hình ngôi nhà. */
 .tc-door {
   position: absolute;
-  bottom: 0;
+  bottom: 14%;
   left: 50%;
   display: grid;
   place-items: center;
-  width: 34%;
-  height: 52%;
-  border-radius: 8px 8px 0 0;
+  min-width: 2em;
+  height: 2em;
+  padding: 0 4px;
+  border: 3px solid #fff;
+  border-radius: 999px;
   background: var(--c);
   color: #fff;
-  font: 800 clamp(14px, 1.8vw, 22px) / 1 var(--display);
+  font: 800 clamp(13px, 1.6vw, 20px) / 1 var(--display);
   transform: translateX(-50%);
-  transform-origin: left center;
-  transition: transform 0.5s;
-}
-.tc-house.open .tc-door {
-  transform: translateX(-50%) perspective(300px) rotateY(-75deg);
 }
 .tc-sign {
   position: absolute;
@@ -1037,9 +1017,6 @@
 .tc-house.open .tc-sign {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
-}
-.tc-house.lit .tc-house-body {
-  outline: 4px solid var(--sunny);
 }
 .tc-stage:fullscreen .tc-street {
   height: 100%;
@@ -1124,38 +1101,18 @@
   margin-left: -70px;
   transition: transform 0.6s cubic-bezier(0.45, 0, 0.3, 1);
 }
-.tc-ufo-dome {
+.tc-ufo-ship {
   position: absolute;
   top: 0;
-  left: 38px;
-  width: 64px;
-  height: 40px;
-  border-radius: 32px 32px 6px 6px;
-  background: radial-gradient(
-    circle at 35% 35%,
-    #fff 0 12%,
-    #9be7ff 40%,
-    #4fb3d9
-  );
-}
-.tc-ufo-disc {
-  position: absolute;
-  top: 30px;
   left: 0;
   width: 140px;
-  height: 34px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 20% 60%, #ffe066 0 5px, transparent 6px),
-    radial-gradient(circle at 50% 70%, #ff8787 0 5px, transparent 6px),
-    radial-gradient(circle at 80% 60%, #69db7c 0 5px, transparent 6px),
-    linear-gradient(#d0d7e1, #8792a2);
-  box-shadow: 0 6px 12px #0006;
+  height: auto;
+  filter: drop-shadow(0 6px 8px #0006);
   animation: tc-hover 1.6s ease-in-out infinite;
 }
 .tc-ufo-beam {
   position: absolute;
-  top: 56px;
+  top: 84px;
   left: 30px;
   width: 80px;
   height: 160px;
@@ -1193,16 +1150,9 @@
     opacity 1.2s;
 }
 .tc-kid-face {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  border: 3px solid #fff;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 45%, #1f1f1f 0 2.5px, transparent 3px),
-    radial-gradient(circle at 65% 45%, #1f1f1f 0 2.5px, transparent 3px),
-    #ffd8b0;
-  box-shadow: 0 -6px 0 -1px var(--c);
+  display: block;
+  width: auto;
+  height: 64px;
 }
 .tc-kid-name {
   max-width: 110px;
@@ -1229,7 +1179,7 @@
   .tc-sign {
     transition: none;
   }
-  .tc-ufo-disc {
+  .tc-ufo-ship {
     animation: none;
   }
 }

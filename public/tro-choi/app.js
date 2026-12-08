@@ -1,6 +1,6 @@
 // Trò chơi gọi tên học sinh của lopso.vn: code, hình vẽ và âm thanh đều tự
-// làm (vẽ bằng canvas/CSS, âm thanh tạo bằng Web Audio), không tải gì từ
-// bên ngoài. Tên học sinh luôn được đưa vào trang bằng textContent nên một
+// làm (hình WebP trong /tro-choi/img, âm thanh tạo bằng Web Audio), không tải
+// gì từ bên ngoài. Tên học sinh luôn được đưa vào trang bằng textContent nên một
 // tên lạ như "<b>" cũng chỉ hiện ra như chữ thường.
 import {
   loadState,
@@ -68,20 +68,29 @@ const COLORS = [
   "#c96a00",
   "#c92a2a",
 ];
+// Hình vẽ (WebP nền trong suốt) nằm trong /tro-choi/img/.
 const ANIMALS = [
-  "🐢",
-  "🐇",
-  "🦊",
-  "🐼",
-  "🐸",
-  "🐧",
-  "🐨",
-  "🦁",
-  "🐯",
-  "🐷",
-  "🐮",
-  "🐔",
+  "Rùa",
+  "Thỏ",
+  "Cáo",
+  "Gấu trúc",
+  "Ếch",
+  "Chim cánh cụt",
+  "Gấu túi",
+  "Sư tử",
 ];
+const HOUSES = 4;
+const KIDS = 6;
+function picture(file, className, alt = "") {
+  const el = document.createElement("img");
+  el.src = `/tro-choi/img/${file}.webp`;
+  el.alt = alt;
+  el.className = className;
+  el.draggable = false;
+  return el;
+}
+const trophy = new Image();
+trophy.src = "/tro-choi/img/trophy.webp";
 const RACE_MAX = 8;
 
 let state = loadState(store);
@@ -461,22 +470,14 @@ const street = tileGame({
   label: "Nhà",
   spread: 3.2,
   build(tile, number, name) {
-    const roof = document.createElement("span");
-    roof.className = "tc-roof";
-    const body = document.createElement("span");
-    body.className = "tc-house-body";
-    const w1 = document.createElement("span");
-    w1.className = "tc-window";
-    const w2 = document.createElement("span");
-    w2.className = "tc-window";
+    const house = picture(`house-${((number - 1) % HOUSES) + 1}`, "");
     const door = document.createElement("span");
     door.className = "tc-door";
     door.textContent = String(number);
-    body.append(w1, w2, door);
     const sign = document.createElement("span");
     sign.className = "tc-sign";
     sign.textContent = name;
-    tile.append(roof, body, sign);
+    tile.append(house, door, sign);
   },
 });
 
@@ -525,9 +526,8 @@ const race = {
       const label = document.createElement("span");
       label.className = "tc-lane-name";
       label.textContent = name;
-      const runner = document.createElement("span");
-      runner.className = "tc-runner";
-      runner.textContent = ANIMALS[i % ANIMALS.length];
+      const a = i % ANIMALS.length;
+      const runner = picture(`animal-${a + 1}`, "tc-runner", ANIMALS[a]);
       lane.append(label, runner);
       track.append(lane);
       return runner;
@@ -699,6 +699,11 @@ const marbles = {
     this.canvas = canvas;
     this.legend = legend;
     this.draw();
+    if (!trophy.complete)
+      trophy.decode().then(
+        () => !busy && this.draw(),
+        () => {},
+      );
   },
   draw(leader = -1) {
     const ctx = this.canvas.getContext("2d");
@@ -728,16 +733,14 @@ const marbles = {
     ctx.textAlign = "center";
     ctx.fillText("Xuất phát", sx, sy - 33);
     const [ex, ey] = TRACK[TRACK.length - 1];
-    ctx.fillStyle = "#ffc93c";
-    ctx.beginPath();
-    ctx.moveTo(ex + 20, ey - 30);
-    ctx.lineTo(ex + 110, ey - 30);
-    ctx.lineTo(ex + 96, ey + 40);
-    ctx.lineTo(ex + 34, ey + 40);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = "#3b2a00";
-    ctx.fillText("Đích", ex + 65, ey + 12);
+    // Cúp ở đích; ảnh chưa tải xong thì lượt vẽ sau (mỗi khung hình) sẽ có.
+    if (trophy.complete && trophy.naturalWidth) {
+      const h = 110;
+      const w = (trophy.naturalWidth / trophy.naturalHeight) * h;
+      ctx.drawImage(trophy, ex + 65 - w / 2, ey + 50 - h, w, h);
+    }
+    ctx.fillStyle = "#2b8a3e";
+    ctx.fillText("Đích", ex + 65, ey - 66);
     // Bi: bi về sau vẽ trước để bi dẫn đầu nằm trên.
     const order = this.pos.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
     for (const [p, i] of order) {
@@ -824,13 +827,9 @@ const ufo = {
     const craft = document.createElement("div");
     craft.className = "tc-ufo";
     craft.setAttribute("aria-hidden", "true");
-    const dome = document.createElement("span");
-    dome.className = "tc-ufo-dome";
-    const disc = document.createElement("span");
-    disc.className = "tc-ufo-disc";
     const beam = document.createElement("span");
     beam.className = "tc-ufo-beam";
-    craft.append(beam, dome, disc);
+    craft.append(beam, picture("ufo", "tc-ufo-ship"));
     const crowd = document.createElement("div");
     crowd.className = "tc-crowd";
     this.kids = new Map();
@@ -840,9 +839,7 @@ const ufo = {
       kid.style.setProperty("--c", COLORS[i % COLORS.length]);
       if (name !== keep && called.includes(name) && $("tc-norepeat").checked)
         kid.classList.add("gone");
-      const face = document.createElement("span");
-      face.className = "tc-kid-face";
-      face.setAttribute("aria-hidden", "true");
+      const face = picture(`kid-${(i % KIDS) + 1}`, "tc-kid-face");
       const label = document.createElement("span");
       label.className = "tc-kid-name";
       label.textContent = name;
