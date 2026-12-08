@@ -1,9 +1,12 @@
 // Kiểm tra phần logic của trò chơi gọi tên (public/tro-choi/logic.js).
 import { describe, expect, it } from "vitest";
 import {
+  givenName,
   loadState,
   parseNames,
   pickName,
+  PINBALL,
+  pinballPaths,
   racePlan,
   removeClass,
   saveState,
@@ -138,5 +141,30 @@ describe("lưu danh sách lớp trên máy", () => {
     const store = memory();
     store.setItem("lopso.tro-choi.v1", "{hỏng");
     expect(loadState(store)).toEqual({ classes: [], current: null });
+  });
+});
+
+describe("givenName", () => {
+  it("lấy chữ cuối của họ tên", () => {
+    expect(givenName("  Nguyễn  Văn An ")).toBe("An");
+    expect(givenName("Vy")).toBe("Vy");
+  });
+});
+
+describe("pinballPaths", () => {
+  it("bi được chọn rơi khỏi đáy trước, mọi bi đều rơi hết", () => {
+    for (const winner of [0, 3, 7]) {
+      const paths = pinballPaths(8, winner, seeded(winner + 5));
+      const lengths = paths.map((p) => p.length);
+      const others = lengths.filter((_, i) => i !== winner);
+      expect(Math.min(...others)).toBeGreaterThan(lengths[winner]);
+      for (const p of paths) {
+        expect(p.at(-1)[1]).toBeGreaterThan(PINBALL.h);
+        for (const [x] of p) {
+          expect(x).toBeGreaterThanOrEqual(PINBALL.ball);
+          expect(x).toBeLessThanOrEqual(PINBALL.w - PINBALL.ball);
+        }
+      }
+    }
   });
 });

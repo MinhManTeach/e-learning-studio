@@ -1086,36 +1086,6 @@
 .tc-stage:fullscreen .tc-marbles canvas {
   width: min(100%, 120vh);
 }
-.tc-marble-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tc-marble-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 12px 2px 4px;
-  border-radius: 999px;
-  background: var(--chalk);
-  color: var(--ink);
-  font-weight: 800;
-}
-.tc-marble-legend li::before {
-  content: "";
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 15%, var(--c) 30%);
-}
-.tc-marble-legend li.win {
-  background: var(--sunny);
-  color: var(--sunny-ink);
-}
 
 /* Trò 7: UFO bắt học sinh */
 .tc-ufo-scene {

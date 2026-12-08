@@ -87,6 +87,114 @@ export function racePlan(count, winner, steps = 40, rand = Math.random) {
   });
 }
 
+/** Tên gọi (chữ cuối) của một họ tên tiếng Việt: "Nguyễn Văn An" → "An". */
+export function givenName(fullName) {
+  return String(fullName).trim().split(/\s+/).pop();
+}
+
+// ---- Đua bi kiểu pinball: bàn 900×540, bi rơi qua chốt và nấm bật ----
+
+const BUMPERS = [
+  { x: 250, y: 215, r: 28, bounce: 1.05 },
+  { x: 650, y: 215, r: 28, bounce: 1.05 },
+  { x: 450, y: 345, r: 32, bounce: 1.05 },
+];
+export const PINBALL = {
+  w: 900,
+  h: 540,
+  ball: 15,
+  bumpers: BUMPERS,
+  // Chốt nhỏ xếp so le, bỏ những chốt nằm đè lên nấm bật.
+  pegs: Array.from({ length: 6 }, (_, row) =>
+    Array.from({ length: 10 }, (_, k) => ({
+      x: 45 + k * 90 + (row % 2 ? 45 : 0),
+      y: 125 + row * 62,
+      r: 7,
+      bounce: 0.5,
+    })),
+  )
+    .flat()
+    .filter(
+      (p) =>
+        p.x < 900 - 30 &&
+        !BUMPERS.some((b) => Math.hypot(p.x - b.x, p.y - b.y) < b.r + 34),
+    ),
+};
+
+/** Mô phỏng một viên bi thả ở (startX, 40): trả về vị trí [x, y, chạm] của
+ * từng khung hình (60 hình/giây) cho tới khi bi rơi khỏi đáy bàn, hoặc null
+ * nếu bi kẹt quá 15 giây. */
+export function dropPath(startX, rand = Math.random) {
+  const { w, h, ball, pegs, bumpers } = PINBALL;
+  const things = [...pegs, ...bumpers];
+  let x = startX;
+  let y = 40;
+  let vx = (rand() - 0.5) * 2;
+  let vy = 0;
+  const path = [];
+  for (let f = 0; f < 60 * 15; f++) {
+    vy += 0.07;
+    x += vx;
+    y += vy;
+    let hit = 0;
+    if (x < ball || x > w - ball) {
+      x = Math.min(w - ball, Math.max(ball, x));
+      vx = -vx * 0.7;
+    }
+    for (const o of things) {
+      const dx = x - o.x;
+      const dy = y - o.y;
+      const d = Math.hypot(dx, dy);
+      const min = ball + o.r;
+      if (d >= min || d === 0) continue;
+      const nx = dx / d;
+      const ny = dy / d;
+      x = o.x + nx * min;
+      y = o.y + ny * min;
+      const dot = vx * nx + vy * ny;
+      if (dot < 0) {
+        vx -= (1 + o.bounce) * dot * nx;
+        vy -= (1 + o.bounce) * dot * ny;
+        hit = o.r > 10 ? 2 : 1;
+      }
+      // Lệch nhẹ ngẫu nhiên để bi không nằm yên trên đỉnh chốt.
+      vx += (rand() - 0.5) * 0.8;
+    }
+    const speed = Math.hypot(vx, vy);
+    if (speed > 7) {
+      vx *= 7 / speed;
+      vy *= 7 / speed;
+    }
+    path.push([x, y, hit]);
+    if (y > h + ball) return path;
+  }
+  return null;
+}
+
+/** Đường rơi cho `count` viên bi; bi `winner` (đã bốc trước) rơi khỏi đáy
+ * sớm nhất, trước bi về nhì ít nhất `margin` khung hình. Bi không va nhau
+ * nên đổi đường giữa các bi vẫn đúng luật vật lý. */
+export function pinballPaths(count, winner, rand = Math.random, margin = 10) {
+  const lane = (i) =>
+    count === 1 ? PINBALL.w / 2 : 80 + (i * (PINBALL.w - 160)) / (count - 1);
+  let paths;
+  for (let tries = 0; tries < 40; tries++) {
+    paths = Array.from({ length: count }, (_, i) => {
+      let p = null;
+      while (!p) p = dropPath(lane(i) + (rand() - 0.5) * 30, rand);
+      return p;
+    });
+    const lengths = paths.map((p) => p.length).sort((a, b) => a - b);
+    if (count === 1 || lengths[1] - lengths[0] >= margin) break;
+  }
+  const fastest = paths.reduce(
+    (best, p, i) => (p.length < paths[best].length ? i : best),
+    0,
+  );
+  [paths[winner], paths[fastest]] = [paths[fastest], paths[winner]];
+  return paths;
+}
+
 // ---- Lưu danh sách lớp trên máy (localStorage), không gửi đi đâu cả ----
 
 const KEY = "lopso.tro-choi.v1";

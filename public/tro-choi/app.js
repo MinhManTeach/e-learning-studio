@@ -3,9 +3,12 @@
 // gì từ bên ngoài. Tên học sinh luôn được đưa vào trang bằng textContent nên một
 // tên lạ như "<b>" cũng chỉ hiện ra như chữ thường.
 import {
+  givenName,
   loadState,
   parseNames,
   pickName,
+  PINBALL,
+  pinballPaths,
   racePlan,
   removeClass,
   saveState,
@@ -89,8 +92,6 @@ function picture(file, className, alt = "") {
   el.draggable = false;
   return el;
 }
-const trophy = new Image();
-trophy.src = "/tro-choi/img/trophy.webp";
 const RACE_MAX = 8;
 
 let state = loadState(store);
@@ -684,152 +685,103 @@ const slot = {
   },
 };
 
-// ---------- Trò 6: Đua bi ----------
-/** Đường lăn ngoằn ngoèo trên khung 900×540: bi đi từ trên xuống dưới. */
-const TRACK = [
-  [70, 70],
-  [820, 140],
-  [90, 230],
-  [820, 320],
-  [90, 410],
-  [760, 480],
-];
-function trackPoint(p) {
-  const segs = [];
-  let total = 0;
-  for (let i = 1; i < TRACK.length; i++) {
-    const [x0, y0] = TRACK[i - 1];
-    const [x1, y1] = TRACK[i];
-    const len = Math.hypot(x1 - x0, y1 - y0);
-    segs.push({ x0, y0, x1, y1, len });
-    total += len;
-  }
-  let d = Math.max(0, Math.min(1, p)) * total;
-  for (const g of segs) {
-    if (d <= g.len) {
-      const t = d / g.len;
-      const nx = -(g.y1 - g.y0) / g.len;
-      const ny = (g.x1 - g.x0) / g.len;
-      return {
-        x: g.x0 + (g.x1 - g.x0) * t,
-        y: g.y0 + (g.y1 - g.y0) * t,
-        nx,
-        ny,
-      };
-    }
-    d -= g.len;
-  }
-  const last = segs[segs.length - 1];
-  return { x: last.x1, y: last.y1, nx: 0, ny: 1 };
-}
-
+// ---------- Trò 6: Đua bi kiểu pinball ----------
+// Bi thả từ trên, nảy qua chốt và nấm bật; bi nào rơi khỏi đáy trước thì thắng.
+// Trên bi chỉ ghi tên gọi, họ tên đầy đủ hiện ở bảng kết quả.
 const marbles = {
   render(players = null) {
     const names = currentNames();
     this.players = players ?? names.slice(0, RACE_MAX);
-    this.pos = this.players.map(() => 0);
+    this.paths = null;
+    this.frame = 0;
     const box = document.createElement("div");
     box.className = "tc-marbles";
     const canvas = document.createElement("canvas");
-    canvas.width = 900;
-    canvas.height = 540;
-    const legend = document.createElement("ol");
-    legend.className = "tc-marble-legend";
-    this.players.forEach((name, i) => {
-      const li = document.createElement("li");
-      li.style.setProperty("--c", COLORS[i % COLORS.length]);
-      li.textContent = name;
-      legend.append(li);
-    });
-    box.append(canvas, legend);
+    canvas.width = PINBALL.w;
+    canvas.height = PINBALL.h;
+    canvas.setAttribute(
+      "aria-label",
+      `Bàn bi của ${this.players.map(givenName).join(", ")}`,
+    );
+    box.append(canvas);
     if (names.length > RACE_MAX) {
       const note = document.createElement("p");
       note.className = "tc-race-note";
-      note.textContent = `Mỗi lượt ${RACE_MAX} bạn được bốc ngẫu nhiên vào đường lăn.`;
+      note.textContent = `Mỗi lượt ${RACE_MAX} bạn được bốc ngẫu nhiên vào bàn bi.`;
       box.append(note);
     }
     $("tc-play").replaceChildren(box);
     this.canvas = canvas;
-    this.legend = legend;
     this.draw();
-    if (!trophy.complete)
-      trophy.decode().then(
-        () => !busy && this.draw(),
-        () => {},
-      );
   },
-  draw(leader = -1) {
+  /** Vị trí bi i ở khung hình hiện tại; null nếu bi đã rơi khỏi bàn. */
+  at(i) {
+    const n = this.players.length;
+    if (!this.paths) {
+      const x =
+        n === 1 ? PINBALL.w / 2 : 80 + (i * (PINBALL.w - 160)) / (n - 1);
+      return [x, 40, 0];
+    }
+    return this.paths[i][this.frame] ?? null;
+  },
+  draw() {
     const ctx = this.canvas.getContext("2d");
-    ctx.clearRect(0, 0, 900, 540);
-    // Máng lăn: viền gỗ, lòng máng sáng.
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    for (const [w, c] of [
-      [62, "#6f4520"],
-      [54, "#b07a43"],
-      [40, "#f3e3c3"],
-    ]) {
+    const { w, h, ball, pegs, bumpers } = PINBALL;
+    ctx.clearRect(0, 0, w, h);
+    // Vạch đích ca-rô ở đáy bàn.
+    for (let x = 0; x < w; x += 18) {
+      ctx.fillStyle = (x / 18) % 2 ? "#fff" : "#1f2a44";
+      ctx.fillRect(x, h - 9, 18, 9);
+    }
+    for (const p of pegs) {
       ctx.beginPath();
-      TRACK.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-      ctx.lineWidth = w;
-      ctx.strokeStyle = c;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffd43b";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#1f2a44";
       ctx.stroke();
     }
-    // Cổng xuất phát và cốc đích.
-    const [sx, sy] = TRACK[0];
-    ctx.fillStyle = "#2b8a3e";
-    ctx.beginPath();
-    ctx.roundRect(sx - 44, sy - 52, 88, 26, 8);
-    ctx.fill();
-    ctx.fillStyle = "#fff";
-    ctx.font = '800 18px "Baloo 2", Nunito, sans-serif';
+    bumpers.forEach((b, k) => {
+      const lit = this.flash?.[k] > 0;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = lit ? "#fff3a0" : COLORS[(k * 3) % COLORS.length];
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#fff";
+      ctx.stroke();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#1f2a44";
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r + 4, 0, Math.PI * 2);
+      ctx.stroke();
+    });
     ctx.textAlign = "center";
-    ctx.fillText("Xuất phát", sx, sy - 33);
-    const [ex, ey] = TRACK[TRACK.length - 1];
-    // Cúp ở đích; ảnh chưa tải xong thì lượt vẽ sau (mỗi khung hình) sẽ có.
-    if (trophy.complete && trophy.naturalWidth) {
-      const h = 110;
-      const w = (trophy.naturalWidth / trophy.naturalHeight) * h;
-      ctx.drawImage(trophy, ex + 65 - w / 2, ey + 50 - h, w, h);
-    }
-    ctx.fillStyle = "#1f3a33";
-    ctx.fillText("Đích", ex + 65, ey - 66);
-    // Bi: bi về sau vẽ trước để bi dẫn đầu nằm trên.
-    const order = this.pos.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
-    for (const [p, i] of order) {
-      const pt = trackPoint(p);
-      const off = ((i % 4) - 1.5) * 7;
-      const x = pt.x + pt.nx * off;
-      const y = pt.y + pt.ny * off - 4;
+    ctx.font = '800 18px "Baloo 2", Nunito, sans-serif';
+    this.players.forEach((name, i) => {
+      const pt = this.at(i);
+      if (!pt) return;
+      const [x, y] = pt;
       const c = COLORS[i % COLORS.length];
-      const g = ctx.createRadialGradient(x - 5, y - 6, 2, x, y, 16);
+      const g = ctx.createRadialGradient(x - 5, y - 6, 2, x, y, ball + 1);
       g.addColorStop(0, "#fff");
-      g.addColorStop(0.25, c);
+      g.addColorStop(0.3, c);
       g.addColorStop(1, c);
       ctx.beginPath();
-      ctx.arc(x, y, 15, 0, Math.PI * 2);
+      ctx.arc(x, y, ball, 0, Math.PI * 2);
       ctx.fillStyle = g;
       ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#0004";
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#1f2a44";
       ctx.stroke();
-      // Sọc xoay theo quãng đường cho cảm giác bi đang lăn.
-      const a = p * 120;
-      ctx.beginPath();
-      ctx.arc(x, y, 9, a, a + 1.4);
-      ctx.strokeStyle = "#ffffffb0";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      if (i === leader) {
-        ctx.fillStyle = "#fff";
-        ctx.strokeStyle = "#1f3a33";
-        ctx.lineWidth = 4;
-        ctx.font = '800 22px "Baloo 2", Nunito, sans-serif';
-        const label = this.players[i];
-        ctx.strokeText(label, x, y - 24);
-        ctx.fillText(label, x, y - 24);
-      }
-    }
+      const label = givenName(name);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#fff";
+      ctx.strokeText(label, x, y - ball - 6);
+      ctx.fillStyle = c;
+      ctx.fillText(label, x, y - ball - 6);
+    });
   },
   async play(name) {
     const names = currentNames();
@@ -840,7 +792,6 @@ const marbles = {
     const players = shuffle([name, ...others]);
     this.render(players);
     const winner = players.indexOf(name);
-    const plan = racePlan(players.length, winner, 50);
     for (const [k, high] of [
       [0, false],
       [1, false],
@@ -849,25 +800,31 @@ const marbles = {
       beep(high);
       if (k < 2) await wait(reduceMotion ? 50 : 450);
     }
-    const steps = plan[0].length;
+    this.paths = pinballPaths(players.length, winner);
+    this.flash = PINBALL.bumpers.map(() => 0);
+    // Chạy tới khi bi thắng rơi khỏi đáy, rồi dừng thêm nửa giây cho thấy rõ.
+    const end = this.paths[winner].length + 30;
     let last = -1;
-    await animate(7000, (t) => {
-      const f = t * steps;
-      const s = Math.min(steps - 1, Math.floor(f));
-      const frac = f - s;
-      if (s !== last && s % 3 === 0)
-        tone(300 + Math.random() * 200, 0, 0.05, "sine", 0.06);
-      last = s;
-      this.pos = plan.map((lane) => {
-        const prev = s === 0 ? 0 : lane[s - 1];
-        return prev + (lane[s] - prev) * frac;
-      });
-      let lead = 0;
-      this.pos.forEach((p, i) => p > this.pos[lead] && (lead = i));
-      this.draw(lead);
+    await animate((end / 60) * 1000, (t) => {
+      const f = Math.min(end - 1, Math.floor(t * end));
+      for (let k = last + 1; k <= f; k++)
+        for (const p of this.paths) {
+          const hit = p[k]?.[2];
+          if (hit === 1) tone(700 + Math.random() * 300, 0, 0.04, "sine", 0.04);
+          if (hit === 2) {
+            tone(320, 0, 0.12, "square", 0.05);
+            const [x, y] = p[k];
+            PINBALL.bumpers.forEach((b, j) => {
+              if (Math.hypot(x - b.x, y - b.y) < b.r + PINBALL.ball + 4)
+                this.flash[j] = 8;
+            });
+          }
+        }
+      this.flash = this.flash.map((v) => Math.max(0, v - (f - last)));
+      last = f;
+      this.frame = f;
+      this.draw();
     });
-    this.legend.children[winner]?.classList.add("win");
-    await wait(300);
   },
 };
 
