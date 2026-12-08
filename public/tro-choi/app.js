@@ -16,7 +16,21 @@ import {
 } from "./logic.js";
 
 const $ = (id) => document.getElementById(id);
-const store = window.localStorage;
+// Trình duyệt chặn lưu trữ (chế độ riêng tư, khung nhúng) thì vẫn chơi được,
+// chỉ không nhớ danh sách sau khi tải lại trang.
+const store = (() => {
+  try {
+    const s = window.localStorage;
+    s.getItem("x");
+    return s;
+  } catch {
+    const mem = new Map();
+    return {
+      getItem: (k) => mem.get(k) ?? null,
+      setItem: (k, v) => mem.set(k, String(v)),
+    };
+  }
+})();
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -629,7 +643,11 @@ $("tc-norepeat").addEventListener("change", () => {
   if (game === "wheel") wheel.draw();
 });
 $("tc-sound").addEventListener("change", () => {
-  store.setItem("lopso.tro-choi.sound", $("tc-sound").checked ? "1" : "0");
+  try {
+    store.setItem("lopso.tro-choi.sound", $("tc-sound").checked ? "1" : "0");
+  } catch {
+    /* không lưu được thì thôi */
+  }
 });
 $("tc-edit").addEventListener("click", () => openDialog(false));
 $("tc-new").addEventListener("click", () => openDialog(true));
