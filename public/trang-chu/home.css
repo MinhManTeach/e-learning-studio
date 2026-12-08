@@ -357,6 +357,9 @@ a.app-card:hover {
   }
 }
 @media (min-width: 960px) {
+  .apps {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .feature {
     grid-template-columns: 5fr 6fr;
     gap: 56px;
