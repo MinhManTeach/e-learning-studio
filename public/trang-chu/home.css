@@ -384,3 +384,67 @@ a.app-card:hover {
     transform: none;
   }
 }
+
+/* Lối vào trò chơi gọi tên miễn phí (/tro-choi) */
+.games-band {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(100deg, #fff1d1 0%, #fde6df 55%, #e3f0fb 100%);
+}
+.games-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.games-promo h2 {
+  margin: 0;
+  font: 800 clamp(26px, 4vw, 34px) / 1.2 var(--display);
+}
+.games-promo p {
+  max-width: 560px;
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 18px;
+}
+.games-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.games-icons li {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: #fff;
+  font-size: 38px;
+  box-shadow: 0 6px 16px #1f3a331a;
+}
+.games-promo p.eyebrow {
+  margin: 0 0 4px;
+  color: var(--green);
+  font-size: 14px;
+}
+.games-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 8px 16px;
+  border: 1px solid #f3c98c;
+  border-radius: 999px;
+  background: #fff7e3;
+  color: var(--sun-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+.games-pill:hover {
+  border-color: var(--sun-ink);
+  color: var(--sun-ink);
+}

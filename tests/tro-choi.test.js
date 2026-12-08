@@ -1,0 +1,142 @@
+// Kiểm tra phần logic của trò chơi gọi tên (public/tro-choi/logic.js).
+import { describe, expect, it } from "vitest";
+import {
+  loadState,
+  parseNames,
+  pickName,
+  racePlan,
+  removeClass,
+  saveState,
+  shuffle,
+  sliceAt,
+  upsertClass,
+  wheelAngle,
+} from "../public/tro-choi/logic.js";
+
+/** Bộ sinh số "ngẫu nhiên" lặp lại được, để bài kiểm tra luôn ra cùng kết quả. */
+function seeded(seed = 1) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+}
+
+describe("parseNames", () => {
+  it("tách mỗi dòng một tên, bỏ số thứ tự, dòng trống và tên trùng", () => {
+    const text =
+      "1. Nguyễn Văn An\n2) Trần  Thị Bình\n\n03 - Lê Chi\nnguyễn văn an\n  Hà  ";
+    expect(parseNames(text)).toEqual([
+      "Nguyễn Văn An",
+      "Trần Thị Bình",
+      "Lê Chi",
+      "Hà",
+    ]);
+  });
+
+  it("nhận cả danh sách cách nhau bằng dấu phẩy hoặc cột Excel", () => {
+    expect(parseNames("An, Bình; Chi\tDũng")).toEqual([
+      "An",
+      "Bình",
+      "Chi",
+      "Dũng",
+    ]);
+  });
+
+  it("không xoá chữ số nằm trong tên", () => {
+    expect(parseNames("Tổ 2")).toEqual(["Tổ 2"]);
+  });
+});
+
+describe("pickName", () => {
+  const names = ["An", "Bình", "Chi"];
+
+  it("không gọi lại bạn đã gọi cho tới khi cả lớp được gọi", () => {
+    const rand = seeded(7);
+    let called = [];
+    const seen = [];
+    for (let i = 0; i < 3; i++) {
+      const res = pickName(names, called, true, rand);
+      seen.push(res.name);
+      called = res.called;
+    }
+    expect([...seen].sort()).toEqual([...names].sort());
+    const next = pickName(names, called, true, rand);
+    expect(next.newRound).toBe(true);
+    expect(next.called).toEqual([next.name]);
+  });
+
+  it("trả về null khi chưa có danh sách", () => {
+    expect(pickName([], [], true)).toBeNull();
+  });
+});
+
+describe("vòng quay", () => {
+  it("luôn dừng đúng ô của bạn được bốc, quay thêm nhiều vòng", () => {
+    const rand = seeded(3);
+    for (const count of [2, 7, 30, 45]) {
+      let angle = 123;
+      for (let index = 0; index < count; index++) {
+        const to = wheelAngle(index, count, angle, 6, rand);
+        expect(to - angle).toBeGreaterThan(5 * 360);
+        expect(sliceAt(to, count)).toBe(index);
+        angle = to;
+      }
+    }
+  });
+});
+
+describe("đua thú", () => {
+  it("bạn được bốc về đích, các bạn khác chưa tới đích", () => {
+    const plan = racePlan(8, 3, 40, seeded(5));
+    plan.forEach((lane, i) => {
+      const end = lane[lane.length - 1];
+      if (i === 3) expect(end).toBeCloseTo(1);
+      else expect(end).toBeLessThan(1);
+      for (let k = 1; k < lane.length; k++)
+        expect(lane[k]).toBeGreaterThan(lane[k - 1]);
+    });
+  });
+});
+
+describe("shuffle", () => {
+  it("giữ nguyên các phần tử, không sửa mảng gốc", () => {
+    const list = [1, 2, 3, 4, 5];
+    const out = shuffle(list, seeded(9));
+    expect([...out].sort()).toEqual(list);
+    expect(list).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe("lưu danh sách lớp trên máy", () => {
+  function memory() {
+    const data = new Map();
+    return {
+      getItem: (k) => data.get(k) ?? null,
+      setItem: (k, v) => data.set(k, String(v)),
+    };
+  }
+
+  it("lưu, đọc lại, sửa và xoá lớp", () => {
+    const store = memory();
+    let state = loadState(store);
+    expect(state).toEqual({ classes: [], current: null });
+    state = upsertClass(state, "4A1", ["An", "Bình"]);
+    state = upsertClass(state, "4A2", ["Chi", "Dũng"]);
+    state = upsertClass(state, "4A1", ["An", "Bình", "Hà"]);
+    saveState(store, state);
+    const again = loadState(store);
+    expect(again.current).toBe("4A1");
+    expect(again.classes.map((c) => c.title)).toEqual(["4A1", "4A2"]);
+    expect(again.classes[0].names).toHaveLength(3);
+    expect(removeClass(again, "4A1")).toEqual({
+      classes: [{ title: "4A2", names: ["Chi", "Dũng"] }],
+      current: "4A2",
+    });
+  });
+
+  it("bỏ qua dữ liệu hỏng", () => {
+    const store = memory();
+    store.setItem("lopso.tro-choi.v1", "{hỏng");
+    expect(loadState(store)).toEqual({ classes: [], current: null });
+  });
+});

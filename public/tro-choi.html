@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1d705b" />
+    <meta
+      name="description"
+      content="Trò chơi gọi tên học sinh ngẫu nhiên miễn phí cho thầy cô: vòng quay, lật thẻ, đua thú, máy quay tên. Dán danh sách lớp là chơi, không cần đăng nhập."
+    />
+    <meta property="og:title" content="Trò chơi gọi tên miễn phí · lopso.vn" />
+    <meta
+      property="og:description"
+      content="Vòng quay, lật thẻ, đua thú, máy quay tên. Dán danh sách lớp là chơi ngay trên máy chiếu, miễn phí, không cần đăng nhập."
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Trò chơi gọi tên miễn phí · lopso.vn</title>
+    <link rel="stylesheet" href="/phap-ly/legal.css" />
+    <link rel="stylesheet" href="/trang-chu/home.css" />
+    <link rel="stylesheet" href="/tro-choi/tro-choi.css" />
+    <script type="module" src="/tro-choi/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="lopso.vn, trang chủ">
+          <span class="brand-icon" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+              />
+              <path d="M22 10v6" />
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+            </svg>
+          </span>
+          <span class="brand-text"
+            >lopso<span class="brand-light">.vn</span></span
+          >
+        </a>
+        <nav class="site-nav" aria-label="Chính">
+          <a href="/#giao-vien">Giáo viên</a>
+          <a href="/tro-choi" aria-current="page">Trò chơi</a>
+          <a href="/hoc-sinh">Học sinh</a>
+          <a class="nav-cta" href="/giao-vien">Vào soạn bài</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="noi-dung">
+      <section class="tc-intro">
+        <div class="wrap">
+          <p class="eyebrow">Miễn phí cho thầy cô</p>
+          <h1>Trò chơi gọi tên học sinh</h1>
+          <p class="lede">
+            Dán danh sách lớp, chọn trò, bấm chơi. Danh sách chỉ lưu trên máy
+            này, không gửi đi đâu và không cần đăng nhập.
+          </p>
+        </div>
+      </section>
+
+      <section class="tc-main">
+        <div class="wrap">
+          <div class="tc-bar">
+            <div class="tc-class">
+              <label for="tc-class-select">Lớp</label>
+              <select id="tc-class-select"></select>
+              <button type="button" class="tc-btn ghost" id="tc-edit">
+                Sửa danh sách
+              </button>
+              <button type="button" class="tc-btn ghost" id="tc-new">
+                + Lớp mới
+              </button>
+            </div>
+            <div class="tc-options">
+              <label class="tc-check"
+                ><input type="checkbox" id="tc-norepeat" checked /> Không gọi
+                lại bạn đã gọi</label
+              >
+              <label class="tc-check"
+                ><input type="checkbox" id="tc-sound" checked /> Âm thanh</label
+              >
+            </div>
+          </div>
+
+          <div class="tc-games" role="tablist" aria-label="Chọn trò chơi">
+            <button
+              type="button"
+              role="tab"
+              data-game="wheel"
+              aria-selected="true"
+            >
+              <span class="tc-game-icon" aria-hidden="true">🎡</span>
+              <strong>Vòng quay</strong>
+              <small>Quay bánh xe tên cả lớp</small>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-game="cards"
+              aria-selected="false"
+            >
+              <span class="tc-game-icon" aria-hidden="true">🃏</span>
+              <strong>Lật thẻ</strong>
+              <small>Chọn một thẻ số, lật ra tên</small>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-game="race"
+              aria-selected="false"
+            >
+              <span class="tc-game-icon" aria-hidden="true">🏁</span>
+              <strong>Đua thú</strong>
+              <small>Con vật của ai về đích trước</small>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-game="slot"
+              aria-selected="false"
+            >
+              <span class="tc-game-icon" aria-hidden="true">🎰</span>
+              <strong>Máy quay tên</strong>
+              <small>Tên chạy dọc rồi dừng lại</small>
+            </button>
+          </div>
+
+          <div class="tc-stage" id="tc-stage">
+            <div class="tc-stage-top">
+              <span class="tc-count" id="tc-count"></span>
+              <button type="button" class="tc-btn ghost small" id="tc-full">
+                ⛶ Toàn màn hình
+              </button>
+            </div>
+            <div class="tc-play" id="tc-play"></div>
+            <div class="tc-actions">
+              <button type="button" class="tc-btn big" id="tc-go">
+                Bắt đầu
+              </button>
+              <span class="tc-hint">hoặc bấm phím cách (Space)</span>
+            </div>
+            <div class="tc-history">
+              <span>Đã gọi:</span>
+              <ol id="tc-called"></ol>
+              <button type="button" class="tc-link" id="tc-reset">
+                Làm lại từ đầu
+              </button>
+            </div>
+
+            <div class="tc-result" id="tc-result" hidden>
+              <canvas id="tc-confetti" aria-hidden="true"></canvas>
+              <div class="tc-result-card" role="status" aria-live="assertive">
+                <p>Xin mời</p>
+                <strong id="tc-result-name"></strong>
+                <div class="tc-result-actions">
+                  <button type="button" class="tc-btn big" id="tc-again">
+                    Gọi bạn tiếp theo
+                  </button>
+                  <button type="button" class="tc-btn ghost" id="tc-close">
+                    Đóng
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band alt" aria-labelledby="tc-how">
+        <div class="wrap">
+          <div class="band-head">
+            <h2 id="tc-how">Dùng thế nào?</h2>
+          </div>
+          <ol class="tc-steps">
+            <li>
+              <strong>Dán danh sách lớp</strong> từ Excel hoặc Word, mỗi dòng
+              một bạn. Số thứ tự đầu dòng sẽ được bỏ đi.
+            </li>
+            <li>
+              <strong>Chọn trò</strong> và bấm <em>Toàn màn hình</em> để chiếu
+              lên bảng.
+            </li>
+            <li>
+              <strong>Bấm Bắt đầu</strong> (hoặc phím cách). Bật “không gọi lại”
+              để cả lớp ai cũng được gọi một lượt.
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="tc-dialog" id="tc-dialog" aria-labelledby="tc-dialog-title">
+      <form method="dialog" id="tc-form">
+        <h2 id="tc-dialog-title">Danh sách lớp</h2>
+        <label for="tc-title">Tên lớp</label>
+        <input id="tc-title" maxlength="40" placeholder="Ví dụ: 4A2" />
+        <label for="tc-names"
+          >Tên học sinh <span id="tc-names-count"></span
+        ></label>
+        <textarea
+          id="tc-names"
+          rows="12"
+          placeholder="Dán tên học sinh, mỗi dòng một bạn&#10;Nguyễn Văn An&#10;Trần Thị Bình&#10;..."
+        ></textarea>
+        <p class="tc-note">Danh sách chỉ lưu trong trình duyệt của máy này.</p>
+        <div class="tc-dialog-actions">
+          <button type="button" class="tc-link danger" id="tc-delete">
+            Xoá lớp này
+          </button>
+          <button type="button" class="tc-link" id="tc-sample">
+            Dùng tên mẫu
+          </button>
+          <span class="tc-spacer"></span>
+          <button type="button" class="tc-btn ghost" id="tc-cancel">Huỷ</button>
+          <button type="submit" class="tc-btn" id="tc-save">Lưu</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 lopso.vn · Học vui, dạy nhẹ</span>
+        <nav aria-label="Liên kết cuối trang">
+          <a href="/giao-vien">Soạn bài</a>
+          <a href="/tro-choi">Trò chơi gọi tên</a>
+          <a href="/hoc-sinh">Học sinh</a>
+          <a href="/dieu-khoan">Điều khoản sử dụng</a>
+          <a href="/chinh-sach-bao-mat">Chính sách bảo mật</a>
+          <a href="mailto:minhmanteach@gmail.com">Liên hệ</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
