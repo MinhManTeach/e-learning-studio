@@ -819,8 +819,10 @@ const marbles = {
 };
 
 // ---------- Trò 7: UFO bắt học sinh ----------
+// Mỗi bạn tự đi lung tung trên bãi cỏ theo nhịp riêng, đĩa bay lượn trên trời.
+// Bấm Bắt đầu: đĩa bay lượn qua vài bạn rồi hút bạn được chọn lên tàu.
 const ufo = {
-  render(keep = null, walk = true) {
+  render() {
     const names = currentNames();
     const scene = document.createElement("div");
     scene.className = "tc-ufo-scene";
@@ -833,27 +835,19 @@ const ufo = {
     const crowd = document.createElement("div");
     crowd.className = "tc-crowd";
     this.kids = new Map();
-    // Vị trí (% bề ngang, % chiều cao bãi cỏ) giữ qua các lần vẽ lại, để các
-    // bạn không nhảy chỗ khi bấm Bắt đầu.
-    this.pos ??= new Map();
+    const now = performance.now();
     names.forEach((name, i) => {
       const kid = document.createElement("span");
       kid.className = "tc-kid";
       kid.style.setProperty("--c", COLORS[i % COLORS.length]);
-      if (name !== keep && called.includes(name) && $("tc-norepeat").checked)
-        kid.classList.add("gone");
       const face = picture(`kid-${(i % KIDS) + 1}`, "tc-kid-face");
       const label = document.createElement("span");
       label.className = "tc-kid-name";
       label.textContent = name;
       kid.append(face, label);
-      // Rải đều theo 3 hàng so le để tên không đè nhau.
-      if (!this.pos.has(name))
-        this.pos.set(name, {
-          x: 6 + (88 * (i + 0.5)) / names.length,
-          y: 4 + (i % 3) * 16,
-        });
-      this.place(kid, this.pos.get(name));
+      kid.walkUntil = 0;
+      kid.next = now + Math.random() * 3000;
+      this.place(kid, 6 + Math.random() * 88, 4 + Math.random() * 32, 0);
       crowd.append(kid);
       this.kids.set(name, kid);
     });
@@ -861,87 +855,117 @@ const ufo = {
     $("tc-play").replaceChildren(scene);
     this.scene = scene;
     this.craft = craft;
+    this.target = null;
+    this.craftNext = now + 1500;
+    this.sync();
     // Đĩa bay chờ ở giữa phía trên.
-    craft.style.transform = `translate(${scene.clientWidth / 2}px, 10px)`;
+    this.fly(scene.clientWidth / 2, 20, 0);
     clearInterval(this.timer);
-    if (walk && !reduceMotion)
-      this.timer = setInterval(() => this.wander(), 900);
+    if (!reduceMotion) this.timer = setInterval(() => this.tick(), 200);
   },
-  place(kid, p) {
-    kid.style.left = `${p.x}%`;
-    kid.style.bottom = `${p.y}%`;
-    // Bạn đứng gần (thấp hơn) che bạn đứng xa.
-    kid.style.zIndex = String(100 - Math.round(p.y));
-  },
-  /** Vài bạn ngẫu nhiên đi sang trái/phải một đoạn ngắn trên bãi cỏ. */
-  wander() {
-    if (!this.scene.isConnected) return clearInterval(this.timer);
-    if (busy) return;
-    const names = [...this.kids.keys()];
-    // Khoảng cách tối thiểu với bạn cùng hàng, nhỏ dần khi lớp đông.
-    const gap = Math.min(10, (264 / names.length) * 0.8);
-    for (let k = 0; k < 3; k++) {
-      const name = names[Math.floor(Math.random() * names.length)];
-      const kid = this.kids.get(name);
-      if (kid.classList.contains("lifted")) continue;
-      const p = this.pos.get(name);
-      const step = (4 + Math.random() * 10) * (Math.random() < 0.5 ? -1 : 1);
-      const x = Math.min(94, Math.max(6, p.x + step));
-      const crowded = names.some((n) => {
-        const o = this.pos.get(n);
-        return n !== name && o.y === p.y && Math.abs(o.x - x) < gap;
-      });
-      if (crowded) continue;
-      p.x = x;
-      kid.classList.add("walk");
-      kid.addEventListener(
-        "transitionend",
-        () => kid.classList.remove("walk"),
-        { once: true },
-      );
-      this.place(kid, p);
+  /** Bạn đã được gọi thì mờ đi; bạn đã bị hút lên thì ẩn. */
+  sync(keep = null) {
+    const off = $("tc-norepeat").checked;
+    for (const [name, kid] of this.kids) {
+      const done = off && name !== keep && called.includes(name);
+      if (kid.classList.contains("lifted") && !done) {
+        kid.classList.remove("lifted");
+        kid.style.transform = "";
+      }
+      kid.classList.toggle("gone", done && !kid.classList.contains("lifted"));
     }
   },
+  /** Đặt một bạn ở (x% bề ngang, y% chiều cao bãi cỏ), đi tới đó trong secs giây. */
+  place(kid, x, y, secs) {
+    kid.x = x;
+    kid.y = y;
+    kid.style.setProperty("--walk", `${secs}s`);
+    kid.style.left = `${x}%`;
+    kid.style.bottom = `${y}%`;
+    // Bạn đứng gần (thấp hơn) che bạn đứng xa.
+    kid.style.zIndex = String(100 - Math.round(y));
+  },
+  /** Mỗi nhịp: bạn nào nghỉ đủ thì đi tới một chỗ ngẫu nhiên; đĩa bay lượn. */
+  tick() {
+    if (!this.scene.isConnected) return clearInterval(this.timer);
+    const now = performance.now();
+    for (const kid of this.kids.values()) {
+      if (kid === this.target || kid.classList.contains("lifted")) continue;
+      if (now > kid.walkUntil) kid.classList.remove("walk");
+      if (now < kid.next) continue;
+      const x = Math.min(94, Math.max(6, kid.x + (Math.random() - 0.5) * 60));
+      const y = 4 + Math.random() * 32;
+      const secs = Math.max(0.8, Math.hypot(x - kid.x, (y - kid.y) / 2) / 10);
+      this.place(kid, x, y, secs);
+      kid.classList.add("walk");
+      kid.walkUntil = now + secs * 1000;
+      kid.next = kid.walkUntil + 400 + Math.random() * 2600;
+    }
+    if (!busy && now > this.craftNext) {
+      const w = this.scene.clientWidth;
+      const sky = this.scene.clientHeight * 0.58 - 120;
+      this.fly(w * (0.1 + Math.random() * 0.8), 10 + Math.random() * sky, 2.4);
+      this.craftNext = now + 2600 + Math.random() * 1800;
+    }
+  },
+  fly(x, y, secs) {
+    this.craft.style.transitionDuration = `${secs}s`;
+    this.craft.style.transform = `translate(${x}px, ${Math.max(10, y)}px)`;
+  },
   /** Đưa đĩa bay tới ngay trên đầu một bạn. */
-  moveTo(kid) {
+  moveTo(kid, secs) {
     const box = this.scene.getBoundingClientRect();
     const r = kid.getBoundingClientRect();
     const x = r.left - box.left + r.width / 2;
     const y = Math.max(10, r.top - box.top - 150);
-    this.craft.style.transform = `translate(${x}px, ${y}px)`;
+    this.fly(x, y, secs);
     return { x, y };
   },
+  /** Giữ một bạn đứng yên đúng chỗ đang đi tới giữa chừng. */
+  freeze(kid) {
+    const cs = getComputedStyle(kid);
+    const crowd = kid.parentElement;
+    this.place(
+      kid,
+      (parseFloat(cs.left) / crowd.clientWidth) * 100,
+      (parseFloat(cs.bottom) / crowd.clientHeight) * 100,
+      0,
+    );
+    kid.classList.remove("walk");
+  },
   async play(name) {
-    this.render(name, false);
+    this.sync(name);
     const target = this.kids.get(name);
     const pool = [...this.kids.values()].filter(
       (k) => !k.classList.contains("gone") && k !== target,
     );
-    const hops = reduceMotion ? 0 : Math.min(5, pool.length);
-    await wait(50);
+    const hops = reduceMotion ? 0 : Math.min(4, pool.length);
     for (let k = 0; k < hops; k++) {
       const kid = pool[Math.floor(Math.random() * pool.length)];
-      this.moveTo(kid);
+      this.moveTo(kid, 0.7);
       tone(520 + k * 60, 0, 0.25, "sine", 0.08);
-      await wait(650);
+      await wait(750);
       this.craft.classList.add("scan");
       await wait(250);
       this.craft.classList.remove("scan");
     }
-    const at = this.moveTo(target);
-    await wait(reduceMotion ? 50 : 700);
+    this.target = target;
+    this.freeze(target);
+    const at = this.moveTo(target, 0.8);
+    await wait(reduceMotion ? 50 : 900);
     this.craft.classList.add("beam-on");
     tone(220, 0, 1.2, "sawtooth", 0.05);
     tone(330, 0.1, 1.1, "sine", 0.08);
     await wait(reduceMotion ? 50 : 400);
     const r = target.getBoundingClientRect();
     const box = this.scene.getBoundingClientRect();
-    const dy = at.y + 40 - (r.top - box.top);
+    const dy = at.y + 50 - (r.top - box.top);
     target.classList.add("lifted");
-    target.style.transform = `translateY(${dy}px) scale(0.5)`;
-    await wait(reduceMotion ? 100 : 1300);
+    target.style.transform = `translateY(${dy}px) scale(0.35)`;
+    await wait(reduceMotion ? 100 : 1500);
     this.craft.classList.remove("beam-on");
-    if (!reduceMotion) this.timer = setInterval(() => this.wander(), 900);
+    this.target = null;
+    this.craftNext = performance.now() + 800;
   },
 };
 
