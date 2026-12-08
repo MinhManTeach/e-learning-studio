@@ -57,17 +57,16 @@ const SAMPLE = [
   "Vy",
   "Yến",
 ];
+// Màu đậm vừa đủ để chữ trắng đọc rõ trên máy chiếu (độ tương phản ≥ 3:1).
 const COLORS = [
-  "#ef6b4d",
-  "#f6a723",
-  "#f4d03f",
-  "#5cbf6a",
-  "#2fa99a",
-  "#3f8fd8",
-  "#7b68d9",
-  "#d965a8",
-  "#e8875c",
-  "#4bb3d9",
+  "#e8590c",
+  "#1971c2",
+  "#2b8a3e",
+  "#c2255c",
+  "#6741d9",
+  "#0b7285",
+  "#c96a00",
+  "#c92a2a",
 ];
 const ANIMALS = [
   "🐢",
@@ -333,30 +332,38 @@ const wheel = {
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, r, a0, a0 + slice);
       ctx.closePath();
-      ctx.fillStyle =
-        called.includes(name) && $("tc-norepeat").checked
-          ? "#d9ded9"
-          : COLORS[i % COLORS.length];
+      // Bạn đã được gọi: ô màu phấn nhạt, chữ xám đậm (vẫn đọc được).
+      // Bạn đang được quay tới thì chưa tô nhạt, để không lộ kết quả.
+      const done =
+        name !== this.pending &&
+        called.includes(name) &&
+        $("tc-norepeat").checked;
+      ctx.fillStyle = done ? "#ece6d6" : COLORS[i % COLORS.length];
       ctx.fill();
       ctx.strokeStyle = "#fff";
       ctx.lineWidth = 3;
       ctx.stroke();
       ctx.save();
       ctx.rotate(a0 + slice / 2);
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = done ? "#6b6457" : "#fff";
       ctx.font = `800 ${font}px "Baloo 2", Nunito, sans-serif`;
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.shadowColor = "#0006";
-      ctx.shadowBlur = 4;
+      ctx.shadowColor = done ? "transparent" : "#0005";
+      ctx.shadowBlur = 3;
       const label = name.length > 18 ? name.slice(0, 17) + "…" : name;
       ctx.fillText(label, r - 24, 0, r - 120);
       ctx.restore();
     });
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.lineWidth = 14;
-    ctx.strokeStyle = "#1f3a33";
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = "#8a5a2b";
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, r - 9, 0, Math.PI * 2);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#f2c14e";
     ctx.stroke();
     ctx.restore();
   },
@@ -366,6 +373,7 @@ const wheel = {
     const from = this.angle;
     const to = wheelAngle(index, names.length, from);
     let last = sliceAt(from, names.length);
+    this.pending = name;
     await animate(5500, (t) => {
       this.angle = from + (to - from) * easeOut(t);
       const now = sliceAt(this.angle, names.length);
@@ -375,6 +383,7 @@ const wheel = {
       }
       this.draw();
     });
+    this.pending = null;
   },
 };
 
@@ -679,8 +688,8 @@ $("tc-full").addEventListener("click", () => {
 });
 document.addEventListener("fullscreenchange", () => {
   $("tc-full").textContent = document.fullscreenElement
-    ? "✕ Thoát toàn màn hình"
-    : "⛶ Toàn màn hình";
+    ? "Thoát toàn màn hình"
+    : "Toàn màn hình";
   if (game === "wheel" && currentNames().length >= 2) wheel.draw();
 });
 document.addEventListener("keydown", (e) => {

@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="/tro-choi/tro-choi.css" />
     <script type="module" src="/tro-choi/app.js"></script>
   </head>
-  <body>
+  <body class="tc-page">
     <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
     <header class="site-header">
       <div class="wrap">
@@ -61,7 +61,11 @@
     <main id="noi-dung">
       <section class="tc-intro">
         <div class="wrap">
-          <p class="eyebrow">Miễn phí cho thầy cô</p>
+          <ul class="tc-badges">
+            <li>Miễn phí</li>
+            <li>Không cần đăng nhập</li>
+            <li>Chạy tốt trên máy chiếu</li>
+          </ul>
           <h1>Trò chơi gọi tên học sinh</h1>
           <p class="lede">
             Dán danh sách lớp, chọn trò, bấm chơi. Danh sách chỉ lưu trên máy
@@ -84,12 +88,17 @@
               </button>
             </div>
             <div class="tc-options">
-              <label class="tc-check"
-                ><input type="checkbox" id="tc-norepeat" checked /> Không gọi
-                lại bạn đã gọi</label
+              <label class="tc-switch"
+                ><input type="checkbox" id="tc-norepeat" checked /><span
+                  aria-hidden="true"
+                ></span
+                >Không gọi lại bạn đã gọi</label
               >
-              <label class="tc-check"
-                ><input type="checkbox" id="tc-sound" checked /> Âm thanh</label
+              <label class="tc-switch"
+                ><input type="checkbox" id="tc-sound" checked /><span
+                  aria-hidden="true"
+                ></span
+                >Âm thanh</label
               >
             </div>
           </div>
@@ -101,7 +110,24 @@
               data-game="wheel"
               aria-selected="true"
             >
-              <span class="tc-game-icon" aria-hidden="true">🎡</span>
+              <span class="tc-game-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 32 32"
+                  width="40"
+                  height="40"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="16" cy="17" r="11" />
+                  <path
+                    d="M16 6v22M5 17h22M8.2 9.2l15.6 15.6M23.8 9.2 8.2 24.8"
+                  />
+                  <circle cx="16" cy="17" r="3" fill="currentColor" />
+                  <path d="M13 2h6l-3 5z" fill="currentColor" /></svg
+              ></span>
               <strong>Vòng quay</strong>
               <small>Quay bánh xe tên cả lớp</small>
             </button>
@@ -111,7 +137,38 @@
               data-game="cards"
               aria-selected="false"
             >
-              <span class="tc-game-icon" aria-hidden="true">🃏</span>
+              <span class="tc-game-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 32 32"
+                  width="40"
+                  height="40"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linejoin="round"
+                >
+                  <rect
+                    x="4"
+                    y="8"
+                    width="14"
+                    height="19"
+                    rx="3"
+                    transform="rotate(-10 11 17)"
+                  />
+                  <rect
+                    x="14"
+                    y="5"
+                    width="14"
+                    height="19"
+                    rx="3"
+                    fill="currentColor"
+                    fill-opacity=".18"
+                  />
+                  <path
+                    d="M21 11v7M18.5 13.5 21 11l2.5 2.5"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
               <strong>Lật thẻ</strong>
               <small>Chọn một thẻ số, lật ra tên</small>
             </button>
@@ -121,7 +178,25 @@
               data-game="race"
               aria-selected="false"
             >
-              <span class="tc-game-icon" aria-hidden="true">🏁</span>
+              <span class="tc-game-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 32 32"
+                  width="40"
+                  height="40"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 29V4" />
+                  <path d="M7 5h19v13H7" />
+                  <path
+                    d="M7 5h5v4H7zM17 5h5v4h-5zM12 9h5v5h-5zM22 9h4v5h-4zM7 14h5v4H7zM17 14h5v4h-5z"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg
+              ></span>
               <strong>Đua thú</strong>
               <small>Con vật của ai về đích trước</small>
             </button>
@@ -131,7 +206,31 @@
               data-game="slot"
               aria-selected="false"
             >
-              <span class="tc-game-icon" aria-hidden="true">🎰</span>
+              <span class="tc-game-icon" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 32 32"
+                  width="40"
+                  height="40"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="7" width="21" height="20" rx="4" />
+                  <rect
+                    x="7"
+                    y="12"
+                    width="13"
+                    height="8"
+                    rx="2"
+                    fill="currentColor"
+                    fill-opacity=".18"
+                  />
+                  <path d="M10 16h7" />
+                  <path d="M24 20h3V9" />
+                  <circle cx="27" cy="6.5" r="2.5" fill="currentColor" /></svg
+              ></span>
               <strong>Máy quay tên</strong>
               <small>Tên chạy dọc rồi dừng lại</small>
             </button>
@@ -141,7 +240,7 @@
             <div class="tc-stage-top">
               <span class="tc-count" id="tc-count"></span>
               <button type="button" class="tc-btn ghost small" id="tc-full">
-                ⛶ Toàn màn hình
+                Toàn màn hình
               </button>
             </div>
             <div class="tc-play" id="tc-play"></div>
@@ -178,11 +277,9 @@
         </div>
       </section>
 
-      <section class="band alt" aria-labelledby="tc-how">
+      <section class="tc-how" aria-labelledby="tc-how-title">
         <div class="wrap">
-          <div class="band-head">
-            <h2 id="tc-how">Dùng thế nào?</h2>
-          </div>
+          <h2 id="tc-how-title">Dùng thế nào?</h2>
           <ol class="tc-steps">
             <li>
               <strong>Dán danh sách lớp</strong> từ Excel hoặc Word, mỗi dòng

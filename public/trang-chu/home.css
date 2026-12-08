@@ -448,3 +448,15 @@ a.app-card:hover {
   border-color: var(--sun-ink);
   color: var(--sun-ink);
 }
+.games-icons li:nth-child(1) {
+  color: #e8590c;
+}
+.games-icons li:nth-child(2) {
+  color: #1971c2;
+}
+.games-icons li:nth-child(3) {
+  color: #2b8a3e;
+}
+.games-icons li:nth-child(4) {
+  color: #c2255c;
+}
