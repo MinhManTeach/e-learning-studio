@@ -739,7 +739,7 @@ const marbles = {
       const w = (trophy.naturalWidth / trophy.naturalHeight) * h;
       ctx.drawImage(trophy, ex + 65 - w / 2, ey + 50 - h, w, h);
     }
-    ctx.fillStyle = "#2b8a3e";
+    ctx.fillStyle = "#fff";
     ctx.fillText("Đích", ex + 65, ey - 66);
     // Bi: bi về sau vẽ trước để bi dẫn đầu nằm trên.
     const order = this.pos.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
