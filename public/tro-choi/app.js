@@ -214,7 +214,7 @@ async function go() {
       behavior: reduceMotion ? "auto" : "smooth",
       block: "start",
     });
-  if (game === "cards") return cardsRandom();
+  if (GAMES[game].tiles) return tilesRandom(GAMES[game]);
   busy = true;
   $("tc-go").disabled = true;
   const name = draw();
@@ -387,67 +387,105 @@ const wheel = {
   },
 };
 
-// ---------- Trò 2: Lật thẻ ----------
-const cards = {
-  order: [],
-  flipped: new Set(),
-  render() {
-    const names = currentNames();
-    this.order = shuffle(names);
-    this.flipped = new Set();
-    const grid = document.createElement("div");
-    grid.className = "tc-cards";
-    grid.style.setProperty(
-      "--cols",
-      String(Math.ceil(Math.sqrt(names.length * 1.6))),
-    );
-    this.order.forEach((name, i) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "tc-card";
-      card.style.setProperty("--c", COLORS[i % COLORS.length]);
-      card.setAttribute("aria-label", `Thẻ số ${i + 1}`);
-      const inner = document.createElement("span");
-      inner.className = "tc-card-inner";
-      const back = document.createElement("span");
-      back.className = "tc-card-back";
-      back.textContent = String(i + 1);
-      const face = document.createElement("span");
-      face.className = "tc-card-face";
-      face.textContent = name;
-      inner.append(back, face);
-      card.append(inner);
-      card.addEventListener("click", () => this.flip(i));
-      grid.append(card);
-    });
-    $("tc-play").replaceChildren(grid);
-  },
-  async flip(i) {
-    if (busy || this.flipped.has(i)) return;
-    const name = this.order[i];
-    hideResult();
-    this.flipped.add(i);
-    if (!called.includes(name) || !$("tc-norepeat").checked)
-      called = [...called, name];
-    const card = $("tc-play").children[0].children[i];
-    card.classList.add("open");
-    card.setAttribute("aria-label", `Thẻ số ${i + 1}: ${name}`);
-    tone(660, 0, 0.12);
-    busy = true;
-    await wait(reduceMotion ? 100 : 700);
-    busy = false;
-    showResult(name);
-  },
-};
+/** Trò dạng ô úp (lật thẻ, khu phố): mỗi ô giữ một tên đã trộn, bấm ô nào
+ * mở ô đó; nút Bắt đầu cho đèn chạy qua các ô còn úp rồi mở một ô. */
+function tileGame({ gridClass, tileClass, label, build, spread = 1.6 }) {
+  return {
+    tiles: true,
+    order: [],
+    flipped: new Set(),
+    render() {
+      const names = currentNames();
+      this.order = shuffle(names);
+      this.flipped = new Set();
+      const grid = document.createElement("div");
+      grid.className = gridClass;
+      grid.style.setProperty(
+        "--cols",
+        String(Math.ceil(Math.sqrt(names.length * spread))),
+      );
+      this.order.forEach((name, i) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = tileClass;
+        tile.style.setProperty("--c", COLORS[i % COLORS.length]);
+        tile.setAttribute("aria-label", `${label} số ${i + 1}`);
+        build(tile, i + 1, name);
+        tile.addEventListener("click", () => this.flip(i));
+        grid.append(tile);
+      });
+      $("tc-play").replaceChildren(grid);
+    },
+    async flip(i) {
+      if (busy || this.flipped.has(i)) return;
+      const name = this.order[i];
+      hideResult();
+      this.flipped.add(i);
+      if (!called.includes(name) || !$("tc-norepeat").checked)
+        called = [...called, name];
+      const tile = $("tc-play").children[0].children[i];
+      tile.classList.add("open");
+      tile.setAttribute("aria-label", `${label} số ${i + 1}: ${name}`);
+      tone(660, 0, 0.12);
+      busy = true;
+      await wait(reduceMotion ? 100 : 800);
+      busy = false;
+      showResult(name);
+    },
+  };
+}
 
-/** Nút Bắt đầu ở trò lật thẻ: đèn chạy qua các thẻ úp rồi lật một thẻ. */
-async function cardsRandom() {
-  const closed = cards.order
-    .map((_, i) => i)
-    .filter((i) => !cards.flipped.has(i));
+// ---------- Trò 2: Lật thẻ ----------
+const cards = tileGame({
+  gridClass: "tc-cards",
+  tileClass: "tc-card",
+  label: "Thẻ",
+  build(tile, number, name) {
+    const inner = document.createElement("span");
+    inner.className = "tc-card-inner";
+    const back = document.createElement("span");
+    back.className = "tc-card-back";
+    back.textContent = String(number);
+    const face = document.createElement("span");
+    face.className = "tc-card-face";
+    face.textContent = name;
+    inner.append(back, face);
+    tile.append(inner);
+  },
+});
+
+// ---------- Trò 5: Khu phố may mắn ----------
+const street = tileGame({
+  gridClass: "tc-street",
+  tileClass: "tc-house",
+  label: "Nhà",
+  spread: 3.2,
+  build(tile, number, name) {
+    const roof = document.createElement("span");
+    roof.className = "tc-roof";
+    const body = document.createElement("span");
+    body.className = "tc-house-body";
+    const w1 = document.createElement("span");
+    w1.className = "tc-window";
+    const w2 = document.createElement("span");
+    w2.className = "tc-window";
+    const door = document.createElement("span");
+    door.className = "tc-door";
+    door.textContent = String(number);
+    body.append(w1, w2, door);
+    const sign = document.createElement("span");
+    sign.className = "tc-sign";
+    sign.textContent = name;
+    tile.append(roof, body, sign);
+  },
+});
+
+/** Nút Bắt đầu ở trò dạng ô: đèn chạy qua các ô còn úp rồi mở một ô. */
+async function tilesRandom(g) {
+  const closed = g.order.map((_, i) => i).filter((i) => !g.flipped.has(i));
   if (!closed.length) {
     called = [];
-    cards.render();
+    g.render();
     renderHistory();
     return;
   }
@@ -470,7 +508,7 @@ async function cardsRandom() {
   grid.children[at].classList.remove("lit");
   busy = false;
   $("tc-go").disabled = false;
-  await cards.flip(target);
+  await g.flip(target);
 }
 
 // ---------- Trò 3: Đua thú ----------
@@ -593,7 +631,275 @@ const slot = {
   },
 };
 
-const GAMES = { wheel, cards, race, slot };
+// ---------- Trò 6: Đua bi ----------
+/** Đường lăn ngoằn ngoèo trên khung 900×540: bi đi từ trên xuống dưới. */
+const TRACK = [
+  [70, 70],
+  [820, 140],
+  [90, 230],
+  [820, 320],
+  [90, 410],
+  [760, 480],
+];
+function trackPoint(p) {
+  const segs = [];
+  let total = 0;
+  for (let i = 1; i < TRACK.length; i++) {
+    const [x0, y0] = TRACK[i - 1];
+    const [x1, y1] = TRACK[i];
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    segs.push({ x0, y0, x1, y1, len });
+    total += len;
+  }
+  let d = Math.max(0, Math.min(1, p)) * total;
+  for (const g of segs) {
+    if (d <= g.len) {
+      const t = d / g.len;
+      const nx = -(g.y1 - g.y0) / g.len;
+      const ny = (g.x1 - g.x0) / g.len;
+      return {
+        x: g.x0 + (g.x1 - g.x0) * t,
+        y: g.y0 + (g.y1 - g.y0) * t,
+        nx,
+        ny,
+      };
+    }
+    d -= g.len;
+  }
+  const last = segs[segs.length - 1];
+  return { x: last.x1, y: last.y1, nx: 0, ny: 1 };
+}
+
+const marbles = {
+  render(players = null) {
+    const names = currentNames();
+    this.players = players ?? names.slice(0, RACE_MAX);
+    this.pos = this.players.map(() => 0);
+    const box = document.createElement("div");
+    box.className = "tc-marbles";
+    const canvas = document.createElement("canvas");
+    canvas.width = 900;
+    canvas.height = 540;
+    const legend = document.createElement("ol");
+    legend.className = "tc-marble-legend";
+    this.players.forEach((name, i) => {
+      const li = document.createElement("li");
+      li.style.setProperty("--c", COLORS[i % COLORS.length]);
+      li.textContent = name;
+      legend.append(li);
+    });
+    box.append(canvas, legend);
+    if (names.length > RACE_MAX) {
+      const note = document.createElement("p");
+      note.className = "tc-race-note";
+      note.textContent = `Mỗi lượt ${RACE_MAX} bạn được bốc ngẫu nhiên vào đường lăn.`;
+      box.append(note);
+    }
+    $("tc-play").replaceChildren(box);
+    this.canvas = canvas;
+    this.legend = legend;
+    this.draw();
+  },
+  draw(leader = -1) {
+    const ctx = this.canvas.getContext("2d");
+    ctx.clearRect(0, 0, 900, 540);
+    // Máng lăn: viền gỗ, lòng máng sáng.
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    for (const [w, c] of [
+      [62, "#6f4520"],
+      [54, "#b07a43"],
+      [40, "#f3e3c3"],
+    ]) {
+      ctx.beginPath();
+      TRACK.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.lineWidth = w;
+      ctx.strokeStyle = c;
+      ctx.stroke();
+    }
+    // Cổng xuất phát và cốc đích.
+    const [sx, sy] = TRACK[0];
+    ctx.fillStyle = "#2b8a3e";
+    ctx.beginPath();
+    ctx.roundRect(sx - 44, sy - 52, 88, 26, 8);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = '800 18px "Baloo 2", Nunito, sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText("Xuất phát", sx, sy - 33);
+    const [ex, ey] = TRACK[TRACK.length - 1];
+    ctx.fillStyle = "#ffc93c";
+    ctx.beginPath();
+    ctx.moveTo(ex + 20, ey - 30);
+    ctx.lineTo(ex + 110, ey - 30);
+    ctx.lineTo(ex + 96, ey + 40);
+    ctx.lineTo(ex + 34, ey + 40);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#3b2a00";
+    ctx.fillText("Đích", ex + 65, ey + 12);
+    // Bi: bi về sau vẽ trước để bi dẫn đầu nằm trên.
+    const order = this.pos.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
+    for (const [p, i] of order) {
+      const pt = trackPoint(p);
+      const off = ((i % 4) - 1.5) * 7;
+      const x = pt.x + pt.nx * off;
+      const y = pt.y + pt.ny * off - 4;
+      const c = COLORS[i % COLORS.length];
+      const g = ctx.createRadialGradient(x - 5, y - 6, 2, x, y, 16);
+      g.addColorStop(0, "#fff");
+      g.addColorStop(0.25, c);
+      g.addColorStop(1, c);
+      ctx.beginPath();
+      ctx.arc(x, y, 15, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#0004";
+      ctx.stroke();
+      // Sọc xoay theo quãng đường cho cảm giác bi đang lăn.
+      const a = p * 120;
+      ctx.beginPath();
+      ctx.arc(x, y, 9, a, a + 1.4);
+      ctx.strokeStyle = "#ffffffb0";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      if (i === leader) {
+        ctx.fillStyle = "#fff";
+        ctx.strokeStyle = "#1f3a33";
+        ctx.lineWidth = 4;
+        ctx.font = '800 22px "Baloo 2", Nunito, sans-serif';
+        const label = this.players[i];
+        ctx.strokeText(label, x, y - 24);
+        ctx.fillText(label, x, y - 24);
+      }
+    }
+  },
+  async play(name) {
+    const names = currentNames();
+    const others = shuffle(names.filter((n) => n !== name)).slice(
+      0,
+      RACE_MAX - 1,
+    );
+    const players = shuffle([name, ...others]);
+    this.render(players);
+    const winner = players.indexOf(name);
+    const plan = racePlan(players.length, winner, 50);
+    for (const [k, high] of [
+      [0, false],
+      [1, false],
+      [2, true],
+    ]) {
+      beep(high);
+      if (k < 2) await wait(reduceMotion ? 50 : 450);
+    }
+    const steps = plan[0].length;
+    let last = -1;
+    await animate(7000, (t) => {
+      const f = t * steps;
+      const s = Math.min(steps - 1, Math.floor(f));
+      const frac = f - s;
+      if (s !== last && s % 3 === 0)
+        tone(300 + Math.random() * 200, 0, 0.05, "sine", 0.06);
+      last = s;
+      this.pos = plan.map((lane) => {
+        const prev = s === 0 ? 0 : lane[s - 1];
+        return prev + (lane[s] - prev) * frac;
+      });
+      let lead = 0;
+      this.pos.forEach((p, i) => p > this.pos[lead] && (lead = i));
+      this.draw(lead);
+    });
+    this.legend.children[winner]?.classList.add("win");
+    await wait(300);
+  },
+};
+
+// ---------- Trò 7: UFO bắt học sinh ----------
+const ufo = {
+  render(keep = null) {
+    const names = currentNames();
+    const scene = document.createElement("div");
+    scene.className = "tc-ufo-scene";
+    const craft = document.createElement("div");
+    craft.className = "tc-ufo";
+    craft.setAttribute("aria-hidden", "true");
+    const dome = document.createElement("span");
+    dome.className = "tc-ufo-dome";
+    const disc = document.createElement("span");
+    disc.className = "tc-ufo-disc";
+    const beam = document.createElement("span");
+    beam.className = "tc-ufo-beam";
+    craft.append(beam, dome, disc);
+    const crowd = document.createElement("div");
+    crowd.className = "tc-crowd";
+    this.kids = new Map();
+    names.forEach((name, i) => {
+      const kid = document.createElement("span");
+      kid.className = "tc-kid";
+      kid.style.setProperty("--c", COLORS[i % COLORS.length]);
+      if (name !== keep && called.includes(name) && $("tc-norepeat").checked)
+        kid.classList.add("gone");
+      const face = document.createElement("span");
+      face.className = "tc-kid-face";
+      face.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.className = "tc-kid-name";
+      label.textContent = name;
+      kid.append(face, label);
+      crowd.append(kid);
+      this.kids.set(name, kid);
+    });
+    scene.append(craft, crowd);
+    $("tc-play").replaceChildren(scene);
+    this.scene = scene;
+    this.craft = craft;
+    // Đĩa bay chờ ở giữa phía trên.
+    craft.style.transform = `translate(${scene.clientWidth / 2}px, 10px)`;
+  },
+  /** Đưa đĩa bay tới ngay trên đầu một bạn. */
+  moveTo(kid) {
+    const box = this.scene.getBoundingClientRect();
+    const r = kid.getBoundingClientRect();
+    const x = r.left - box.left + r.width / 2;
+    const y = Math.max(10, r.top - box.top - 150);
+    this.craft.style.transform = `translate(${x}px, ${y}px)`;
+    return { x, y };
+  },
+  async play(name) {
+    this.render(name);
+    const target = this.kids.get(name);
+    const pool = [...this.kids.values()].filter(
+      (k) => !k.classList.contains("gone") && k !== target,
+    );
+    const hops = reduceMotion ? 0 : Math.min(5, pool.length);
+    await wait(50);
+    for (let k = 0; k < hops; k++) {
+      const kid = pool[Math.floor(Math.random() * pool.length)];
+      this.moveTo(kid);
+      tone(520 + k * 60, 0, 0.25, "sine", 0.08);
+      await wait(650);
+      this.craft.classList.add("scan");
+      await wait(250);
+      this.craft.classList.remove("scan");
+    }
+    const at = this.moveTo(target);
+    await wait(reduceMotion ? 50 : 700);
+    this.craft.classList.add("beam-on");
+    tone(220, 0, 1.2, "sawtooth", 0.05);
+    tone(330, 0.1, 1.1, "sine", 0.08);
+    await wait(reduceMotion ? 50 : 400);
+    const r = target.getBoundingClientRect();
+    const box = this.scene.getBoundingClientRect();
+    const dy = at.y + 40 - (r.top - box.top);
+    target.classList.add("lifted");
+    target.style.transform = `translateY(${dy}px) scale(0.5)`;
+    await wait(reduceMotion ? 100 : 1300);
+    this.craft.classList.remove("beam-on");
+  },
+};
+
+const GAMES = { wheel, cards, race, slot, street, marbles, ufo };
 
 function renderGame() {
   const names = currentNames();
@@ -612,7 +918,12 @@ function renderGame() {
     return;
   }
   GAMES[game].render();
-  $("tc-go").textContent = game === "cards" ? "Bốc thẻ ngẫu nhiên" : "Bắt đầu";
+  $("tc-go").textContent =
+    game === "cards"
+      ? "Bốc thẻ ngẫu nhiên"
+      : game === "street"
+        ? "Gõ cửa ngẫu nhiên"
+        : "Bắt đầu";
 }
 
 // ---------- Gắn sự kiện ----------

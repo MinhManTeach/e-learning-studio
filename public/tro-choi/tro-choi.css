@@ -249,7 +249,8 @@
 }
 @media (min-width: 760px) {
   .tc-games {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
   }
 }
 .tc-games button {
@@ -279,6 +280,15 @@
 }
 .tc-games button[data-game="slot"] {
   --tone: #c2255c;
+}
+.tc-games button[data-game="street"] {
+  --tone: #c96a00;
+}
+.tc-games button[data-game="marbles"] {
+  --tone: #0b7285;
+}
+.tc-games button[data-game="ufo"] {
+  --tone: #6741d9;
 }
 .tc-games button:hover {
   transform: translateY(-3px);
@@ -321,7 +331,7 @@
   padding: 0 6px;
 }
 .tc-games strong {
-  font: 800 19px/1.2 var(--display);
+  font: 800 17px/1.2 var(--display);
 }
 .tc-games button[aria-selected="true"] strong {
   color: var(--tone);
@@ -928,6 +938,298 @@
   .tc-result,
   .tc-result-card,
   .tc-runner.win {
+    animation: none;
+  }
+}
+
+/* Trò 5: khu phố may mắn */
+.tc-street {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  gap: 22px 14px;
+  width: 100%;
+  padding-top: 28px;
+}
+.tc-house {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.tc-roof {
+  width: 100%;
+  height: 0;
+  padding-bottom: 34%;
+  background: var(--c);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: brightness(0.9);
+}
+.tc-house-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  width: 84%;
+  aspect-ratio: 5 / 4;
+  padding: 10% 10% 0;
+  border-radius: 0 0 6px 6px;
+  background: #fff6e4;
+  box-shadow: 0 5px 0 #0003;
+}
+.tc-window {
+  height: 0;
+  padding-bottom: 80%;
+  border: 3px solid #8a5a2b;
+  border-radius: 4px;
+  background: #9fd3f5;
+  transition: background 0.15s;
+}
+.tc-house.lit .tc-window {
+  background: #ffe066;
+  box-shadow: 0 0 14px #ffe066;
+}
+.tc-door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  height: 52%;
+  border-radius: 8px 8px 0 0;
+  background: var(--c);
+  color: #fff;
+  font: 800 clamp(14px, 1.8vw, 22px) / 1 var(--display);
+  transform: translateX(-50%);
+  transform-origin: left center;
+  transition: transform 0.5s;
+}
+.tc-house.open .tc-door {
+  transform: translateX(-50%) perspective(300px) rotateY(-75deg);
+}
+.tc-sign {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  max-width: 120%;
+  padding: 4px 12px;
+  overflow: hidden;
+  border: 3px solid var(--c);
+  border-radius: 10px;
+  background: #fffef8;
+  color: var(--ink);
+  font: 800 clamp(14px, 1.7vw, 22px) / 1.1 var(--display);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.6);
+  transition:
+    opacity 0.3s 0.3s,
+    transform 0.3s 0.3s;
+  pointer-events: none;
+}
+.tc-house.open .tc-sign {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.tc-house.lit .tc-house-body {
+  outline: 4px solid var(--sunny);
+}
+.tc-stage:fullscreen .tc-street {
+  height: 100%;
+  align-content: center;
+}
+
+/* Trò 6: đua bi */
+.tc-marbles {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  justify-items: center;
+}
+.tc-marbles canvas {
+  width: min(100%, 860px, 92vh);
+  height: auto;
+  aspect-ratio: 900 / 540;
+}
+.tc-stage:fullscreen .tc-marbles canvas {
+  width: min(100%, 120vh);
+}
+.tc-marble-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tc-marble-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 2px 4px;
+  border-radius: 999px;
+  background: var(--chalk);
+  color: var(--ink);
+  font-weight: 800;
+}
+.tc-marble-legend li::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 15%, var(--c) 30%);
+}
+.tc-marble-legend li.win {
+  background: var(--sunny);
+  color: var(--sunny-ink);
+}
+
+/* Trò 7: UFO bắt học sinh */
+.tc-ufo-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 440px;
+  padding-top: 190px;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 34% 8%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 58% 22%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 76% 12%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 90% 30%, #fff 50%, transparent 51%),
+    linear-gradient(#1d2b64 0%, #3a3f9a 62%, #2b8a3e 62.1%, #2f9e44 100%);
+}
+.tc-stage:fullscreen .tc-ufo-scene {
+  height: 100%;
+}
+.tc-ufo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 140px;
+  height: 120px;
+  margin-left: -70px;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.tc-ufo-dome {
+  position: absolute;
+  top: 0;
+  left: 38px;
+  width: 64px;
+  height: 40px;
+  border-radius: 32px 32px 6px 6px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff 0 12%,
+    #9be7ff 40%,
+    #4fb3d9
+  );
+}
+.tc-ufo-disc {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 140px;
+  height: 34px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 20% 60%, #ffe066 0 5px, transparent 6px),
+    radial-gradient(circle at 50% 70%, #ff8787 0 5px, transparent 6px),
+    radial-gradient(circle at 80% 60%, #69db7c 0 5px, transparent 6px),
+    linear-gradient(#d0d7e1, #8792a2);
+  box-shadow: 0 6px 12px #0006;
+  animation: tc-hover 1.6s ease-in-out infinite;
+}
+.tc-ufo-beam {
+  position: absolute;
+  top: 56px;
+  left: 30px;
+  width: 80px;
+  height: 160px;
+  background: linear-gradient(#fff6a0cc, #fff6a000);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tc-ufo.scan .tc-ufo-beam {
+  opacity: 0.45;
+}
+.tc-ufo.beam-on .tc-ufo-beam {
+  opacity: 1;
+}
+@keyframes tc-hover {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.tc-crowd {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 10px;
+  padding: 16px 16px 24px;
+}
+.tc-kid {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  transition:
+    transform 1.2s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 1.2s;
+}
+.tc-kid-face {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 45%, #1f1f1f 0 2.5px, transparent 3px),
+    radial-gradient(circle at 65% 45%, #1f1f1f 0 2.5px, transparent 3px),
+    #ffd8b0;
+  box-shadow: 0 -6px 0 -1px var(--c);
+}
+.tc-kid-name {
+  max-width: 110px;
+  padding: 1px 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tc-kid.gone {
+  opacity: 0.25;
+}
+.tc-kid.lifted {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-ufo,
+  .tc-kid,
+  .tc-door,
+  .tc-sign {
+    transition: none;
+  }
+  .tc-ufo-disc {
     animation: none;
   }
 }
