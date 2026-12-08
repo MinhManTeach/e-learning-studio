@@ -1,5 +1,7 @@
 # E-Learning Studio — Phase 2A
 
+> **Làm tiếp dự án lopso.vn?** Đọc [docs/LOPSO_HIEN_TRANG.md](docs/LOPSO_HIEN_TRANG.md) trước: các trang đang có, máy chủ, VPS và cách cập nhật.
+
 Ứng dụng biên soạn bài giảng cho giáo viên bằng React, TypeScript và Vite. Schema hiện tại: **2.2**.
 
 ## Chạy tại máy

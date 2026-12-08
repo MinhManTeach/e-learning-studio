@@ -1,5 +1,7 @@
 # Bàn giao giữa các phiên Claude (cập nhật 2026-10-10, 23:40)
 
+> Ghi chép cũ. Hiện trạng mới nhất: [LOPSO_HIEN_TRANG.md](LOPSO_HIEN_TRANG.md).
+
 ## LÀM TIẾP TỪ ĐÂY (phiên 10/10 dừng lúc 23:40)
 - `main` = tất cả đã duyệt: SCORM 2004, giọng đọc + "Tạo giọng đọc", nhiều đáp án đúng, Haiku mặc định.
 - Nhánh `claude/web-accounts` (CHƯA gộp, CI 876/876 xanh): bản web có đăng nhập Google + lượt AI + PayOS.
