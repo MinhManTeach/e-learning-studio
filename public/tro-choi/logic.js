@@ -348,3 +348,39 @@ export function removeClass(state, title) {
       state.current === title ? (classes[0]?.title ?? null) : state.current,
   };
 }
+
+// ---- Chơi thử khi chưa đăng nhập: mỗi ngày vài lượt gọi trên máy này ----
+
+export const TRIAL_PER_DAY = 3;
+const TRIAL_KEY = "lopso.tro-choi.trial";
+
+/** Ngày theo giờ Việt Nam (UTC+7), ví dụ "2026-12-08". */
+export function vnDay(ms) {
+  return new Date(ms + 7 * 3_600_000).toISOString().slice(0, 10);
+}
+
+/** Số lượt chơi thử còn lại hôm nay. */
+export function trialLeft(storage, day, perDay = TRIAL_PER_DAY) {
+  try {
+    const data = JSON.parse(storage.getItem(TRIAL_KEY) ?? "null");
+    const used = data && data.day === day ? Number(data.used) || 0 : 0;
+    return Math.max(0, perDay - used);
+  } catch {
+    return perDay;
+  }
+}
+
+/** Ghi thêm một lượt chơi thử; trả về số lượt còn lại. */
+export function useTrial(storage, day, perDay = TRIAL_PER_DAY) {
+  const left = trialLeft(storage, day, perDay);
+  if (left <= 0) return 0;
+  try {
+    storage.setItem(
+      TRIAL_KEY,
+      JSON.stringify({ day, used: perDay - left + 1 }),
+    );
+  } catch {
+    /* không lưu được thì thôi */
+  }
+  return left - 1;
+}

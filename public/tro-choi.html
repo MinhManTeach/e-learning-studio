@@ -6,12 +6,12 @@
     <meta name="theme-color" content="#1d705b" />
     <meta
       name="description"
-      content="Trò chơi gọi tên học sinh ngẫu nhiên miễn phí cho thầy cô: vòng quay, lật thẻ, đua thú, đua bi, khu phố may mắn, UFO bắt học sinh, máy quay tên. Dán danh sách lớp là chơi, không cần đăng nhập."
+      content="Trò chơi gọi tên học sinh ngẫu nhiên miễn phí cho thầy cô: vòng quay, lật thẻ, đua thú, đua bi, khu phố may mắn, UFO bắt học sinh, máy quay tên. Dán danh sách lớp là chơi thử ngay; đăng nhập Google để chơi không giới hạn."
     />
     <meta property="og:title" content="Trò chơi gọi tên miễn phí · lopso.vn" />
     <meta
       property="og:description"
-      content="Vòng quay, lật thẻ, đua thú, đua bi, khu phố may mắn, UFO bắt học sinh, máy quay tên. Dán danh sách lớp là chơi ngay trên máy chiếu, miễn phí, không cần đăng nhập."
+      content="Vòng quay, lật thẻ, đua thú, đua bi, khu phố may mắn, UFO bắt học sinh, máy quay tên. Dán danh sách lớp là chơi ngay trên máy chiếu, miễn phí với tài khoản Google."
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
@@ -63,19 +63,29 @@
         <div class="wrap">
           <ul class="tc-badges">
             <li>Miễn phí</li>
-            <li>Không cần đăng nhập</li>
+            <li>Đăng nhập Google để chơi không giới hạn</li>
             <li>Chạy tốt trên máy chiếu</li>
           </ul>
           <h1>Trò chơi gọi tên học sinh</h1>
           <p class="lede">
             Dán danh sách lớp, chọn trò, bấm chơi. Danh sách chỉ lưu trên máy
-            này, không gửi đi đâu và không cần đăng nhập.
+            này, không gửi đi đâu. Chưa đăng nhập thì được chơi thử 3 lượt gọi
+            mỗi ngày; đăng nhập Google (miễn phí) để chơi không giới hạn.
           </p>
         </div>
       </section>
 
       <section class="tc-main">
         <div class="wrap">
+          <div class="tc-login" id="tc-login" hidden>
+            <span id="tc-login-text"></span>
+            <a
+              class="tc-btn"
+              id="tc-login-link"
+              href="/auth/google?next=%2Ftro-choi"
+              >Đăng nhập bằng Google</a
+            >
+          </div>
           <div class="tc-bar">
             <div class="tc-class">
               <label for="tc-class-select">Lớp</label>
@@ -306,6 +316,27 @@
           <button type="submit" class="tc-btn" id="tc-save">Lưu</button>
         </div>
       </form>
+    </dialog>
+
+    <dialog
+      class="tc-dialog"
+      id="tc-login-dialog"
+      aria-labelledby="tc-login-title"
+    >
+      <h2 id="tc-login-title">Hết lượt chơi thử hôm nay</h2>
+      <p>
+        Thầy cô đăng nhập bằng tài khoản Google (miễn phí) để chơi không giới
+        hạn. Danh sách lớp vẫn chỉ lưu trên máy này.
+      </p>
+      <div class="tc-dialog-actions">
+        <span class="tc-spacer"></span>
+        <button type="button" class="tc-btn ghost" id="tc-login-close">
+          Để sau
+        </button>
+        <a class="tc-btn" href="/auth/google?next=%2Ftro-choi"
+          >Đăng nhập bằng Google</a
+        >
+      </div>
     </dialog>
 
     <footer class="site-footer">

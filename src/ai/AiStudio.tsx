@@ -59,7 +59,7 @@ const messages: Record<string, string> = {
   AUTH_REQUIRED:
     "Phiên đăng nhập đã hết. Hãy đăng nhập lại bằng Google rồi thử lại.",
   AI_NO_CREDITS:
-    "Bạn đã dùng hết lượt AI. Hãy mua thêm lượt ở trang chủ (mục tài khoản) rồi thử lại.",
+    "Bạn đã dùng hết lượt AI. Mỗi tháng có 1 lượt miễn phí; muốn dùng thêm, hãy mua lượt ở trang chủ (mục tài khoản).",
   AI_ONE_AT_A_TIME:
     "AI đang thiết kế một bài khác của bạn. Đợi bài đó xong rồi thử lại.",
   AI_INPUT_TOO_LARGE:
