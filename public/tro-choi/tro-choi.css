@@ -941,45 +941,66 @@
 }
 
 /* Trò 5: khu phố may mắn */
+/* Mỗi hàng nhà nằm trên một con đường: đường là ::after của từng nhà, các
+   nhà sát nhau (không cách cột) nên đường nối liền thành một dải. */
 .tc-street {
-  max-width: 1000px;
+  --road: 40px;
+  position: relative;
+  isolation: isolate; /* để đường (z-index -1) nằm trên ảnh nền */
+  max-width: 1040px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
-  gap: 22px 14px;
+  gap: 26px 0;
   width: 100%;
-  padding-top: 28px;
+  padding: 30px 14px 14px;
+  border-radius: 14px;
+  background: url("/tro-choi/img/street-bg.webp") center / cover;
 }
 .tc-house {
   position: relative;
   display: grid;
   justify-items: center;
-  padding: 0;
+  padding: 0 0 var(--road);
   border: 0;
   background: none;
   font: inherit;
   cursor: pointer;
 }
-.tc-house img {
+.tc-house::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: var(--road);
+  border-top: 6px solid #d9dee8;
+  border-bottom: 4px solid #d9dee8;
+  background:
+    linear-gradient(90deg, #fff 0 50%, transparent 0) center / 32px 4px repeat-x,
+    #4b5263;
+}
+.tc-house > img:first-child {
   display: block;
-  width: 100%;
+  width: 84%;
   height: auto;
   filter: drop-shadow(0 4px 0 #0003);
   transition:
     filter 0.15s,
     transform 0.15s;
 }
-.tc-house.lit img {
+.tc-house.lit > img:first-child {
   filter: drop-shadow(0 0 10px #ffe066) drop-shadow(0 0 4px #ffe066);
   transform: scale(1.06);
 }
-.tc-house.open img {
+.tc-house.open > img:first-child {
   filter: saturate(0.35) brightness(1.08);
 }
 /* Số nhà: biển tròn đặt lên cửa của hình ngôi nhà. */
 .tc-door {
   position: absolute;
-  bottom: 14%;
+  bottom: calc(var(--road) + 11%);
   left: 50%;
   display: grid;
   place-items: center;
@@ -1018,6 +1039,31 @@
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
 }
+/* Quà ông già Noel để lại trước cửa nhà đã mở. */
+.tc-gift {
+  position: absolute;
+  right: 4%;
+  bottom: calc(var(--road) - 6px);
+  width: 30%;
+  transform: scale(0);
+  transform-origin: bottom center;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+}
+.tc-house.open .tc-gift {
+  transform: scale(1);
+}
+.tc-santa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: clamp(56px, 7vw, 84px);
+  transform: translate(var(--x, 0), var(--y, 0)) scaleX(var(--dir, 1));
+  transition: transform 1s ease-in-out;
+  filter: drop-shadow(0 4px 2px #0005);
+  pointer-events: none;
+}
 .tc-stage:fullscreen .tc-street {
   height: 100%;
   align-content: center;
@@ -1031,6 +1077,8 @@
   justify-items: center;
 }
 .tc-marbles canvas {
+  border-radius: 14px;
+  background: url("/tro-choi/img/marbles-bg.webp") center / cover;
   width: min(100%, 860px, 92vh);
   height: auto;
   aspect-ratio: 900 / 540;
@@ -1190,7 +1238,9 @@
   .tc-ufo,
   .tc-kid,
   .tc-door,
-  .tc-sign {
+  .tc-sign,
+  .tc-gift,
+  .tc-santa {
     transition: none;
   }
   .tc-ufo-ship {

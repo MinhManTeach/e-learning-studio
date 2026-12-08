@@ -397,9 +397,18 @@ const wheel = {
 };
 
 /** Trò dạng ô úp (lật thẻ, khu phố): mỗi ô giữ một tên đã trộn, bấm ô nào
- * mở ô đó; nút Bắt đầu cho đèn chạy qua các ô còn úp rồi mở một ô. */
-function tileGame({ gridClass, tileClass, label, build, spread = 1.6 }) {
+ * mở ô đó; nút Bắt đầu cho đèn chạy qua các ô còn úp rồi mở một ô.
+ * Trò nào có setup/visit (khu phố) thì có nhân vật đi tới từng ô. */
+function tileGame({
+  gridClass,
+  tileClass,
+  label,
+  build,
+  spread = 1.6,
+  ...extra
+}) {
   return {
+    ...extra,
     tiles: true,
     order: [],
     flipped: new Set(),
@@ -424,11 +433,16 @@ function tileGame({ gridClass, tileClass, label, build, spread = 1.6 }) {
         grid.append(tile);
       });
       $("tc-play").replaceChildren(grid);
+      this.setup?.(grid);
     },
     async flip(i) {
       if (busy || this.flipped.has(i)) return;
       const name = this.order[i];
       hideResult();
+      if (this.visit) {
+        busy = true;
+        await this.visit($("tc-play").children[0].children[i]);
+      }
       this.flipped.add(i);
       if (!called.includes(name) || !$("tc-norepeat").checked)
         called = [...called, name];
@@ -477,7 +491,44 @@ const street = tileGame({
     const sign = document.createElement("span");
     sign.className = "tc-sign";
     sign.textContent = name;
-    tile.append(house, door, sign);
+    tile.append(house, door, picture("gift", "tc-gift"), sign);
+  },
+  /** Ông già Noel đi dạo trên các con đường, chờ được gọi đi phát quà. */
+  setup(grid) {
+    this.santa = picture("santa", "tc-santa");
+    this.santaX = null;
+    grid.append(this.santa);
+    requestAnimationFrame(() => this.walkTo(grid.children[0]));
+    clearInterval(this.idle);
+    if (reduceMotion) return;
+    this.idle = setInterval(() => {
+      if (!grid.isConnected) return clearInterval(this.idle);
+      if (busy) return;
+      const homes = grid.querySelectorAll(".tc-house:not(.open)");
+      if (homes.length)
+        this.walkTo(homes[Math.floor(Math.random() * homes.length)]);
+    }, 2800);
+  },
+  /** Đưa ông già Noel tới đoạn đường trước cửa một nhà; trả về số ms đi. */
+  walkTo(tile) {
+    const s = this.santa;
+    const x = tile.offsetLeft + tile.offsetWidth / 2 - s.offsetWidth / 2;
+    const y = tile.offsetTop + tile.offsetHeight - s.offsetHeight - 6;
+    const first = this.santaX === null;
+    const dist = first ? 0 : Math.hypot(x - this.santaX, y - this.santaY);
+    const secs = reduceMotion || first ? 0 : Math.min(1.4, 0.35 + dist / 600);
+    if (!first && x !== this.santaX)
+      s.style.setProperty("--dir", x < this.santaX ? "-1" : "1");
+    s.style.transitionDuration = `${secs}s`;
+    s.style.setProperty("--x", `${x}px`);
+    s.style.setProperty("--y", `${y}px`);
+    this.santaX = x;
+    this.santaY = y;
+    return secs * 1000;
+  },
+  async visit(tile) {
+    const ms = this.walkTo(tile);
+    await wait(ms + 150);
   },
 });
 
@@ -494,7 +545,8 @@ async function tilesRandom(g) {
   $("tc-go").disabled = true;
   const grid = $("tc-play").children[0];
   const target = closed[Math.floor(Math.random() * closed.length)];
-  const hops = reduceMotion ? 1 : 18;
+  // Có nhân vật đi bộ thì ít bước hơn và chờ nhân vật đi tới từng nhà.
+  const hops = reduceMotion ? 1 : g.visit ? 5 : 18;
   let at = -1;
   for (let k = 0; k < hops; k++) {
     grid.children[at]?.classList.remove("lit");
@@ -504,7 +556,8 @@ async function tilesRandom(g) {
         : closed[Math.floor(Math.random() * closed.length)];
     grid.children[at].classList.add("lit");
     tick();
-    await wait(60 + k * k * 1.2);
+    if (g.visit) await g.visit(grid.children[at]);
+    else await wait(60 + k * k * 1.2);
   }
   grid.children[at].classList.remove("lit");
   busy = false;
@@ -739,7 +792,7 @@ const marbles = {
       const w = (trophy.naturalWidth / trophy.naturalHeight) * h;
       ctx.drawImage(trophy, ex + 65 - w / 2, ey + 50 - h, w, h);
     }
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = "#1f3a33";
     ctx.fillText("Đích", ex + 65, ey - 66);
     // Bi: bi về sau vẽ trước để bi dẫn đầu nằm trên.
     const order = this.pos.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
