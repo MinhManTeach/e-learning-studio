@@ -15,30 +15,46 @@
   --sunny: #ffc93c;
   --sunny-dark: #d99a00;
   --sunny-ink: #3b2a00;
-  --paper: #fffdf6;
-  --rule: #e3ecf5;
-  --rule-strong: #cddcec;
 }
 
-/* Giấy ô li */
+/* Nền trời sáng: xanh nhạt sang tím nhạt, có vài ngôi sao lấp lánh */
 .tc-page {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--rule-strong) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule-strong) 1px, transparent 1px),
-    linear-gradient(var(--rule) 1px, transparent 1px);
-  background-size:
-    40px 40px,
-    40px 40px,
-    10px 10px;
+  background:
+    radial-gradient(900px 420px at 85% -120px, #f1e6ff 0%, transparent 70%),
+    radial-gradient(800px 420px at -10% 0%, #ddeeff 0%, transparent 70%),
+    linear-gradient(#eef4ff 0, #f7f9ff 520px, #fbfcff 100%);
 }
-.tc-page .site-header,
 .tc-page .site-footer {
   background: #fff;
 }
 
 .tc-intro {
-  padding: 32px 0 20px;
+  position: relative;
+  padding: 36px 0 22px;
+  overflow: hidden;
+}
+.tc-intro::before,
+.tc-intro::after {
+  /* Hai ngôi sao lấp lánh tự vẽ */
+  content: "";
+  position: absolute;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0z' fill='%23a78bfa'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+}
+.tc-intro::before {
+  top: 30px;
+  right: 12%;
+  width: 34px;
+  height: 34px;
+  opacity: 0.7;
+}
+.tc-intro::after {
+  top: 110px;
+  right: 22%;
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
 }
 .tc-intro h1 {
   font-size: clamp(32px, 5vw, 48px);
@@ -224,71 +240,102 @@
   transform: translateX(18px);
 }
 
-/* Chọn trò: bốn tấm bìa màu */
+/* Chọn trò: bốn thẻ có hình minh hoạ */
 .tc-games {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 @media (min-width: 760px) {
   .tc-games {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
   }
 }
 .tc-games button {
   --tone: #e8590c;
-  --tone-soft: #fff0e6;
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: center;
-  padding: 12px 14px;
-  border: 2px solid #e2e8e4;
-  border-radius: 16px;
+  gap: 2px;
+  align-content: start;
+  padding: 8px 8px 12px;
+  border: 2px solid #e3e8f4;
+  border-radius: 18px;
   background: #fff;
   color: var(--ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 3px 0 #e2e8e4;
+  box-shadow: 0 6px 18px #2b3a6b14;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 .tc-games button[data-game="cards"] {
   --tone: #1971c2;
-  --tone-soft: #e7f1fb;
 }
 .tc-games button[data-game="race"] {
   --tone: #2b8a3e;
-  --tone-soft: #e6f4e9;
 }
 .tc-games button[data-game="slot"] {
   --tone: #c2255c;
-  --tone-soft: #fbe8ef;
+}
+.tc-games button[data-game="street"] {
+  --tone: #c96a00;
+}
+.tc-games button[data-game="marbles"] {
+  --tone: #0b7285;
+}
+.tc-games button[data-game="ufo"] {
+  --tone: #6741d9;
 }
 .tc-games button:hover {
-  border-color: var(--tone);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #2b3a6b24;
 }
 .tc-games button[aria-selected="true"] {
   border-color: var(--tone);
-  background: var(--tone-soft);
-  box-shadow: 0 4px 0 var(--tone);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--tone) 25%, transparent),
+    0 10px 24px #2b3a6b24;
 }
-.tc-game-icon {
-  display: grid;
-  grid-row: span 2;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--tone-soft);
-  color: var(--tone);
+.tc-games button[aria-selected="true"]::after {
+  /* Dấu tích "đang chọn" */
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--tone)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 16px no-repeat;
 }
-.tc-games button[aria-selected="true"] .tc-game-icon {
-  background: var(--tone);
-  color: #fff;
+.tc-thumb {
+  display: block;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 10;
+}
+.tc-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tc-games strong,
+.tc-games small {
+  padding: 0 6px;
 }
 .tc-games strong {
-  font: 800 19px/1.2 var(--display);
+  font: 800 17px/1.2 var(--display);
+}
+.tc-games button[aria-selected="true"] strong {
+  color: var(--tone);
 }
 .tc-games small {
   color: var(--muted);
@@ -590,13 +637,10 @@
   font-weight: 800;
 }
 .tc-card-back {
-  border: 3px solid #ffffffb3;
-  background:
-    radial-gradient(circle at 50% 50%, #ffffff2e 0 34%, transparent 35%),
-    var(--c);
-  color: #fff;
-  font-size: clamp(20px, 3vw, 38px);
-  text-shadow: 0 2px 0 #0003;
+  /* Số thẻ màu xanh đậm nằm giữa ngôi sao vàng của hình mặt sau. */
+  background: url("/tro-choi/img/card-back.webp") center / 100% 100% no-repeat;
+  color: #1f2a44;
+  font-size: clamp(18px, 2.6vw, 34px);
   box-shadow: 0 5px 0 #0004;
 }
 .tc-card-face {
@@ -664,11 +708,11 @@
 .tc-runner {
   --p: 0;
   position: absolute;
-  left: calc(30% + var(--p) * (70% - 92px));
+  left: calc(30% + var(--p) * (70% - 110px));
   z-index: 2;
-  font-size: clamp(26px, calc(300px / var(--lanes)), 44px);
-  line-height: 1;
-  transform: scaleX(-1);
+  display: block;
+  height: 92%;
+  width: auto;
   filter: drop-shadow(0 3px 2px #0005);
 }
 .tc-runner.win {
@@ -676,7 +720,7 @@
 }
 @keyframes tc-jump {
   50% {
-    transform: scaleX(-1) translateY(-14px);
+    transform: translateY(-14px);
   }
 }
 .tc-race-note {
@@ -763,7 +807,7 @@
 /* Hướng dẫn */
 .tc-how {
   padding: 48px 0 56px;
-  border-top: 2px solid var(--rule-strong);
+  border-top: 1px solid #e3e8f4;
   background: #fff;
 }
 .tc-how h2 {
@@ -879,23 +923,10 @@
   .tc-hint {
     display: none;
   }
-  .tc-games button {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    row-gap: 6px;
-  }
-  .tc-game-icon {
-    grid-row: auto;
-    width: 44px;
-    height: 44px;
-  }
-  .tc-game-icon svg {
-    width: 32px;
-    height: 32px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tc-games button,
   .tc-card-inner,
   .tc-slot-lever,
   .tc-switch span,
@@ -905,6 +936,291 @@
   .tc-result,
   .tc-result-card,
   .tc-runner.win {
+    animation: none;
+  }
+}
+
+/* Trò 5: khu phố may mắn */
+/* Mỗi hàng nhà nằm trên một con đường: đường là ::after của từng nhà, các
+   nhà sát nhau (không cách cột) nên đường nối liền thành một dải. */
+.tc-street {
+  --road: 40px;
+  position: relative;
+  isolation: isolate; /* để đường (z-index -1) nằm trên ảnh nền */
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  gap: 26px 0;
+  width: 100%;
+  padding: 30px 14px 14px;
+  border-radius: 14px;
+  background: url("/tro-choi/img/street-bg.webp") center / cover;
+}
+.tc-house {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0 0 var(--road);
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.tc-house::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: var(--road);
+  border-top: 6px solid #d9dee8;
+  border-bottom: 4px solid #d9dee8;
+  background:
+    linear-gradient(90deg, #fff 0 50%, transparent 0) center / 32px 4px repeat-x,
+    #4b5263;
+}
+.tc-house > img:first-child {
+  display: block;
+  width: 84%;
+  height: auto;
+  filter: drop-shadow(0 4px 0 #0003);
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+.tc-house.lit > img:first-child {
+  filter: drop-shadow(0 0 10px #ffe066) drop-shadow(0 0 4px #ffe066);
+  transform: scale(1.06);
+}
+.tc-house.open > img:first-child {
+  filter: saturate(0.35) brightness(1.08);
+}
+/* Số nhà: biển tròn đặt lên cửa của hình ngôi nhà. */
+.tc-door {
+  position: absolute;
+  bottom: calc(var(--road) + 11%);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  min-width: 2em;
+  height: 2em;
+  padding: 0 4px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font: 800 clamp(13px, 1.6vw, 20px) / 1 var(--display);
+  transform: translateX(-50%);
+}
+.tc-sign {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  max-width: 120%;
+  padding: 4px 12px;
+  overflow: hidden;
+  border: 3px solid var(--c);
+  border-radius: 10px;
+  background: #fffef8;
+  color: var(--ink);
+  font: 800 clamp(14px, 1.7vw, 22px) / 1.1 var(--display);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.6);
+  transition:
+    opacity 0.3s 0.3s,
+    transform 0.3s 0.3s;
+  pointer-events: none;
+}
+.tc-house.open .tc-sign {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+/* Quà ông già Noel để lại trước cửa nhà đã mở. */
+.tc-gift {
+  position: absolute;
+  right: 4%;
+  bottom: calc(var(--road) - 6px);
+  width: 30%;
+  transform: scale(0);
+  transform-origin: bottom center;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
+}
+.tc-house.open .tc-gift {
+  transform: scale(1);
+}
+.tc-santa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: clamp(56px, 7vw, 84px);
+  transform: translate(var(--x, 0), var(--y, 0)) scaleX(var(--dir, 1));
+  transition: transform 1s ease-in-out;
+  filter: drop-shadow(0 4px 2px #0005);
+  pointer-events: none;
+}
+.tc-stage:fullscreen .tc-street {
+  height: 100%;
+  align-content: center;
+}
+
+/* Trò 6: đua bi */
+.tc-marbles {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  justify-items: center;
+}
+/* Vỏ máy pinball: viền nhiều lớp quanh mặt bàn vũ trụ. */
+.tc-marbles canvas {
+  box-sizing: content-box;
+  width: min(calc(100% - 36px), 860px, 120vh);
+  height: auto;
+  aspect-ratio: 900 / 600;
+  border: 10px solid #ff4d6d;
+  border-radius: 28px 28px 18px 18px;
+  outline: 8px solid #1f2a44;
+  background: url("/tro-choi/img/pinball-bg.webp") center / cover #1d1b4f;
+  box-shadow:
+    inset 0 0 30px #000a,
+    0 0 0 16px #ffd43b;
+}
+.tc-stage:fullscreen .tc-marbles canvas {
+  width: min(calc(100% - 36px), 115vh);
+}
+
+/* Trò 7: UFO bắt học sinh */
+.tc-ufo-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 14px;
+  /* Chân trời của ảnh nằm ở 61,5% chiều cao; đặt vị trí đúng 61,5% thì
+     cover cắt kiểu gì chân trời cũng ở 61,5% khung, khớp với .tc-crowd. */
+  background:
+    url("/tro-choi/img/ufo-bg.webp") center 61.5% / cover no-repeat,
+    linear-gradient(#2a1f9e 0%, #8a4df0 61.5%, #7ed957 61.6%, #9be84a 100%);
+}
+.tc-stage:fullscreen .tc-ufo-scene {
+  height: 100%;
+}
+.tc-ufo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 140px;
+  height: 120px;
+  margin-left: -70px;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.tc-ufo-ship {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: auto;
+  filter: drop-shadow(0 6px 8px #0006);
+  animation: tc-hover 1.6s ease-in-out infinite;
+}
+.tc-ufo-beam {
+  position: absolute;
+  top: 84px;
+  left: 30px;
+  width: 80px;
+  height: 160px;
+  background: linear-gradient(#fff6a0cc, #fff6a000);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tc-ufo.scan .tc-ufo-beam {
+  opacity: 0.45;
+}
+.tc-ufo.beam-on .tc-ufo-beam {
+  opacity: 1;
+}
+@keyframes tc-hover {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+/* Bãi cỏ (38,5% dưới cùng của cảnh): các bạn đứng rải rác, left/bottom do JS đặt. */
+.tc-crowd {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 38.5%;
+}
+.tc-kid {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 110px;
+  margin-left: -55px;
+  transition:
+    left var(--walk, 0s) linear,
+    bottom var(--walk, 0s) linear,
+    transform 1.2s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 1.2s;
+}
+.tc-kid.walk .tc-kid-face {
+  animation: tc-step 0.25s ease-in-out infinite alternate;
+}
+@keyframes tc-step {
+  to {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+.tc-kid-face {
+  display: block;
+  width: auto;
+  height: 76px;
+}
+.tc-kid-name {
+  max-width: 110px;
+  padding: 1px 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tc-kid.gone {
+  opacity: 0.25;
+}
+.tc-kid.lifted {
+  opacity: 0;
+  /* Bay lên tới đĩa rồi mới biến mất vào trong. */
+  transition:
+    transform 1.2s cubic-bezier(0.5, 0, 0.3, 1),
+    opacity 0.3s 1.1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-ufo,
+  .tc-kid,
+  .tc-door,
+  .tc-sign,
+  .tc-gift,
+  .tc-santa {
+    transition: none;
+  }
+  .tc-ufo-ship {
     animation: none;
   }
 }

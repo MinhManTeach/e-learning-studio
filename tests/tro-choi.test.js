@@ -1,9 +1,12 @@
 // Kiểm tra phần logic của trò chơi gọi tên (public/tro-choi/logic.js).
 import { describe, expect, it } from "vitest";
 import {
+  givenName,
   loadState,
   parseNames,
   pickName,
+  PINBALL,
+  pinballPaths,
   racePlan,
   removeClass,
   saveState,
@@ -138,5 +141,40 @@ describe("lưu danh sách lớp trên máy", () => {
     const store = memory();
     store.setItem("lopso.tro-choi.v1", "{hỏng");
     expect(loadState(store)).toEqual({ classes: [], current: null });
+  });
+});
+
+describe("givenName", () => {
+  it("lấy chữ cuối của họ tên", () => {
+    expect(givenName("  Nguyễn  Văn An ")).toBe("An");
+    expect(givenName("Vy")).toBe("Vy");
+  });
+});
+
+describe("pinballPaths", () => {
+  it("bi được chọn lọt xuống trong 14–18 giây và trước mọi bi khác", () => {
+    for (const winner of [0, 7, 24]) {
+      const { paths, end } = pinballPaths(25, winner, seeded(winner + 3), {
+        from: 840,
+        to: 1080,
+      });
+      expect(paths[winner]).toHaveLength(end);
+      expect(end).toBeGreaterThanOrEqual(840);
+      expect(end).toBeLessThanOrEqual(1080);
+      expect(paths[winner].at(-1)[1]).toBeGreaterThan(PINBALL.h);
+      paths.forEach((p, i) => {
+        if (i !== winner) expect(p.length).toBeGreaterThan(end);
+        for (const [x] of p) {
+          expect(x).toBeGreaterThanOrEqual(PINBALL.ball);
+          expect(x).toBeLessThanOrEqual(PINBALL.w - PINBALL.ball);
+        }
+      });
+    }
+  });
+
+  it("tay đẩy hất bi lên lại", () => {
+    const { paths } = pinballPaths(10, 0, seeded(9));
+    const kicks = paths.flat().filter((q) => q[2] === 3).length;
+    expect(kicks).toBeGreaterThan(10);
   });
 });
