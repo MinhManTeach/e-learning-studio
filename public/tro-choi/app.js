@@ -820,7 +820,7 @@ const marbles = {
 
 // ---------- Trò 7: UFO bắt học sinh ----------
 const ufo = {
-  render(keep = null) {
+  render(keep = null, walk = true) {
     const names = currentNames();
     const scene = document.createElement("div");
     scene.className = "tc-ufo-scene";
@@ -833,6 +833,9 @@ const ufo = {
     const crowd = document.createElement("div");
     crowd.className = "tc-crowd";
     this.kids = new Map();
+    // Vị trí (% bề ngang, % chiều cao bãi cỏ) giữ qua các lần vẽ lại, để các
+    // bạn không nhảy chỗ khi bấm Bắt đầu.
+    this.pos ??= new Map();
     names.forEach((name, i) => {
       const kid = document.createElement("span");
       kid.className = "tc-kid";
@@ -844,6 +847,13 @@ const ufo = {
       label.className = "tc-kid-name";
       label.textContent = name;
       kid.append(face, label);
+      // Rải đều theo 3 hàng so le để tên không đè nhau.
+      if (!this.pos.has(name))
+        this.pos.set(name, {
+          x: 6 + (88 * (i + 0.5)) / names.length,
+          y: 4 + (i % 3) * 16,
+        });
+      this.place(kid, this.pos.get(name));
       crowd.append(kid);
       this.kids.set(name, kid);
     });
@@ -853,6 +863,44 @@ const ufo = {
     this.craft = craft;
     // Đĩa bay chờ ở giữa phía trên.
     craft.style.transform = `translate(${scene.clientWidth / 2}px, 10px)`;
+    clearInterval(this.timer);
+    if (walk && !reduceMotion)
+      this.timer = setInterval(() => this.wander(), 900);
+  },
+  place(kid, p) {
+    kid.style.left = `${p.x}%`;
+    kid.style.bottom = `${p.y}%`;
+    // Bạn đứng gần (thấp hơn) che bạn đứng xa.
+    kid.style.zIndex = String(100 - Math.round(p.y));
+  },
+  /** Vài bạn ngẫu nhiên đi sang trái/phải một đoạn ngắn trên bãi cỏ. */
+  wander() {
+    if (!this.scene.isConnected) return clearInterval(this.timer);
+    if (busy) return;
+    const names = [...this.kids.keys()];
+    // Khoảng cách tối thiểu với bạn cùng hàng, nhỏ dần khi lớp đông.
+    const gap = Math.min(10, (264 / names.length) * 0.8);
+    for (let k = 0; k < 3; k++) {
+      const name = names[Math.floor(Math.random() * names.length)];
+      const kid = this.kids.get(name);
+      if (kid.classList.contains("lifted")) continue;
+      const p = this.pos.get(name);
+      const step = (4 + Math.random() * 10) * (Math.random() < 0.5 ? -1 : 1);
+      const x = Math.min(94, Math.max(6, p.x + step));
+      const crowded = names.some((n) => {
+        const o = this.pos.get(n);
+        return n !== name && o.y === p.y && Math.abs(o.x - x) < gap;
+      });
+      if (crowded) continue;
+      p.x = x;
+      kid.classList.add("walk");
+      kid.addEventListener(
+        "transitionend",
+        () => kid.classList.remove("walk"),
+        { once: true },
+      );
+      this.place(kid, p);
+    }
   },
   /** Đưa đĩa bay tới ngay trên đầu một bạn. */
   moveTo(kid) {
@@ -864,7 +912,7 @@ const ufo = {
     return { x, y };
   },
   async play(name) {
-    this.render(name);
+    this.render(name, false);
     const target = this.kids.get(name);
     const pool = [...this.kids.values()].filter(
       (k) => !k.classList.contains("gone") && k !== target,
@@ -893,6 +941,7 @@ const ufo = {
     target.style.transform = `translateY(${dy}px) scale(0.5)`;
     await wait(reduceMotion ? 100 : 1300);
     this.craft.classList.remove("beam-on");
+    if (!reduceMotion) this.timer = setInterval(() => this.wander(), 900);
   },
 };
 

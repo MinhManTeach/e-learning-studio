@@ -1077,7 +1077,6 @@
   justify-content: flex-end;
   width: 100%;
   min-height: 440px;
-  padding-top: 190px;
   overflow: hidden;
   border-radius: 14px;
   background:
@@ -1132,22 +1131,34 @@
     transform: translateY(-5px);
   }
 }
+/* Bãi cỏ (38% dưới cùng của cảnh): các bạn đứng rải rác, left/bottom do JS đặt. */
 .tc-crowd {
-  position: relative;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 10px;
-  padding: 16px 16px 24px;
+  height: 38%;
 }
 .tc-kid {
+  position: absolute;
   display: grid;
   justify-items: center;
   gap: 2px;
+  width: 110px;
+  margin-left: -55px;
   transition:
+    left 2s linear,
     transform 1.2s cubic-bezier(0.5, 0, 0.3, 1),
     opacity 1.2s;
+}
+.tc-kid.walk .tc-kid-face {
+  animation: tc-step 0.25s ease-in-out infinite alternate;
+}
+@keyframes tc-step {
+  to {
+    transform: translateY(-4px) rotate(3deg);
+  }
 }
 .tc-kid-face {
   display: block;
