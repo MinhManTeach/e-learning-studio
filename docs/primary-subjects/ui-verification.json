@@ -1,0 +1,15 @@
+{
+  "source": "local application, no AI calls",
+  "primaryGrade5Subjects": 6,
+  "grade3Subjects": 4,
+  "grade3Midterms": false,
+  "grade4MidtermSubjects": 2,
+  "vietnameseMatrixSections": [
+    "Đọc hiểu",
+    "Viết"
+  ],
+  "worksheetCatalog": true,
+  "feedbackLevels": true,
+  "mobileWidth": 390,
+  "pageErrors": []
+}

@@ -6,3 +6,4 @@
 *.docx binary
 *.zip binary
 reference/** -text
+src/curriculum/sources/*.csv -text whitespace=cr-at-eol

@@ -62,6 +62,21 @@ export const worksheetSchema = z.object({
     .min(1)
     .max(12),
 });
+export function worksheetOutputSchema(outcomes: string[] = []) {
+  const values = [...new Set(outcomes)];
+  return values.length
+    ? worksheetSchema.extend({
+        tasks: z
+          .array(
+            worksheetSchema.shape.tasks.element.extend({
+              outcome: z.enum(values as [string, ...string[]]),
+            }),
+          )
+          .min(1)
+          .max(12),
+      })
+    : worksheetSchema;
+}
 export type Worksheet = z.infer<typeof worksheetSchema>;
 export const teacherInputSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("worksheet"), context: contextSchema }),
@@ -136,6 +151,8 @@ export function validateTeacherResult(body: unknown, result: unknown) {
   const input = teacherInputSchema.parse(body);
   if (input.kind === "worksheet") {
     const out = worksheetSchema.parse(result);
+    if (out.tasks.some((t) => !input.context.outcomes.includes(t.outcome)))
+      throw new Error("AI_OUTCOME_MISMATCH");
     if (
       out.tasks.some((t) => !input.context.outcomes.includes(t.outcome)) ||
       input.context.outcomes.some(

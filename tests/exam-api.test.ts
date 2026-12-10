@@ -104,3 +104,14 @@ it("rejects a malformed matrix before calling AI, without spending", async () =>
   expect((await x.post(m)).status).toBe(400);
   expect(calls).toBe(0);
 });
+
+it("reports an outcome mismatch explicitly and does not spend a use", async () => {
+  const d = sampleExam();
+  d.matrix.curriculumOutcomes = ["Một YCCĐ giáo viên đã chọn"];
+  const x = await setup(async () => d.answer!);
+  const result = await x.post(d.matrix);
+  expect(result.status).toBe(502);
+  expect(await result.json()).toEqual({ error: "AI_OUTCOME_MISMATCH" });
+  const month = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 7);
+  expect(x.store.available(x.user.id, month, 1)).toBe(1);
+});

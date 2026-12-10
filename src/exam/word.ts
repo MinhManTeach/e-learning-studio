@@ -1,3 +1,4 @@
+import { isReadingSubject, primaryVietnameseNote } from "./primary";
 import { formatPoints, formatPointText } from "./format";
 import {
   Document,
@@ -60,6 +61,7 @@ export async function examWord(
   part: WordPart,
 ): Promise<Uint8Array> {
   const m = draft.matrix;
+  const english = m.grade <= 5 && m.subject === "Ngoại ngữ 1";
   if (matrixErrors(m).length) throw new Error("Ma trận chưa hợp lệ.");
   if (part !== "matrix" && (!draft.reviewed || !draft.answer))
     throw new Error("Cần rà soát đề trước khi xuất.");
@@ -72,15 +74,34 @@ export async function examWord(
       spacing: { before: 240, after: 160 },
       children: [
         new TextRun({
-          text: partNames[part].toLocaleUpperCase("vi"),
+          text: (english && part === "exam"
+            ? "ENGLISH TEST"
+            : partNames[part]
+          ).toLocaleUpperCase("vi"),
           bold: true,
           size: 30,
         }),
       ],
     }),
-    line(`${m.term} · Môn ${m.subject} · Lớp ${m.grade}`, true),
-    line(`Thời gian làm bài: ${m.minutes} phút · Thang điểm: 10`),
+    line(
+      english
+        ? `English · Grade ${m.grade}`
+        : `${m.term} · Môn ${m.subject} · Lớp ${m.grade}`,
+      true,
+    ),
+    line(
+      english
+        ? `Time: ${m.minutes} minutes · Total: 10 points`
+        : `Thời gian làm bài: ${m.minutes} phút · Thang điểm: 10`,
+    ),
   ];
+  if (m.subject === "Tiếng Việt") children.push(line(primaryVietnameseNote));
+  if (english && part === "exam")
+    children.push(
+      line(
+        "Your teacher will read the listening script. Speaking is assessed separately.",
+      ),
+    );
   if (part === "matrix") {
     children.push(
       line(
@@ -121,27 +142,29 @@ export async function examWord(
     if (part === "exam") {
       children.push(
         line(
-          "Họ và tên: ............................................... Lớp: ............",
+          english
+            ? "Name: ............................................... Class: ............"
+            : "Họ và tên: ............................................... Lớp: ............",
         ),
         table(
           [
-            ["Điểm", "Lời nhận xét"],
+            english ? ["Score", "Teacher comments"] : ["Điểm", "Lời nhận xét"],
             ["", ""],
           ],
           [1800, 7000],
         ),
       );
-      if (m.subject === "Ngữ văn") children.push(line("I. ĐỌC HIỂU", true));
+      if (isReadingSubject(m.subject)) children.push(line("I. ĐỌC HIỂU", true));
       if (a.reading)
         children.push(
-          line("NGỮ LIỆU ĐỌC HIỂU", true),
+          line(english ? "READING PASSAGE" : "NGỮ LIỆU ĐỌC HIỂU", true),
           ...lines(a.reading),
           line(a.readingSource),
         );
       let writingStarted = false;
       for (const q of a.questions) {
         if (
-          m.subject === "Ngữ văn" &&
+          isReadingSubject(m.subject) &&
           !writingStarted &&
           m.cells.find((c) => c.id === q.cellId)?.topic === "Viết"
         ) {
@@ -153,10 +176,19 @@ export async function examWord(
             spacing: { after: 100 },
             children: [
               new TextRun({
-                text: `Câu ${q.id}. (${formatPoints(q.points)} điểm) `,
+                text: english
+                  ? `Question ${q.id}. (${formatPoints(q.points)} points) `
+                  : `Câu ${q.id}. (${formatPoints(q.points)} điểm) `,
                 bold: true,
               }),
-              new TextRun({ text: formatPointText(q.prompt), bold: false }),
+              new TextRun({
+                text: formatPointText(
+                  (m.subject === "Tin học và Công nghệ"
+                    ? `[${m.cells.find((c) => c.id === q.cellId)?.topic.startsWith("Tin học") ? "Tin học" : "Công nghệ"}] `
+                    : "") + q.prompt.replace(/^\[(Tin học|Công nghệ)\]\s*/, ""),
+                ),
+                bold: false,
+              }),
             ],
           }),
           ...q.options.map((o, i) =>
@@ -173,6 +205,11 @@ export async function examWord(
       }
     }
     if (part === "answers") {
+      if (english && a.listeningScript)
+        children.push(
+          line("KỊCH BẢN NGHE — GIÁO VIÊN ĐỌC, KHÔNG IN VÀO ĐỀ HỌC SINH", true),
+          ...lines(a.listeningScript),
+        );
       children.push(
         line(
           m.grade <= 5
@@ -180,23 +217,29 @@ export async function examWord(
             : "Giáo viên thẩm định lời giải và biểu điểm trước khi sử dụng.",
         ),
       );
-      children.push(
-        line(
-          m.scoring === "tiered"
-            ? "Đúng/Sai 1 điểm/câu: đúng 0/1/2/3/4 ý được 0/0,1/0,25/0,5/1 điểm (cấu hình tham khảo THPT)."
-            : "Đúng/Sai: chấm tuyến tính, mỗi ý đúng được 1/4 điểm câu.",
-        ),
-      );
+      if (m.cells.some((c) => c.kind === "trueFalse"))
+        children.push(
+          line(
+            m.scoring === "tiered"
+              ? "Đúng/Sai 1 điểm/câu: đúng 0/1/2/3/4 ý được 0/0,1/0,25/0,5/1 điểm (cấu hình tham khảo THPT)."
+              : "Đúng/Sai: chấm tuyến tính, mỗi ý đúng được 1/4 điểm câu.",
+          ),
+        );
       for (const q of a.questions)
         children.push(
-          line(`Câu ${q.id}. ${formatPoints(q.points)} điểm`, true),
-          ...lines(`Đáp án: ${q.answer}`),
+          line(
+            `Câu ${q.id}. ${formatPoints(q.points)} điểm${m.subject === "Tin học và Công nghệ" ? " · " + m.cells.find((c) => c.id === q.cellId)?.topic : ""}`,
+            true,
+          ),
+          ...lines(`${english ? "Answer" : "Đáp án"}: ${q.answer}`),
           ...lines(q.rubric),
         );
     }
     children.push(
       line(
-        "Đã được giáo viên xác nhận rà soát trên ứng dụng. Nội dung chuyên môn và việc bảo mật do người sử dụng chịu trách nhiệm.",
+        english && part === "exam"
+          ? "Reviewed by the teacher."
+          : "Đã được giáo viên xác nhận rà soát trên ứng dụng. Nội dung chuyên môn và việc bảo mật do người sử dụng chịu trách nhiệm.",
       ),
     );
   }

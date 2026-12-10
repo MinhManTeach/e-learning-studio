@@ -1,7 +1,9 @@
+import { OutcomePicker } from "./OutcomePicker";
 import { useEffect, useRef, useState } from "react";
 import type { LessonProject } from "../model/schema";
 import catalog from "./math2018.json";
-import knnt from "./knnt.json";
+import { lessonsFor } from "./books";
+import { verbatimOutcomes } from "./verbatim";
 import { cleanOutcomes, syncCurriculumPage } from "./lesson";
 import { examHandoffKey, lessonExamMatrix } from "./examBridge";
 import "./curriculum.css";
@@ -14,6 +16,8 @@ const subjects = [
   "Khoa học",
   "Khoa học tự nhiên",
   "Lịch sử và Địa lí",
+  "Ngoại ngữ 1",
+  "Tin học và Công nghệ",
   "Tin học",
   "Công nghệ",
   "Ngoại ngữ",
@@ -55,13 +59,21 @@ export function CurriculumDialog({
   const topics = catalog.topics.filter(
     (t) => t.subject === subject && t.grade === grade,
   );
-  const suggestion = topics.find((t) => t.id === outcomeTopic || t.topic === topic);
+  const suggestion = topics.find(
+    (t) => t.id === outcomeTopic || t.topic === topic,
+  );
   function reset() {
     setTopic("");
     setOutcomeTopic("");
     setSelected([]);
   }
   function updated() {
+    const importedSource = verbatimOutcomes.find(
+      (o) =>
+        o.subject === subject &&
+        o.lop === grade &&
+        selected.includes(o.yccd_nguyen_van),
+    );
     return syncCurriculumPage({
       ...project,
       metadata: {
@@ -80,7 +92,12 @@ export function CurriculumDialog({
               title: catalog.source.title,
               url: catalog.source.url,
             }
-          : undefined,
+          : importedSource
+            ? {
+                title: `${importedSource.file_nguon}, tr. ${importedSource.trang}`,
+                url: importedSource.link,
+              }
+            : undefined,
       },
     });
   }
@@ -188,15 +205,50 @@ export function CurriculumDialog({
           </datalist>
         </label>
       </div>
-      {subject === "Toán" && <label>Bài trong SGK Kết nối tri thức với cuộc sống<select aria-label="Bài Kết nối tri thức" value={knnt.lessons.find(l => l.grade === grade && `Bài ${l.number}: ${l.title}` === topic)?.id || ""} onChange={e => { const l = knnt.lessons.find(l => l.id === e.target.value); if(l) setTopic(`Bài ${l.number}: ${l.title}`); }}><option value="">Chọn bài…</option>{knnt.lessons.filter(l => l.grade === grade).map(l => <option key={l.id} value={l.id}>Tập {l.volume} · Bài {l.number}: {l.title}{l.needsReview ? " — cần đối chiếu" : ""}</option>)}</select><small>Tên bài theo báo cáo đối chiếu 10/12/2026. Mục cần đối chiếu phải kiểm tra bản sách đang dạy. Chọn riêng YCCĐ phù hợp bên dưới.</small></label>}
+      {!!lessonsFor(subject, grade).length && (
+        <label>
+          Bài trong SGK Kết nối tri thức với cuộc sống
+          <select
+            aria-label="Bài Kết nối tri thức"
+            value={
+              lessonsFor(subject, grade).find((l) => l.display === topic)?.id ||
+              ""
+            }
+            onChange={(e) => {
+              const l = lessonsFor(subject, grade).find(
+                (l) => l.id === e.target.value,
+              );
+              if (l) setTopic(l.display);
+            }}
+          >
+            <option value="">Chọn bài…</option>
+            {lessonsFor(subject, grade).map((l) => (
+              <option key={l.id} value={l.id}>
+                Tập {l.volume} · {l.display}
+                {l.needsReview ? " — cần đối chiếu" : ""}
+              </option>
+            ))}
+          </select>
+          <small>
+            Tên bài từ báo cáo bàn giao 10/12/2026, cần đối chiếu bản sách. Môn
+            mới chưa có YCCĐ nguyên văn; giáo viên tự nhập.
+          </small>
+        </label>
+      )}
+      <OutcomePicker
+        key={subject + grade + topic}
+        subject={subject}
+        grade={grade}
+        topic={topic}
+        selected={selected}
+        onChange={setSelected}
+      />
       {!!topics.length && (
         <label>
           Gợi ý chủ đề trong chương trình
           <select
             value={suggestion?.id || ""}
-            onChange={(e) =>
-              setOutcomeTopic(e.target.value)
-            }
+            onChange={(e) => setOutcomeTopic(e.target.value)}
           >
             <option value="">Chọn chủ đề…</option>
             {topics.map((t) => (
@@ -238,14 +290,20 @@ export function CurriculumDialog({
             .
           </p>
         </fieldset>
-      ) : (
+      ) : !verbatimOutcomes.some(
+          (o) => o.subject === subject && o.lop === grade,
+        ) ? (
         <p role="status">
           {subject === "Toán"
             ? "Chọn một chủ đề có trong danh mục để xem gợi ý; bài khác có thể nhập YCCĐ bên dưới."
             : "Môn này chưa có danh mục gợi ý đã đối chiếu. Thầy cô nhập YCCĐ từ chương trình môn học hoặc giáo án bên dưới."}
         </p>
-      )}
-      <p className="curriculum-source">{catalog.source.scope}</p>
+      ) : null}
+      <p className="curriculum-source">
+        {subject === "Toán"
+          ? catalog.source.scope
+          : "YCCĐ từ CSV bàn giao, giữ nguyên câu chữ và dẫn file/trang/link. Giáo viên kiểm tra sự phù hợp trước khi dùng."}
+      </p>
       <label>
         YCCĐ đã chọn / tự chỉnh sửa (mỗi dòng một yêu cầu)
         <textarea

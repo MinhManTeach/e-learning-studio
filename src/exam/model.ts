@@ -1,3 +1,4 @@
+import { periodicSubjects, primaryPreset, isReadingSubject } from "./primary";
 import { formatPoints } from "./format";
 import { z } from "zod";
 export const kinds = ["choice", "trueFalse", "short", "essay"] as const;
@@ -52,7 +53,24 @@ export const answerSchema = z.object({
   questions: z.array(questionSchema).min(1).max(80),
   reading: z.string().max(15000),
   readingSource: z.string().max(1000),
+  listeningScript: z.string().max(15000).optional(),
 });
+/** Restrict the generated literal to teacher-selected outcomes; empty preserves legacy free text. */
+export function examAnswerSchema(outcomes: string[] = []) {
+  const values = [...new Set(outcomes)];
+  return values.length
+    ? answerSchema.extend({
+        questions: z
+          .array(
+            questionSchema.extend({
+              requirement: z.enum(values as [string, ...string[]]),
+            }),
+          )
+          .min(1)
+          .max(80),
+      })
+    : answerSchema;
+}
 export type ExamAnswer = z.infer<typeof answerSchema>;
 export type ExamDraft = {
   id: string;
@@ -66,6 +84,29 @@ export function matrixErrors(input: unknown): string[] {
   if (!parsed.success) return ["Điền đủ thông tin, số câu và điểm hợp lệ."];
   const m = parsed.data,
     errors: string[] = [];
+  if (m.grade <= 5 && !periodicSubjects(m.grade, m.term).includes(m.subject))
+    errors.push(
+      "Môn học hoặc kỳ kiểm tra không áp dụng cho lớp này theo bảng kiểm tra định kỳ tiểu học.",
+    );
+  if (
+    m.grade <= 5 &&
+    m.subject === "Tin học và Công nghệ" &&
+    m.cells.some(
+      (c) => !["Tin học", "Công nghệ"].some((part) => c.topic.startsWith(part)),
+    )
+  )
+    errors.push(
+      "Mỗi ô phải ghi rõ phần Tin học hoặc Công nghệ ở đầu nội dung.",
+    );
+  if (
+    m.grade <= 5 &&
+    m.subject === "Tiếng Việt" &&
+    (m.cells.some((c) => !["Đọc hiểu", "Viết"].includes(c.topic)) ||
+      !["Đọc hiểu", "Viết"].every((t) => m.cells.some((c) => c.topic === t)))
+  )
+    errors.push(
+      "Tiếng Việt cần hai phần Đọc hiểu và Viết, giữ tên phần ở ô ma trận.",
+    );
   if (new Set(m.cells.map((c) => c.id)).size !== m.cells.length)
     errors.push("Mã ô ma trận phải khác nhau.");
   if (Math.abs(m.cells.reduce((s, c) => s + c.points, 0) - 10) > 1e-6)
@@ -138,7 +179,18 @@ export function validateAnswer(matrix: Matrix, input: unknown): ExamAnswer {
   if (matrixErrors(matrix).length) throw new Error("AI_INPUT");
   const parsed = answerSchema.safeParse(input);
   if (!parsed.success) throw new Error("AI_EXAM_MISMATCH");
+  const selected = matrix.curriculumOutcomes || [];
+  if (
+    selected.length &&
+    parsed.data.questions.some((q) => !selected.includes(q.requirement))
+  )
+    throw new Error("AI_OUTCOME_MISMATCH");
   const a = tidyAnswer(parsed.data);
+  if (selected.length)
+    a.questions = a.questions.map((q, i) => ({
+      ...q,
+      requirement: parsed.data.questions[i].requirement,
+    }));
   if (
     a.questions.length !== matrix.cells.reduce((s, c) => s + c.count, 0) ||
     new Set(a.questions.map((q) => q.id)).size !== a.questions.length
@@ -178,13 +230,32 @@ export function validateAnswer(matrix: Matrix, input: unknown): ExamAnswer {
       throw new Error("AI_EXAM_MISMATCH");
   }
   if (
-    matrix.subject === "Ngữ văn" &&
+    isReadingSubject(matrix.subject) &&
+    (!a.reading.trim() || !a.readingSource.trim())
+  )
+    throw new Error("AI_EXAM_MISMATCH");
+  if (
+    matrix.grade <= 5 &&
+    matrix.subject === "Ngoại ngữ 1" &&
+    matrix.cells.some((c) => c.topic === "Listening") &&
+    !a.listeningScript?.trim()
+  )
+    throw new Error("AI_EXAM_MISMATCH");
+  if (
+    matrix.grade <= 5 &&
+    matrix.subject === "Ngoại ngữ 1" &&
+    matrix.cells.some((c) => c.topic === "Reading") &&
     (!a.reading.trim() || !a.readingSource.trim())
   )
     throw new Error("AI_EXAM_MISMATCH");
   return a;
 }
-export function preset(grade = 5, subject = "Toán"): Matrix {
+export function preset(
+  grade = 5,
+  subject = "Toán",
+  term = "Cuối học kỳ I",
+): Matrix {
+  if (grade <= 5) return primaryPreset(grade, subject, term);
   const primary = grade <= 5,
     literature = subject === "Ngữ văn";
   const rows: Array<[Cell["kind"], Cell["level"], number, number]> = literature
