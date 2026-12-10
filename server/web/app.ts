@@ -1,3 +1,4 @@
+import { generateTeacherMaterial } from "../teacher";
 // The hosted app: serves the built editor, signs teachers in with Google, and
 // runs "AI thiết kế bài giảng" on the server's own key, one credit per design.
 // Lessons stay in each teacher's browser; the server keeps accounts only.
@@ -55,6 +56,7 @@ export interface WebConfig {
 export interface WebDeps {
   store: Store;
   exam?: typeof generateExam;
+  teacher?: typeof generateTeacherMaterial;
   transport?: typeof fetch;
   now?: () => number;
   /** The AI call; tests pass a stand-in. */
@@ -118,6 +120,7 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
   const design = deps.design ?? designLesson;
   const lecture = deps.lecture ?? writeLecture;
   const exam = deps.exam ?? generateExam;
+  const teacher = deps.teacher ?? generateTeacherMaterial;
   const secure = config.publicUrl.startsWith("https://");
   const origin = new URL(config.publicUrl).origin;
   const redirectUri = `${config.publicUrl}/auth/google/callback`;
@@ -638,6 +641,11 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
             signedIn: !!user,
             credits: user ? usesLeft(user.id) : 0,
           });
+        }
+        if (method === "POST" && path === "/api/lesson-ai/studio/teacher") {
+          if (!req.headers["content-type"]?.startsWith("application/json"))
+            return send(res, 415, { error: "AI_INPUT" });
+          return await aiDesign(req, res, teacher);
         }
         if (method === "POST" && path === "/api/lesson-ai/studio/exam") {
           if (!req.headers["content-type"]?.startsWith("application/json"))

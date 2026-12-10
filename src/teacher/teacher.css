@@ -1,0 +1,151 @@
+.teacher-workspace {
+  min-height: 100vh;
+  background: #f3f7f5;
+  color: #193c34;
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+}
+.teacher-heading {
+  background: white;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dce5df;
+}
+.teacher-heading > a {
+  font-weight: bold;
+  font-size: 24px;
+  color: #21604f;
+}
+.teacher-workspace main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 32px 24px;
+}
+.teacher-workspace h1 {
+  font-size: 34px;
+  margin: 8px 0;
+}
+.teacher-workspace h2 {
+  margin-top: 0;
+}
+.teacher-workspace .eyebrow {
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #487665;
+}
+.teacher-workspace label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.teacher-workspace input,
+.teacher-workspace select,
+.teacher-workspace textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  border: 1px solid #b6c9bf;
+  background: white;
+  color: #193c34;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+.teacher-workspace button {
+  padding: 11px 18px;
+  border: 1px solid #adc9ba;
+  border-radius: 8px;
+  background: white;
+  color: #184f3e;
+  font: inherit;
+  cursor: pointer;
+  margin: 6px 8px 6px 0;
+}
+.teacher-workspace button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.teacher-workspace .teacher-primary,
+.teacher-tabs [aria-pressed="true"] {
+  background: #185749;
+  color: white;
+}
+.teacher-workspace fieldset,
+.teacher-card {
+  border: 1px solid #d5e2da;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  background: white;
+  min-width: 0;
+}
+.teacher-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+.teacher-workspace small,
+.teacher-workspace footer {
+  color: #52685f;
+  font-size: 13px;
+}
+.teacher-workspace footer {
+  padding: 24px 0;
+}
+.teacher-table {
+  overflow: auto;
+  margin: 18px 0;
+}
+.teacher-table table {
+  border-collapse: collapse;
+  min-width: 850px;
+  width: 100%;
+  font-size: 14px;
+}
+.teacher-table th {
+  text-align: left;
+  background: #e8f2eb;
+}
+.teacher-table th,
+.teacher-table td {
+  padding: 12px;
+  border-bottom: 1px solid #d6e4dc;
+  vertical-align: top;
+}
+.teacher-table td:last-child {
+  width: 35%;
+}
+.teacher-table textarea {
+  min-height: 100px;
+}
+.teacher-error {
+  padding: 16px;
+  border: 1px solid #c67560;
+  background: #fff1ec;
+  border-radius: 8px;
+}
+.teacher-workspace :focus-visible {
+  outline: 3px solid #e4ad38;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .teacher-workspace main {
+    padding: 20px 12px;
+  }
+  .teacher-workspace h1 {
+    font-size: 27px;
+  }
+  .teacher-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .teacher-workspace fieldset,
+  .teacher-card {
+    padding: 14px;
+  }
+}
