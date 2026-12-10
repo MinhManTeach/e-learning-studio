@@ -1,0 +1,461 @@
+{
+  "source": {
+    "title": "Chương trình GDPT môn Toán — phụ lục TT 32/2018/TT-BGDĐT ngày 26/12/2018",
+    "url": "https://qnu.edu.vn/Resources/Docs/SubDomain/ksp/3.%20CT_Toan.pdf",
+    "publisher": "Bộ Giáo dục và Đào tạo; bản lưu tại Trường Đại học Quy Nhơn",
+    "accessed": "2026-12-10",
+    "sha256": "f35d34ff84da2ca3f9ab72d5d67482ada414684b611deea98c4b329801b661ab",
+    "scope": "Trích chọn một số YCCĐ Toán lớp 1–9; không phải toàn bộ chương trình, không theo thứ tự bài của một bộ SGK. Giáo viên đối chiếu kế hoạch dạy học và điều chỉnh trước khi dùng."
+  },
+  "topics": [
+    {
+      "id": "toan-1-1",
+      "subject": "Toán",
+      "grade": 1,
+      "topic": "Số trong phạm vi 100",
+      "page": 21,
+      "outcomes": [
+        "Đếm, đọc, viết được các số trong phạm vi 10; trong phạm vi 20; trong phạm vi 100."
+      ]
+    },
+    {
+      "id": "toan-1-2",
+      "subject": "Toán",
+      "grade": 1,
+      "topic": "Cộng, trừ trong phạm vi 100",
+      "page": 22,
+      "outcomes": [
+        "Nhận biết được ý nghĩa của phép cộng, phép trừ.",
+        "Thực hiện được phép cộng, phép trừ (không nhớ) các số trong phạm vi 100.",
+        "Thực hiện được việc cộng, trừ nhẩm trong phạm vi 10."
+      ]
+    },
+    {
+      "id": "toan-1-3",
+      "subject": "Toán",
+      "grade": 1,
+      "topic": "Hình phẳng và vị trí",
+      "page": 22,
+      "outcomes": [
+        "Nhận biết được vị trí, định hướng trong không gian: trên – dưới, phải – trái, trước – sau, ở giữa.",
+        "Nhận dạng được hình vuông, hình tròn, hình tam giác, hình chữ nhật thông qua việc sử dụng bộ đồ dùng học tập cá nhân hoặc vật thật."
+      ]
+    },
+    {
+      "id": "toan-1-4",
+      "subject": "Toán",
+      "grade": 1,
+      "topic": "Độ dài và thời gian",
+      "page": 23,
+      "outcomes": [
+        "Nhận biết được giờ đúng trên đồng hồ.",
+        "Thực hiện được việc đo độ dài bằng thước thẳng với đơn vị đo là cm.",
+        "Nhận biết được mỗi tuần lễ có 7 ngày và tên gọi, thứ tự các ngày trong tuần lễ."
+      ]
+    },
+    {
+      "id": "toan-2-1",
+      "subject": "Toán",
+      "grade": 2,
+      "topic": "Số trong phạm vi 1000",
+      "page": 24,
+      "outcomes": [
+        "Đếm, đọc, viết được các số trong phạm vi 1000.",
+        "Nhận biết được số tròn trăm.",
+        "Thực hiện được việc viết số thành tổng của trăm, chục, đơn vị."
+      ]
+    },
+    {
+      "id": "toan-2-2",
+      "subject": "Toán",
+      "grade": 2,
+      "topic": "Cộng, trừ; nhân, chia",
+      "page": 25,
+      "outcomes": [
+        "Thực hiện được phép cộng, phép trừ (không nhớ, có nhớ không quá một lượt) các số trong phạm vi 1000.",
+        "Vận dụng được bảng nhân 2 và bảng nhân 5 trong thực hành tính.",
+        "Vận dụng được bảng chia 2 và bảng chia 5 trong thực hành tính."
+      ]
+    },
+    {
+      "id": "toan-2-3",
+      "subject": "Toán",
+      "grade": 2,
+      "topic": "Điểm, đoạn thẳng và hình khối",
+      "page": 26,
+      "outcomes": [
+        "Thực hiện được việc vẽ đoạn thẳng có độ dài cho trước.",
+        "Nhận dạng được hình tứ giác thông qua việc sử dụng bộ đồ dùng học tập cá nhân hoặc vật thật.",
+        "Nhận dạng được khối trụ, khối cầu thông qua việc sử dụng bộ đồ dùng học tập cá nhân hoặc vật thật."
+      ]
+    },
+    {
+      "id": "toan-2-4",
+      "subject": "Toán",
+      "grade": 2,
+      "topic": "Đo lường và đồng hồ",
+      "page": 27,
+      "outcomes": [
+        "Nhận biết được một ngày có 24 giờ; một giờ có 60 phút.",
+        "Đọc được giờ trên đồng hồ khi kim phút chỉ số 3, số 6.",
+        "Tính được độ dài đường gấp khúc khi biết độ dài các cạnh."
+      ]
+    },
+    {
+      "id": "toan-3-1",
+      "subject": "Toán",
+      "grade": 3,
+      "topic": "Số trong phạm vi 100 000",
+      "page": 29,
+      "outcomes": [
+        "Đọc, viết được các số trong phạm vi 10 000; trong phạm vi 100 000.",
+        "Nhận biết được cấu tạo thập phân của một số.",
+        "Nhận biết được cách so sánh hai số trong phạm vi 100 000."
+      ]
+    },
+    {
+      "id": "toan-3-2",
+      "subject": "Toán",
+      "grade": 3,
+      "topic": "Phép nhân, phép chia và biểu thức",
+      "page": 30,
+      "outcomes": [
+        "Thực hiện được phép chia cho số có một chữ số.",
+        "Nhận biết và thực hiện được phép chia hết và phép chia có dư.",
+        "Tính được giá trị của biểu thức số có đến hai dấu phép tính và có dấu ngoặc theo nguyên tắc thực hiện trong dấu ngoặc trước."
+      ]
+    },
+    {
+      "id": "toan-3-3",
+      "subject": "Toán",
+      "grade": 3,
+      "topic": "Góc, hình vuông, hình tròn",
+      "page": 31,
+      "outcomes": [
+        "Nhận biết được điểm ở giữa, trung điểm của đoạn thẳng.",
+        "Nhận biết được góc, góc vuông, góc không vuông.",
+        "Sử dụng được êke để kiểm tra góc vuông, sử dụng được compa để vẽ đường tròn."
+      ]
+    },
+    {
+      "id": "toan-3-4",
+      "subject": "Toán",
+      "grade": 3,
+      "topic": "Đo lường và chu vi",
+      "page": 32,
+      "outcomes": [
+        "Đọc được giờ chính xác đến 5 phút và từng phút trên đồng hồ.",
+        "Tính được chu vi của hình tam giác, hình tứ giác, hình chữ nhật, hình vuông khi biết độ dài các cạnh."
+      ]
+    },
+    {
+      "id": "toan-4-1",
+      "subject": "Toán",
+      "grade": 4,
+      "topic": "Số tự nhiên nhiều chữ số",
+      "page": 34,
+      "outcomes": [
+        "Đọc, viết được các số có nhiều chữ số (đến lớp triệu).",
+        "Nhận biết được số chẵn, số lẻ."
+      ]
+    },
+    {
+      "id": "toan-4-2",
+      "subject": "Toán",
+      "grade": 4,
+      "topic": "Các phép tính với số tự nhiên",
+      "page": 35,
+      "outcomes": [
+        "Tính được số trung bình cộng của hai hay nhiều số.",
+        "Thực hiện được phép nhân với các số có không quá hai chữ số.",
+        "Thực hiện được phép chia cho số có không quá hai chữ số."
+      ]
+    },
+    {
+      "id": "toan-4-3",
+      "subject": "Toán",
+      "grade": 4,
+      "topic": "Phân số",
+      "page": 36,
+      "outcomes": [
+        "Nhận biết được khái niệm ban đầu về phân số, tử số, mẫu số.",
+        "Đọc, viết được các phân số.",
+        "Thực hiện được việc rút gọn phân số trong những trường hợp đơn giản."
+      ]
+    },
+    {
+      "id": "toan-4-4",
+      "subject": "Toán",
+      "grade": 4,
+      "topic": "Góc và đường thẳng",
+      "page": 37,
+      "outcomes": [
+        "Nhận biết được góc nhọn, góc tù, góc bẹt.",
+        "Nhận biết được hai đường thẳng vuông góc, hai đường thẳng song song.",
+        "Nhận biết được hình bình hành, hình thoi."
+      ]
+    },
+    {
+      "id": "toan-5-1",
+      "subject": "Toán",
+      "grade": 5,
+      "topic": "Số thập phân",
+      "page": 41,
+      "outcomes": [
+        "Đọc, viết được số thập phân.",
+        "Nhận biết được số thập phân gồm phần nguyên, phần thập phân và hàng của số thập phân.",
+        "Nhận biết được cách so sánh hai số thập phân."
+      ]
+    },
+    {
+      "id": "toan-5-2",
+      "subject": "Toán",
+      "grade": 5,
+      "topic": "Các phép tính với số thập phân",
+      "page": 42,
+      "outcomes": [
+        "Thực hiện được phép cộng, phép trừ hai số thập phân.",
+        "Thực hiện được phép nhân một số với số thập phân có không quá hai chữ số ở dạng: a,b và 0,ab.",
+        "Vận dụng được tính chất của các phép tính với số thập phân và quan hệ giữa các phép tính đó trong thực hành tính toán."
+      ]
+    },
+    {
+      "id": "toan-5-3",
+      "subject": "Toán",
+      "grade": 5,
+      "topic": "Tỉ số và tỉ số phần trăm",
+      "page": 42,
+      "outcomes": [
+        "Nhận biết được tỉ số, tỉ số phần trăm của hai đại lượng cùng loại.",
+        "Giải quyết được một số vấn đề gắn với việc giải các bài toán liên quan đến: tìm hai số khi biết tổng (hoặc hiệu) và tỉ số của hai số đó; tính tỉ số phần trăm của hai số; tìm giá trị phần trăm của một số cho trước."
+      ]
+    },
+    {
+      "id": "toan-5-4",
+      "subject": "Toán",
+      "grade": 5,
+      "topic": "Diện tích và thể tích",
+      "page": 44,
+      "outcomes": [
+        "Tính được diện tích hình tam giác, hình thang.",
+        "Tính được chu vi và diện tích hình tròn.",
+        "Tính được diện tích xung quanh, diện tích toàn phần, thể tích của hình hộp chữ nhật, hình lập phương."
+      ]
+    },
+    {
+      "id": "toan-6-1",
+      "subject": "Toán",
+      "grade": 6,
+      "topic": "Số tự nhiên và luỹ thừa",
+      "page": 47,
+      "outcomes": [
+        "Nhận biết được tập hợp các số tự nhiên.",
+        "Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số tự nhiên.",
+        "Nhận biết được thứ tự thực hiện các phép tính."
+      ]
+    },
+    {
+      "id": "toan-6-2",
+      "subject": "Toán",
+      "grade": 6,
+      "topic": "Số nguyên",
+      "page": 48,
+      "outcomes": [
+        "Nhận biết được số nguyên âm, tập hợp các số nguyên.",
+        "Nhận biết được số đối của một số nguyên."
+      ]
+    },
+    {
+      "id": "toan-6-3",
+      "subject": "Toán",
+      "grade": 6,
+      "topic": "Phân số",
+      "page": 49,
+      "outcomes": [
+        "Nhận biết được phân số với tử số hoặc mẫu số là số nguyên âm.",
+        "Nhận biết được khái niệm hai phân số bằng nhau và nhận biết được quy tắc bằng nhau của hai phân số."
+      ]
+    },
+    {
+      "id": "toan-6-4",
+      "subject": "Toán",
+      "grade": 6,
+      "topic": "Số thập phân",
+      "page": 50,
+      "outcomes": [
+        "Nhận biết được số thập phân âm, số đối của một số thập phân.",
+        "So sánh được hai số thập phân cho trước."
+      ]
+    },
+    {
+      "id": "toan-7-1",
+      "subject": "Toán",
+      "grade": 7,
+      "topic": "Số hữu tỉ",
+      "page": 55,
+      "outcomes": [
+        "Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ.",
+        "Nhận biết được tập hợp các số hữu tỉ."
+      ]
+    },
+    {
+      "id": "toan-7-2",
+      "subject": "Toán",
+      "grade": 7,
+      "topic": "Số thực",
+      "page": 56,
+      "outcomes": [
+        "Nhận biết được khái niệm căn bậc hai số học của một số không âm.",
+        "Nhận biết được số vô tỉ, số thực, tập hợp các số thực.",
+        "Nhận biết được số đối của một số thực."
+      ]
+    },
+    {
+      "id": "toan-7-3",
+      "subject": "Toán",
+      "grade": 7,
+      "topic": "Đa thức một biến",
+      "page": 58,
+      "outcomes": [
+        "Tính được giá trị của đa thức khi biết giá trị của biến.",
+        "Nhận biết được khái niệm nghiệm của đa thức một biến."
+      ]
+    },
+    {
+      "id": "toan-7-4",
+      "subject": "Toán",
+      "grade": 7,
+      "topic": "Lăng trụ đứng",
+      "page": 58,
+      "outcomes": [
+        "Tính được diện tích xung quanh, thể tích của hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác."
+      ]
+    },
+    {
+      "id": "toan-8-1",
+      "subject": "Toán",
+      "grade": 8,
+      "topic": "Đa thức nhiều biến",
+      "page": 63,
+      "outcomes": [
+        "Nhận biết được các khái niệm về đơn thức, đa thức nhiều biến.",
+        "Tính được giá trị của đa thức khi biết giá trị của các biến.",
+        "Thực hiện được việc thu gọn đơn thức, đa thức."
+      ]
+    },
+    {
+      "id": "toan-8-2",
+      "subject": "Toán",
+      "grade": 8,
+      "topic": "Phân thức đại số",
+      "page": 64,
+      "outcomes": [
+        "Nhận biết được các khái niệm cơ bản về phân thức đại số: định nghĩa; điều kiện xác định; giá trị của phân thức đại số; hai phân thức bằng nhau.",
+        "Mô tả được những tính chất cơ bản của phân thức đại số."
+      ]
+    },
+    {
+      "id": "toan-8-3",
+      "subject": "Toán",
+      "grade": 8,
+      "topic": "Hàm số",
+      "page": 64,
+      "outcomes": [
+        "Nhận biết được những mô hình thực tế dẫn đến khái niệm hàm số.",
+        "Tính được giá trị của hàm số khi hàm số đó xác định bởi công thức.",
+        "Nhận biết được đồ thị hàm số."
+      ]
+    },
+    {
+      "id": "toan-8-4",
+      "subject": "Toán",
+      "grade": 8,
+      "topic": "Định lí Pythagore",
+      "page": 65,
+      "outcomes": [
+        "Giải thích được định lí Pythagore.",
+        "Tính được độ dài cạnh trong tam giác vuông bằng cách sử dụng định lí Pythagore."
+      ]
+    },
+    {
+      "id": "toan-8-5",
+      "subject": "Toán",
+      "grade": 8,
+      "topic": "Định lí Thalès và tam giác đồng dạng",
+      "page": 67,
+      "outcomes": [
+        "Giải thích được định lí Thalès trong tam giác (định lí thuận và đảo).",
+        "Tính được độ dài đoạn thẳng bằng cách sử dụng định lí Thalès.",
+        "Mô tả được định nghĩa của hai tam giác đồng dạng."
+      ]
+    },
+    {
+      "id": "toan-9-1",
+      "subject": "Toán",
+      "grade": 9,
+      "topic": "Căn bậc hai và căn bậc ba",
+      "page": 71,
+      "outcomes": [
+        "Nhận biết được khái niệm về căn bậc hai của số thực không âm, căn bậc ba của một số thực.",
+        "Tính được giá trị (đúng hoặc gần đúng) căn bậc hai, căn bậc ba của một số hữu tỉ bằng máy tính cầm tay."
+      ]
+    },
+    {
+      "id": "toan-9-2",
+      "subject": "Toán",
+      "grade": 9,
+      "topic": "Hệ phương trình bậc nhất hai ẩn",
+      "page": 72,
+      "outcomes": [
+        "Giải được hệ hai phương trình bậc nhất hai ẩn.",
+        "Tính được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay."
+      ]
+    },
+    {
+      "id": "toan-9-3",
+      "subject": "Toán",
+      "grade": 9,
+      "topic": "Phương trình bậc hai",
+      "page": 72,
+      "outcomes": [
+        "Nhận biết được khái niệm phương trình bậc hai một ẩn. Giải được phương trình bậc hai một ẩn.",
+        "Tính được nghiệm phương trình bậc hai một ẩn bằng máy tính cầm tay.",
+        "Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn."
+      ]
+    },
+    {
+      "id": "toan-9-4",
+      "subject": "Toán",
+      "grade": 9,
+      "topic": "Hình trụ, hình nón, hình cầu",
+      "page": 73,
+      "outcomes": [
+        "Tính được diện tích xung quanh của hình trụ, hình nón, diện tích mặt cầu.",
+        "Tính được thể tích của hình trụ, hình nón, hình cầu."
+      ]
+    },
+    {
+      "id": "toan-9-5",
+      "subject": "Toán",
+      "grade": 9,
+      "topic": "Đường tròn",
+      "page": 75,
+      "outcomes": [
+        "Nhận biết được góc ở tâm, góc nội tiếp.",
+        "Nhận biết được định nghĩa đường tròn ngoại tiếp tam giác.",
+        "Nhận biết được định nghĩa đường tròn nội tiếp tam giác."
+      ]
+    },
+    {
+      "id": "toan-9-6",
+      "subject": "Toán",
+      "grade": 9,
+      "topic": "Xác suất",
+      "page": 77,
+      "outcomes": [
+        "Nhận biết được phép thử ngẫu nhiên và không gian mẫu.",
+        "Tính được xác suất của biến cố bằng cách kiểm đếm số trường hợp có thể và số trường hợp thuận lợi trong một số mô hình xác suất đơn giản."
+      ]
+    }
+  ]
+}

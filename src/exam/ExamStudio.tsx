@@ -1,3 +1,4 @@
+import { consumeLessonExam } from "../curriculum/examBridge";
 import { TeacherNavigation } from "../navigation/TeacherNavigation";
 import { formatPoints, formatPointText } from "./format";
 import { PointInput } from "./PointInput";
@@ -29,7 +30,15 @@ import "./exam.css";
 const newDraft = (): ExamDraft => ({
   id: crypto.randomUUID(),
   updatedAt: new Date().toISOString(),
-  matrix: preset(),
+  matrix: (() => {
+    try {
+      const token =
+        new URLSearchParams(location.search).get("lessonExam") || "";
+      return consumeLessonExam(localStorage, token) || preset();
+    } catch {
+      return preset();
+    }
+  })(),
   reviewed: false,
 });
 export function ExamStudio() {
@@ -142,6 +151,26 @@ export function ExamStudio() {
         <AccountBar />
       </header>
       <main>
+        {m.curriculumOutcomes !== undefined && (
+          <section className="exam-card">
+            <h2>YCCĐ từ bài giảng</h2>
+            <label>
+              Yêu cầu cần đạt (mỗi dòng một yêu cầu)
+              <textarea
+                value={m.curriculumOutcomes.join("\n")}
+                onChange={(e) =>
+                  change({
+                    ...m,
+                    curriculumOutcomes: e.target.value
+                      .split("\n")
+                      .filter((s) => s.trim()),
+                  })
+                }
+              />
+            </label>
+            <p>Kiểm tra ma trận và phân bổ câu hỏi trước khi dùng AI.</p>
+          </section>
+        )}
         <div className="exam-heading">
           <div>
             <span className="exam-pill">KHÔNG GIAN GIÁO VIÊN</span>

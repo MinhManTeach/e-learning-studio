@@ -30,6 +30,7 @@ export const matrixSchema = z.object({
   school: z.string().max(200),
   department: z.string().max(200),
   topics: text,
+  curriculumOutcomes: z.array(text).max(100).optional(),
   scoring: z.enum(["linear", "tiered"]),
   cells: z.array(cellSchema).min(1).max(60),
 });

@@ -1,3 +1,4 @@
+import { CurriculumDialog } from "../curriculum/CurriculumDialog";
 import { useEffect, useReducer, useRef, useState } from "react";
 import {
   ArrowDown,
@@ -67,6 +68,7 @@ export function Editor({
   const stateRef = useRef(state);
   stateRef.current = state;
   const dirty = state.revision !== savedRevision;
+  const [showCurriculum, setShowCurriculum] = useState(false);
   const slide = state.project.slides.find((s) => s.id === state.selectedId);
   const index = state.project.slides.findIndex(
     (s) => s.id === state.selectedId,
@@ -161,6 +163,13 @@ export function Editor({
   }
   return (
     <div className={"studio " + (preview ? "preview-mode" : "")}>
+      {showCurriculum && (
+        <CurriculumDialog
+          project={state.project}
+          apply={(project) => dispatch({ type: "ai", project })}
+          close={() => setShowCurriculum(false)}
+        />
+      )}
       <header className="topbar">
         <button
           className="brand"
@@ -182,6 +191,11 @@ export function Editor({
           <span>Không gian soạn bài của bạn</span>
         </div>
         <div className="top-actions">
+          {!preview && (
+            <button onClick={() => setShowCurriculum(true)}>
+              Yêu cầu cần đạt
+            </button>
+          )}
           {!preview && <BackupButton project={state.project} />}
           {!preview && <ExportButton project={state.project} />}
           {!preview && (

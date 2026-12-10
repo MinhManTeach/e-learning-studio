@@ -1,3 +1,4 @@
+import { syncCurriculumPage } from "../curriculum/lesson";
 import { createSlide } from "../model/factories";
 import { attachMedia } from "../media/service";
 import { applyProposal, type ImprovementProposal } from "../quality/analyzer";
@@ -208,6 +209,11 @@ function apply(state: EditorState, action: EditorAction): EditorState {
     }
     case "objectives":
       objectives = action.objectives;
+      {
+        const synced = syncCurriculumPage({ ...project, objectives });
+        slides = synced.slides;
+        objectives = synced.objectives;
+      }
       break;
     case "metadata":
       metadata = action.metadata;
@@ -221,6 +227,14 @@ function apply(state: EditorState, action: EditorAction): EditorState {
     case "edit": {
       if (!slides.some((s) => s.id === action.slide.id)) return state;
       slides = slides.map((s) => (s.id === action.slide.id ? action.slide : s));
+      if (
+        action.slide.id === objectives.curriculumPageId &&
+        action.slide.type === "objectives"
+      )
+        objectives = {
+          ...objectives,
+          curriculumOutcomes: action.slide.data.learningOutcomes,
+        };
       if (action.assets?.length)
         assets = [
           ...assets.filter((a) => !action.assets!.some((n) => n.id === a.id)),
@@ -248,6 +262,13 @@ function apply(state: EditorState, action: EditorAction): EditorState {
       const index = slides.findIndex((s) => s.id === action.id);
       if (index < 0) return state;
       slides = slides.filter((s) => s.id !== action.id);
+      if (action.id === objectives.curriculumPageId)
+        objectives = {
+          ...objectives,
+          curriculumOutcomes: [],
+          curriculumPageId: undefined,
+          curriculumSource: undefined,
+        };
       if (selectedId === action.id)
         selectedId = slides[Math.min(index, slides.length - 1)]?.id ?? null;
       break;

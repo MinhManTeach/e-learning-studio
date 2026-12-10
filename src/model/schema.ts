@@ -31,6 +31,14 @@ export const metadataSchema = metadata21.extend({
 });
 export const objectivesSchema = objectives21.extend({
   curriculumOutcomes: lines,
+  curriculumPageId: z.string().optional(),
+  curriculumSource: z
+    .object({
+      title: z.string(),
+      url: z.string(),
+      page: z.number().int().positive().optional(),
+    })
+    .optional(),
   digitalCompetencyIntegration: z.array(integration).default([]),
 });
 export const settingsSchema = settings21.extend({

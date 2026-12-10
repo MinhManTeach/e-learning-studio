@@ -1,3 +1,4 @@
+import { syncCurriculumPage } from "../curriculum/lesson";
 import { strToU8, zipSync, type Zippable } from "fflate";
 import { parseProject, type LessonProject } from "../model/schema";
 import type { StoredMedia } from "../media/model";
@@ -139,7 +140,8 @@ export function exportIssues(p: LessonProject): ExportIssue[] {
 }
 
 /** Removes what is for the teacher only: notes, source excerpts and file origins. */
-export function studentCopy(p: LessonProject): LessonProject {
+export function studentCopy(project: LessonProject): LessonProject {
+  const p = syncCurriculumPage(project);
   return parseProject({
     ...p,
     slides: p.slides.map((s) => ({

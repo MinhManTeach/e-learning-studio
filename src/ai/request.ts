@@ -34,6 +34,8 @@ export const lessonRequestSchema = z.object({
     title: z.string().max(300),
     subject: z.string().max(200),
     grade: z.string().max(50),
+    topic: z.string().max(500).optional(),
+    curriculumOutcomes: z.array(z.string().max(6000)).max(100).optional(),
   }),
   slides: z
     .array(
@@ -125,7 +127,9 @@ export function lessonRequest(
     lesson: {
       title: project.metadata.projectTitle,
       subject: project.metadata.subject,
-      grade: project.metadata.grade,
+      grade: project.metadata.curriculumGrade || project.metadata.grade,
+      topic: project.metadata.topic,
+      curriculumOutcomes: project.objectives.curriculumOutcomes,
     },
     slides: project.slides
       .filter((s) => s.type !== "completion")

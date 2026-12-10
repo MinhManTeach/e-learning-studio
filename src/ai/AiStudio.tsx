@@ -258,6 +258,23 @@ export function AiStudio({
           </button>
         </div>
 
+        {!!project.objectives.curriculumOutcomes.length && (
+          <details className="ai-yccd">
+            <summary>
+              YCCĐ dùng để thiết kế (
+              {project.objectives.curriculumOutcomes.length})
+            </summary>
+            <ul>
+              {project.objectives.curriculumOutcomes.map((o, i) => (
+                <li key={i}>{o}</li>
+              ))}
+            </ul>
+            <p>
+              AI sẽ bám các yêu cầu này; thầy cô rà soát đề xuất trước khi áp
+              dụng.
+            </p>
+          </details>
+        )}
         {!status ? (
           <p>Đang kiểm tra kết nối AI…</p>
         ) : status.hosted && !status.signedIn ? (
