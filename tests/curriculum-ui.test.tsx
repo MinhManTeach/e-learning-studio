@@ -41,10 +41,11 @@ it("lets a teacher select a grade/topic, tick requirements, edit them and apply 
   fireEvent.change(edit, {
     target: { value: t.outcomes[0] + "\nVận dụng vào mua bán." },
   });
+  fireEvent.change(screen.getByLabelText("Bài Kết nối tri thức"), { target: { value: "knnt-5-1-1" } });
   fireEvent.click(screen.getByText("Áp dụng YCCĐ"));
   expect(apply).toHaveBeenCalledOnce();
   const p = apply.mock.calls[0][0];
-  expect(p.metadata.topic).toBe(t.topic);
+  expect(p.metadata.topic).toMatch(/^Bài 1:/);
   expect(p.objectives.curriculumOutcomes).toEqual([
     t.outcomes[0],
     "Vận dụng vào mua bán.",

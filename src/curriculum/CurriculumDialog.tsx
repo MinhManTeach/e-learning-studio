@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LessonProject } from "../model/schema";
 import catalog from "./math2018.json";
+import knnt from "./knnt.json";
 import { cleanOutcomes, syncCurriculumPage } from "./lesson";
 import { examHandoffKey, lessonExamMatrix } from "./examBridge";
 import "./curriculum.css";
@@ -40,6 +41,7 @@ export function CurriculumDialog({
   const [selected, setSelected] = useState(
     project.objectives.curriculumOutcomes,
   );
+  const [outcomeTopic, setOutcomeTopic] = useState("");
   const [error, setError] = useState("");
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -53,9 +55,10 @@ export function CurriculumDialog({
   const topics = catalog.topics.filter(
     (t) => t.subject === subject && t.grade === grade,
   );
-  const suggestion = topics.find((t) => t.topic === topic);
+  const suggestion = topics.find((t) => t.id === outcomeTopic || t.topic === topic);
   function reset() {
     setTopic("");
+    setOutcomeTopic("");
     setSelected([]);
   }
   function updated() {
@@ -185,13 +188,14 @@ export function CurriculumDialog({
           </datalist>
         </label>
       </div>
+      {subject === "Toán" && <label>Bài trong SGK Kết nối tri thức với cuộc sống<select aria-label="Bài Kết nối tri thức" value={knnt.lessons.find(l => l.grade === grade && `Bài ${l.number}: ${l.title}` === topic)?.id || ""} onChange={e => { const l = knnt.lessons.find(l => l.id === e.target.value); if(l) setTopic(`Bài ${l.number}: ${l.title}`); }}><option value="">Chọn bài…</option>{knnt.lessons.filter(l => l.grade === grade).map(l => <option key={l.id} value={l.id}>Tập {l.volume} · Bài {l.number}: {l.title}{l.needsReview ? " — cần đối chiếu" : ""}</option>)}</select><small>Tên bài theo báo cáo đối chiếu 10/12/2026. Mục cần đối chiếu phải kiểm tra bản sách đang dạy. Chọn riêng YCCĐ phù hợp bên dưới.</small></label>}
       {!!topics.length && (
         <label>
           Gợi ý chủ đề trong chương trình
           <select
             value={suggestion?.id || ""}
             onChange={(e) =>
-              setTopic(topics.find((t) => t.id === e.target.value)?.topic || "")
+              setOutcomeTopic(e.target.value)
             }
           >
             <option value="">Chọn chủ đề…</option>

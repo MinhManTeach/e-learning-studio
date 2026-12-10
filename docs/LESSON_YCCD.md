@@ -65,3 +65,11 @@ $ npm run build:server
 ```
 
 Lượt chạy đầu không giới hạn worker gặp hai test cũ timeout 5 giây (`tro-choi`, `phase2b-workflow`) trong lúc máy chạy đồng thời nhiều tác vụ. Sau khi giới hạn 2 worker, toàn bộ test đạt; không tăng timeout hoặc sửa hai test này. Build vẫn có cảnh báo chú thích thư viện zod và chunk >500 kB, không làm build thất bại. Bộ kiểm tra riêng YCCĐ cuối có 11 test đạt.
+
+## Cập nhật Kết nối tri thức (10/12/2026)
+
+Danh mục `src/curriculum/knnt.json` chép tên và thứ tự 485 bài Toán lớp 1–9 từ mục 4 báo cáo Code Free được giao kèm ngày 10/12/2026. Không tra cứu độc lập trong lượt cập nhật này. Nguồn mục lục: https://hanhtrangso.nxbgd.vn/ và nguồn tham khảo được báo cáo dẫn. Mọi mục chỉ xác minh qua nguồn tham khảo và cụm lớp 3 bài 39–40, lớp 4 bài 16, 28–30 giữ `needsReview=true`, hiện “cần đối chiếu”.
+
+Giáo viên chọn tên bài Kết nối tri thức rồi chọn chủ đề YCCĐ phù hợp và tick/sửa từng yêu cầu. Đây là ánh xạ do giáo viên xác nhận, chưa có ánh xạ tự động được thẩm định giữa từng bài và YCCĐ; không gán toàn bộ chủ đề chương trình cho một bài SGK. Danh mục 98 YCCĐ và trang dẫn CTGDPT giữ nguyên nguồn, tách khỏi tên bài SGK.
+
+Theo báo cáo được cung cấp: QĐ 3588/QĐ-BGDĐT ngày 26/12/2025, áp dụng thống nhất bộ Kết nối tri thức từ năm học 2026–2027. Link báo cáo dẫn: https://xaydungchinhsach.chinhphu.vn/quyet-dinh-so-3588-qd-bgddt-ve-bo-sach-giao-khoa-giao-duc-pho-thong-su-dung-thong-nhat-toan-quoc-119251227145448874.htm . Chưa kiểm tra độc lập toàn văn hoặc số điều của quyết định trong lượt này.
