@@ -131,6 +131,9 @@ export function Dashboard({
         <AccountBar />
       </header>
       <main className="dashboard-main">
+        <a href="/giao-vien#soan-de" className="account-signin">
+          Soạn đề kiểm tra theo ma trận →
+        </a>
         <section className="dashboard-hero">
           <div className="hero-copy">
             <span className="hero-pill">

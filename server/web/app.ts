@@ -6,6 +6,12 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 import type { LocalAiConfig } from "../openai";
 import { designLesson, studioStatus, writeLecture } from "../studio";
+import { generateExam } from "../exam";
+import {
+  matrixSchema,
+  matrixErrors,
+  validateAnswer,
+} from "../../src/exam/model";
 import { speechChunks } from "../../src/player/speech";
 import {
   googleAuthUrl,
@@ -48,6 +54,7 @@ export interface WebConfig {
 }
 export interface WebDeps {
   store: Store;
+  exam?: typeof generateExam;
   transport?: typeof fetch;
   now?: () => number;
   /** The AI call; tests pass a stand-in. */
@@ -110,6 +117,7 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
   const now = deps.now ?? Date.now;
   const design = deps.design ?? designLesson;
   const lecture = deps.lecture ?? writeLecture;
+  const exam = deps.exam ?? generateExam;
   const secure = config.publicUrl.startsWith("https://");
   const origin = new URL(config.publicUrl).origin;
   const redirectUri = `${config.publicUrl}/auth/google/callback`;
@@ -461,6 +469,8 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
     let usage = { model: "", inputTokens: 0, outputTokens: 0, ms: 0 };
     try {
       const body = await readJson(req, MAX_AI_BYTES);
+      if (run === exam && matrixErrors(body).length)
+        throw new Error("AI_INPUT");
       const plan = await run(
         config.ai,
         body,
@@ -470,6 +480,8 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
           usage = u;
         },
       );
+      controller.signal.throwIfAborted();
+      if (run === exam) validateAnswer(matrixSchema.parse(body), plan);
       const ref = store.recordAiCall({
         userId: user.id,
         ...usage,
@@ -626,6 +638,11 @@ export function createWebHandler(config: WebConfig, deps: WebDeps) {
             signedIn: !!user,
             credits: user ? usesLeft(user.id) : 0,
           });
+        }
+        if (method === "POST" && path === "/api/lesson-ai/studio/exam") {
+          if (!req.headers["content-type"]?.startsWith("application/json"))
+            return send(res, 415, { error: "AI_INPUT" });
+          return await aiDesign(req, res, exam);
         }
         if (method === "POST" && path === "/api/lesson-ai/studio/design") {
           if (!req.headers["content-type"]?.startsWith("application/json"))

@@ -37,9 +37,14 @@ export function useAccount(fetcher: typeof fetch = fetch) {
   const [account, setAccount] = useState<Account>({ mode: "loading" });
   useEffect(() => {
     let live = true;
-    void readAccount(fetcher).then((a) => live && setAccount(a));
+    const refresh = () => {
+      void readAccount(fetcher).then((a) => live && setAccount(a));
+    };
+    refresh();
+    window.addEventListener("account-changed", refresh);
     return () => {
       live = false;
+      window.removeEventListener("account-changed", refresh);
     };
   }, [fetcher]);
   return account;
