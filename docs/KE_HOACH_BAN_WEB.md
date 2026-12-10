@@ -91,7 +91,7 @@ Chạy thử 5–10 bài khác nhau, nhân số token với bảng giá hiện h
 
 1. **Đo chi phí thật:** đã xong ở bản này. Việc của thầy là chạy 5–10 bài và ghi lại số token.
 2. **Tách máy chủ AI thành dịch vụ riêng:** dùng cùng mã, chạy bằng `node` mà không cần Vite, có test.
-3. **Đăng nhập Google:** bảng `users`, tặng 3 lượt miễn phí, trang "Tài khoản" hiện số lượt còn.
+3. **Đăng nhập Google:** bảng `users`, 1 lượt AI miễn phí mỗi tháng, không cộng dồn, không tặng lượt khi đăng ký, trang "Tài khoản" hiện số lượt còn.
 4. **Trừ lượt khi gọi AI:** khi hết lượt, nút AI hiện "Mua thêm lượt" thay vì báo lỗi.
 5. **Thanh toán:** tạo QR, nhận webhook, cộng lượt, có test chữ ký và test webhook trùng.
 6. **Chạy thử kín** với 3–5 giáo viên quen: theo dõi lỗi, chi phí và phản hồi.

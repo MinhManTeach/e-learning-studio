@@ -1,4 +1,4 @@
-# lopso.vn: hiện trạng và cách làm tiếp (cập nhật 08/12/2026)
+# lopso.vn: hiện trạng và cách làm tiếp (cập nhật 10/12/2026)
 
 Tệp này dành cho bất kỳ trợ lý AI hay lập trình viên nào nhận làm tiếp dự án,
 không phụ thuộc mô hình nào. Đọc tệp này trước, rồi mới đọc các tệp khác.
@@ -58,7 +58,10 @@ Bài giảng lưu ngay trong trình duyệt của giáo viên (IndexedDB), khôn
 ## 5. Tài khoản, lượt AI và thanh toán
 
 - Đăng nhập Google (OIDC + PKCE, bắt buộc email đã xác thực). Chưa có Zalo.
-- Đăng ký mới được `FREE_CREDITS` lượt (mặc định 3). Lượt không hết hạn.
+- Mỗi tài khoản có 1 lượt AI miễn phí mỗi tháng (theo giờ Việt Nam), không cộng dồn.
+  Không tặng lượt khi đăng ký; dùng lượt miễn phí trước, sau đó mới trừ lượt mua.
+  Lượt mua vẫn giữ nguyên, không hết hạn. `FREE_MONTHLY` mặc định là 1;
+  biến cũ `FREE_CREDITS` không còn được đọc, kể cả khi máy chủ vẫn đặt bằng 3.
 - Chỉ trừ lượt khi AI trả kết quả dùng được. Mỗi người một yêu cầu AI cùng lúc.
 - Bảng giá (`server/web/payos.ts`):
   - `TEACHER_MONTH`: 49.000đ, 50 lượt.
@@ -83,7 +86,7 @@ Bài giảng lưu ngay trong trình duyệt của giáo viên (IndexedDB), khôn
   - Giọng đọc: `/api/tts` (giới hạn 300 câu/10 phút mỗi IP, 300.000 ký tự/ngày toàn web).
   - Hồ sơ bé: `/api/kids`.
 - Biến môi trường (chỉ tên, giá trị nằm trong `/etc/lopso.env` trên VPS):
-  - Chung: `PUBLIC_URL`, `PORT`, `DATA_DIR`, `APPS_DIR`, `STATIC_DIR`, `SESSION_DAYS`, `FREE_CREDITS`.
+  - Chung: `PUBLIC_URL`, `PORT`, `DATA_DIR`, `APPS_DIR`, `STATIC_DIR`, `SESSION_DAYS`, `FREE_MONTHLY`.
   - AI: `LESSON_AI_API_KEY`, `LESSON_AI_MODEL`, `LESSON_AI_PROVIDER`, `LESSON_AI_THINKING`.
   - Đăng nhập Google: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
   - Thanh toán: `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY`.
