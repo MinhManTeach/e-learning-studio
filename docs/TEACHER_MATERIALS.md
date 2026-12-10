@@ -45,7 +45,7 @@ $ npm run build
 ✓ built in 3.50s
 
 $ npm run build:server
-✓ built in 151ms
+✓ built in 143ms
 ```
 
 Cả ba lệnh exit 0. Build có cảnh báo kích thước chunk lớn của ứng dụng hiện có. Kiểm tra tích hợp giao diện cục bộ đạt: chọn lớp, sửa phiếu, tải Word; nhập danh sách, chọn mức và minh chứng, kiểm tra yêu cầu không có tên, sửa nhận xét và tải XLSX; chuyển THCS cho đúng mức; màn hình 390px không tràn ngang; không có lỗi JavaScript được ghi nhận trong luồng này.
