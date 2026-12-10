@@ -1,3 +1,11 @@
+import { lessonsFor } from "../curriculum/books";
+import {
+  periodicSubjects,
+  periodicTerms,
+  periodicSelection,
+  isReadingSubject,
+  primaryVietnameseNote,
+} from "./primary";
 import { consumeLessonExam } from "../curriculum/examBridge";
 import { TeacherNavigation } from "../navigation/TeacherNavigation";
 import { formatPoints, formatPointText } from "./format";
@@ -235,9 +243,16 @@ export function ExamStudio() {
                 <label>
                   Lớp
                   <select
+                    aria-label="Lớp"
                     value={m.grade}
                     onChange={(e) =>
-                      change({ ...m, grade: Number(e.target.value) })
+                      change(
+                        m.grade <= 5
+                          ? periodicSelection(m, {
+                              grade: Number(e.target.value),
+                            })
+                          : preset(Number(e.target.value), m.subject),
+                      )
                     }
                   >
                     {(m.grade <= 5 ? [1, 2, 3, 4, 5] : [6, 7, 8, 9]).map(
@@ -252,18 +267,18 @@ export function ExamStudio() {
                 <label>
                   Môn học
                   <select
+                    aria-label="Môn học"
                     value={m.subject}
-                    onChange={(e) => change(preset(m.grade, e.target.value))}
+                    onChange={(e) =>
+                      change(
+                        m.grade <= 5
+                          ? periodicSelection(m, { subject: e.target.value })
+                          : preset(m.grade, e.target.value),
+                      )
+                    }
                   >
                     {(m.grade <= 5
-                      ? [
-                          "Toán",
-                          "Tiếng Việt",
-                          "Ngoại ngữ 1",
-                          "Tin học và Công nghệ",
-                          "Khoa học",
-                          "Lịch sử và Địa lí",
-                        ]
+                      ? periodicSubjects(m.grade, m.term)
                       : [
                           "Toán",
                           "Ngữ văn",
@@ -282,15 +297,25 @@ export function ExamStudio() {
                 <label>
                   Kỳ kiểm tra
                   <select
+                    aria-label="Kỳ kiểm tra"
                     value={m.term}
-                    onChange={(e) => change({ ...m, term: e.target.value })}
+                    onChange={(e) =>
+                      change(
+                        m.grade <= 5
+                          ? periodicSelection(m, { term: e.target.value })
+                          : { ...m, term: e.target.value },
+                      )
+                    }
                   >
-                    {[
-                      "Giữa học kỳ I",
-                      "Cuối học kỳ I",
-                      "Giữa học kỳ II",
-                      "Cuối năm học",
-                    ].map((s) => (
+                    {(m.grade <= 5
+                      ? periodicTerms(m.grade)
+                      : [
+                          "Giữa học kỳ I",
+                          "Cuối học kỳ I",
+                          "Giữa học kỳ II",
+                          "Cuối năm học",
+                        ]
+                    ).map((s) => (
                       <option key={s}>{s}</option>
                     ))}
                   </select>
@@ -341,6 +366,40 @@ export function ExamStudio() {
                   />
                 </label>
               </div>
+              {m.grade <= 5 && (
+                <label>
+                  Bài Kết nối tri thức
+                  <select
+                    aria-label="Bài Kết nối tri thức"
+                    value={
+                      lessonsFor(m.subject, m.grade).find(
+                        (l) => l.display === m.topics,
+                      )?.id || ""
+                    }
+                    onChange={(e) => {
+                      const l = lessonsFor(m.subject, m.grade).find(
+                        (l) => l.id === e.target.value,
+                      );
+                      if (l) change({ ...m, topics: l.display });
+                    }}
+                  >
+                    <option value="">
+                      Chọn bài hoặc nhập nội dung bên dưới…
+                    </option>
+                    {lessonsFor(m.subject, m.grade).map((l) => (
+                      <option key={l.id} value={l.id}>
+                        Tập {l.volume} · {l.display}
+                        {l.needsReview ? " — cần đối chiếu" : ""}
+                      </option>
+                    ))}
+                  </select>
+                  <small>
+                    Danh mục môn mới hiện có lớp 4–5, tên bài cần đối chiếu.
+                    Giáo viên tự nhập YCCĐ nguyên văn; chưa nạp câu tóm tắt từ
+                    CSV.
+                  </small>
+                </label>
+              )}
               <label>
                 Nội dung / chủ đề / bài học
                 <textarea
@@ -354,16 +413,26 @@ export function ExamStudio() {
                   ? "Tiểu học: đề bám yêu cầu cần đạt theo 3 mức; kết quả toàn bài không cho điểm thập phân. Không tự áp dụng công thức làm tròn. Giữa kỳ theo TT 27: lớp 4–5, Toán và Tiếng Việt. Chọn môn theo chương trình từng lớp."
                   : "THCS: tỉ lệ 40/30/30 và bốn dạng câu chỉ là mẫu tham khảo phụ lục CV 7991. Điều chỉnh theo hướng dẫn của Sở và nhà trường."}
               </p>
+              {m.grade <= 5 && m.subject === "Ngoại ngữ 1" && (
+                <p className="exam-hint">
+                  Bài, ngữ liệu và đáp án bằng tiếng Anh; hướng dẫn chấm bằng
+                  tiếng Việt. Kịch bản nghe dành cho giáo viên đọc, chưa có tệp
+                  âm thanh; phần Nói do trường tổ chức riêng.
+                </p>
+              )}
               {(m.grade === 5 || m.grade === 9) && (
                 <p className="exam-hint">
                   Lớp cuối cấp: kiểm tra hướng dẫn đề chung của Sở. Không dùng
                   bản nháp này để thay đề do Sở cung cấp.
                 </p>
               )}
-              {m.subject === "Ngữ văn" && (
+              {isReadingSubject(m.subject) && (
                 <p className="exam-hint">
-                  Ngữ văn: Đọc hiểu + Viết. Giáo viên cần xác minh ngữ liệu
-                  ngoài SGK và nguồn, không áp dụng tỉ lệ điểm cố định.
+                  {m.subject === "Tiếng Việt"
+                    ? primaryVietnameseNote
+                    : "Ngữ văn: Đọc hiểu + Viết."}{" "}
+                  Giáo viên cần xác minh ngữ liệu ngoài SGK và nguồn, không áp
+                  dụng tỉ lệ điểm cố định.
                 </p>
               )}
               <button className="exam-primary" onClick={() => setStep(2)}>
@@ -609,7 +678,8 @@ export function ExamStudio() {
                 Kiểm tra yêu cầu cần đạt, mức độ, ngữ liệu, đáp án và cách chia
                 điểm. Mọi chỉnh sửa sẽ hủy xác nhận cũ.
               </p>
-              {m.subject === "Ngữ văn" && (
+              {(isReadingSubject(m.subject) ||
+                (m.grade <= 5 && m.subject === "Ngoại ngữ 1")) && (
                 <>
                   <label>
                     Ngữ liệu đọc hiểu
@@ -638,9 +708,27 @@ export function ExamStudio() {
                   </label>
                 </>
               )}
+              {m.grade <= 5 && m.subject === "Ngoại ngữ 1" && (
+                <label>
+                  Kịch bản nghe — chỉ dành cho giáo viên
+                  <textarea
+                    aria-label="Kịch bản nghe"
+                    value={draft.answer.listeningScript || ""}
+                    onChange={(e) =>
+                      editAnswer({
+                        ...draft.answer!,
+                        listeningScript: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+              )}
               {draft.answer.questions.map((q, i) => (
                 <article className="exam-question" key={q.id}>
                   <h3>
+                    {m.subject === "Tin học và Công nghệ"
+                      ? `[${m.cells.find((c) => c.id === q.cellId)?.topic.startsWith("Tin học") ? "Tin học" : "Công nghệ"}] `
+                      : ""}{" "}
                     Câu {q.id} · {kindNames[q.kind]} · {levelNames[q.level]} ·{" "}
                     {formatPoints(q.points)} điểm
                   </h3>

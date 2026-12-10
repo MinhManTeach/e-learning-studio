@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { LessonProject } from "../model/schema";
 import catalog from "./math2018.json";
-import knnt from "./knnt.json";
+import { lessonsFor } from "./books";
+import { verbatimOutcomes } from "./verbatim";
 import { cleanOutcomes, syncCurriculumPage } from "./lesson";
 import { examHandoffKey, lessonExamMatrix } from "./examBridge";
 import "./curriculum.css";
@@ -14,6 +15,8 @@ const subjects = [
   "Khoa học",
   "Khoa học tự nhiên",
   "Lịch sử và Địa lí",
+  "Ngoại ngữ 1",
+  "Tin học và Công nghệ",
   "Tin học",
   "Công nghệ",
   "Ngoại ngữ",
@@ -55,7 +58,9 @@ export function CurriculumDialog({
   const topics = catalog.topics.filter(
     (t) => t.subject === subject && t.grade === grade,
   );
-  const suggestion = topics.find((t) => t.id === outcomeTopic || t.topic === topic);
+  const suggestion = topics.find(
+    (t) => t.id === outcomeTopic || t.topic === topic,
+  );
   function reset() {
     setTopic("");
     setOutcomeTopic("");
@@ -188,15 +193,63 @@ export function CurriculumDialog({
           </datalist>
         </label>
       </div>
-      {subject === "Toán" && <label>Bài trong SGK Kết nối tri thức với cuộc sống<select aria-label="Bài Kết nối tri thức" value={knnt.lessons.find(l => l.grade === grade && `Bài ${l.number}: ${l.title}` === topic)?.id || ""} onChange={e => { const l = knnt.lessons.find(l => l.id === e.target.value); if(l) setTopic(`Bài ${l.number}: ${l.title}`); }}><option value="">Chọn bài…</option>{knnt.lessons.filter(l => l.grade === grade).map(l => <option key={l.id} value={l.id}>Tập {l.volume} · Bài {l.number}: {l.title}{l.needsReview ? " — cần đối chiếu" : ""}</option>)}</select><small>Tên bài theo báo cáo đối chiếu 10/12/2026. Mục cần đối chiếu phải kiểm tra bản sách đang dạy. Chọn riêng YCCĐ phù hợp bên dưới.</small></label>}
+      {!!lessonsFor(subject, grade).length && (
+        <label>
+          Bài trong SGK Kết nối tri thức với cuộc sống
+          <select
+            aria-label="Bài Kết nối tri thức"
+            value={
+              lessonsFor(subject, grade).find((l) => l.display === topic)?.id ||
+              ""
+            }
+            onChange={(e) => {
+              const l = lessonsFor(subject, grade).find(
+                (l) => l.id === e.target.value,
+              );
+              if (l) setTopic(l.display);
+            }}
+          >
+            <option value="">Chọn bài…</option>
+            {lessonsFor(subject, grade).map((l) => (
+              <option key={l.id} value={l.id}>
+                Tập {l.volume} · {l.display}
+                {l.needsReview ? " — cần đối chiếu" : ""}
+              </option>
+            ))}
+          </select>
+          <small>
+            Tên bài từ báo cáo bàn giao 10/12/2026, cần đối chiếu bản sách. Môn
+            mới chưa có YCCĐ nguyên văn; giáo viên tự nhập.
+          </small>
+        </label>
+      )}
+      {verbatimOutcomes
+        .filter((o) => o.mon === subject && o.lop === grade)
+        .map((o, i) => (
+          <label className="curriculum-check" key={i}>
+            <input
+              type="checkbox"
+              checked={selected.includes(o.yccd_nguyen_van)}
+              onChange={(e) =>
+                setSelected(
+                  e.target.checked
+                    ? [...selected, o.yccd_nguyen_van]
+                    : selected.filter((v) => v !== o.yccd_nguyen_van),
+                )
+              }
+            />
+            {o.mach_noi_dung}: {o.yccd_nguyen_van}{" "}
+            <a href={o.link} target="_blank" rel="noreferrer">
+              {o.file_nguon}, tr. {o.trang}
+            </a>
+          </label>
+        ))}
       {!!topics.length && (
         <label>
           Gợi ý chủ đề trong chương trình
           <select
             value={suggestion?.id || ""}
-            onChange={(e) =>
-              setOutcomeTopic(e.target.value)
-            }
+            onChange={(e) => setOutcomeTopic(e.target.value)}
           >
             <option value="">Chọn chủ đề…</option>
             {topics.map((t) => (

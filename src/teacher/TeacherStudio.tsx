@@ -17,7 +17,8 @@ import {
 } from "./model";
 import { consumeTeacherContext } from "./bridge";
 import { download, feedbackExcel, worksheetWord } from "./export";
-import knnt from "../curriculum/knnt.json";
+import { lessonsFor } from "../curriculum/books";
+import { primarySubjects } from "../exam/primary";
 import "./teacher.css";
 export function TeacherStudio() {
   const [tab, setTab] = useState(
@@ -148,10 +149,16 @@ export function TeacherStudio() {
             <label>
               Môn học
               <input
+                list="teacher-subjects"
                 value={context.subject}
                 onChange={(e) => changeContext({ subject: e.target.value })}
               />
             </label>
+            <datalist id="teacher-subjects">
+              {primarySubjects.map((s) => (
+                <option key={s} value={s} />
+              ))}
+            </datalist>
             <label>
               Lớp
               <select
@@ -176,29 +183,24 @@ export function TeacherStudio() {
             <select
               aria-label="Bài Kết nối tri thức"
               value={
-                knnt.lessons.find(
-                  (l) =>
-                    l.grade === context.grade &&
-                    `Bài ${l.number}: ${l.title}` === context.topic,
+                lessonsFor(context.subject, context.grade).find(
+                  (l) => l.display === context.topic,
                 )?.id || ""
               }
               onChange={(e) => {
-                const l = knnt.lessons.find((l) => l.id === e.target.value);
-                if (l) changeContext({ topic: `Bài ${l.number}: ${l.title}` });
+                const l = lessonsFor(context.subject, context.grade).find(
+                  (l) => l.id === e.target.value,
+                );
+                if (l) changeContext({ topic: l.display });
               }}
             >
-              <option value="">Chọn bài Toán hoặc nhập tên bên dưới…</option>
-              {knnt.lessons
-                .filter(
-                  (l) =>
-                    l.grade === context.grade && context.subject === "Toán",
-                )
-                .map((l) => (
-                  <option key={l.id} value={l.id}>
-                    Tập {l.volume} · Bài {l.number}: {l.title}
-                    {l.needsReview ? " — cần đối chiếu" : ""}
-                  </option>
-                ))}
+              <option value="">Chọn bài hoặc nhập tên bên dưới…</option>
+              {lessonsFor(context.subject, context.grade).map((l) => (
+                <option key={l.id} value={l.id}>
+                  Tập {l.volume} · {l.display}
+                  {l.needsReview ? " — cần đối chiếu" : ""}
+                </option>
+              ))}
             </select>
           </label>
           <label>

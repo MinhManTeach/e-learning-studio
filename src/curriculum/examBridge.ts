@@ -12,7 +12,11 @@ export function lessonExamMatrix(project: LessonProject) {
   return matrixSchema.parse({
     ...m,
     topics: topic,
-    cells: m.cells.map((c) => ({ ...c, topic })),
+    cells: ["Tiếng Việt", "Tin học và Công nghệ", "Ngoại ngữ 1"].includes(
+      m.subject,
+    )
+      ? m.cells
+      : m.cells.map((c) => ({ ...c, topic })),
     curriculumOutcomes: project.objectives.curriculumOutcomes,
   });
 }
