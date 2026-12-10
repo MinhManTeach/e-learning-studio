@@ -2,7 +2,7 @@ import { historyRegionRule } from "../src/curriculum/regions";
 import { z } from "zod";
 import {
   commentsSchema,
-  worksheetSchema,
+  worksheetOutputSchema,
   teacherInputSchema,
   validateTeacherResult,
   levels,
@@ -35,7 +35,9 @@ export const generateTeacherMaterial = async (
   if (!ready) throw new Error("AI_CONFIGURATION");
   const schema = wireSchema(
     z.toJSONSchema(
-      input.kind === "worksheet" ? worksheetSchema : commentsSchema,
+      input.kind === "worksheet"
+        ? worksheetOutputSchema(input.context.outcomes)
+        : commentsSchema,
     ),
   ) as Record<string, unknown>;
   delete schema.$schema;

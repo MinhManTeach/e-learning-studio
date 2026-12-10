@@ -1,3 +1,4 @@
+import { outcomeMismatchMessage } from "../curriculum/outcomeErrors";
 import { OutcomePicker } from "../curriculum/OutcomePicker";
 import { lessonsFor } from "../curriculum/books";
 import {
@@ -120,6 +121,7 @@ export function ExamStudio() {
           AI_ONE_AT_A_TIME:
             "Một yêu cầu AI khác đang chạy. Hãy đợi yêu cầu đó xong.",
           AI_CONFIGURATION: "AI chưa được cấu hình trên máy này.",
+          AI_OUTCOME_MISMATCH: outcomeMismatchMessage,
           AI_EXAM_MISMATCH:
             "AI trả đề không khớp ma trận. Chưa trừ lượt; hãy thử lại.",
         };
@@ -136,7 +138,13 @@ export function ExamStudio() {
       );
       window.dispatchEvent(new Event("account-changed"));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Chưa tạo được đề.");
+      setError(
+        e instanceof Error
+          ? e.message === "AI_OUTCOME_MISMATCH"
+            ? outcomeMismatchMessage
+            : e.message
+          : "Chưa tạo được đề.",
+      );
     } finally {
       setBusy(false);
     }

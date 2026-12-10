@@ -1,7 +1,7 @@
 import { subjectInstruction } from "../src/exam/primary";
 import { z } from "zod";
 import {
-  answerSchema,
+  examAnswerSchema,
   matrixSchema,
   matrixErrors,
   validateAnswer,
@@ -46,10 +46,9 @@ export const generateExam = async (
   if (!p.success || matrixErrors(p.data).length) throw new Error("AI_INPUT");
   const ready = studioConfig(config);
   if (!ready) throw new Error("AI_CONFIGURATION");
-  const schema = wireSchema(z.toJSONSchema(answerSchema)) as Record<
-    string,
-    unknown
-  >;
+  const schema = wireSchema(
+    z.toJSONSchema(examAnswerSchema(p.data.curriculumOutcomes)),
+  ) as Record<string, unknown>;
   delete schema.$schema;
   const started = Date.now();
   let inputTokens = 0,

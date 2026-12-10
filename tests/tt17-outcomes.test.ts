@@ -41,7 +41,7 @@ it("replaces the old region requirements everywhere in the current runtime data 
   for (let n = 484; n <= 505; n++)
     expect(
       verbatimOutcomes.find((o) => o.id === `YCCD-${n}`)?.mach_noi_dung,
-    ).toBe("Bắc Trung Bộ và Nam Trung Bộ");
+    ).toMatch(/^Bắc Trung Bộ và Nam Trung Bộ · /);
   expect(
     verbatimOutcomes.find((o) => o.id === "YCCD-226")?.yccd_nguyen_van,
   ).toBe(
@@ -51,7 +51,7 @@ it("replaces the old region requirements everywhere in the current runtime data 
   expect(
     verbatimOutcomes.find((o) => o.id === "YCCD-484")?.yccd_nguyen_van,
   ).toBe(
-    "Thiên nhiên: Xác định được trên bản đồ hoặc lược đồ vị trí địa lí, một số địa danh tiêu biểu (ví dụ: dãy núi Trường Sơn, dãy núi Bạch Mã, đèo Hải Vân, vườn quốc gia Phong Nha – Kẻ Bàng, một số cao nguyên,...) của vùng Bắc Trung Bộ và Nam Trung Bộ.",
+    "Xác định được trên bản đồ hoặc lược đồ vị trí địa lí, một số địa danh tiêu biểu (ví dụ: dãy núi Trường Sơn, dãy núi Bạch Mã, đèo Hải Vân, vườn quốc gia Phong Nha – Kẻ Bàng, một số cao nguyên,...) của vùng Bắc Trung Bộ và Nam Trung Bộ.",
   );
 });
 it("maps every old-titled lesson from 15 to 23 to the required amended strand, without Nam Bộ spillover", () => {

@@ -55,6 +55,22 @@ export const answerSchema = z.object({
   readingSource: z.string().max(1000),
   listeningScript: z.string().max(15000).optional(),
 });
+/** Restrict the generated literal to teacher-selected outcomes; empty preserves legacy free text. */
+export function examAnswerSchema(outcomes: string[] = []) {
+  const values = [...new Set(outcomes)];
+  return values.length
+    ? answerSchema.extend({
+        questions: z
+          .array(
+            questionSchema.extend({
+              requirement: z.enum(values as [string, ...string[]]),
+            }),
+          )
+          .min(1)
+          .max(80),
+      })
+    : answerSchema;
+}
 export type ExamAnswer = z.infer<typeof answerSchema>;
 export type ExamDraft = {
   id: string;
@@ -163,7 +179,18 @@ export function validateAnswer(matrix: Matrix, input: unknown): ExamAnswer {
   if (matrixErrors(matrix).length) throw new Error("AI_INPUT");
   const parsed = answerSchema.safeParse(input);
   if (!parsed.success) throw new Error("AI_EXAM_MISMATCH");
+  const selected = matrix.curriculumOutcomes || [];
+  if (
+    selected.length &&
+    parsed.data.questions.some((q) => !selected.includes(q.requirement))
+  )
+    throw new Error("AI_OUTCOME_MISMATCH");
   const a = tidyAnswer(parsed.data);
+  if (selected.length)
+    a.questions = a.questions.map((q, i) => ({
+      ...q,
+      requirement: parsed.data.questions[i].requirement,
+    }));
   if (
     a.questions.length !== matrix.cells.reduce((s, c) => s + c.count, 0) ||
     new Set(a.questions.map((q) => q.id)).size !== a.questions.length

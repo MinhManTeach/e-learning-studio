@@ -1,3 +1,4 @@
+import { outcomeMismatchMessage } from "../curriculum/outcomeErrors";
 import { OutcomePicker } from "../curriculum/OutcomePicker";
 import { useState } from "react";
 import { TeacherNavigation } from "../navigation/TeacherNavigation";
@@ -74,11 +75,13 @@ export function TeacherStudio() {
       const data = await response.json();
       if (!response.ok)
         throw new Error(
-          response.status === 401
-            ? "Đăng nhập để dùng AI."
-            : response.status === 402
-              ? "Không còn lượt AI. Nạp lượt trong tài khoản để tiếp tục."
-              : "Chưa tạo được nội dung AI. Kiểm tra cấu hình hoặc thử lại sau.",
+          data.error === "AI_OUTCOME_MISMATCH"
+            ? outcomeMismatchMessage
+            : response.status === 401
+              ? "Đăng nhập để dùng AI."
+              : response.status === 402
+                ? "Không còn lượt AI. Nạp lượt trong tài khoản để tiếp tục."
+                : "Chưa tạo được nội dung AI. Kiểm tra cấu hình hoặc thử lại sau.",
         );
       const result = validateTeacherResult(payload, data);
       if ("tasks" in result) setWorksheet(result);
@@ -94,7 +97,9 @@ export function TeacherStudio() {
         e instanceof Error
           ? e.message.startsWith("[")
             ? "Điền đầy đủ môn, lớp, bài và ít nhất một YCCĐ; nhận xét cần có danh sách học sinh."
-            : e.message
+            : e.message === "AI_OUTCOME_MISMATCH"
+              ? outcomeMismatchMessage
+              : e.message
           : "Chưa thực hiện được.",
       );
     } finally {
