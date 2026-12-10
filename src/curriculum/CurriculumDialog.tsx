@@ -1,3 +1,4 @@
+import { OutcomePicker } from "./OutcomePicker";
 import { useEffect, useRef, useState } from "react";
 import type { LessonProject } from "../model/schema";
 import catalog from "./math2018.json";
@@ -67,6 +68,12 @@ export function CurriculumDialog({
     setSelected([]);
   }
   function updated() {
+    const importedSource = verbatimOutcomes.find(
+      (o) =>
+        o.subject === subject &&
+        o.lop === grade &&
+        selected.includes(o.yccd_nguyen_van),
+    );
     return syncCurriculumPage({
       ...project,
       metadata: {
@@ -85,7 +92,12 @@ export function CurriculumDialog({
               title: catalog.source.title,
               url: catalog.source.url,
             }
-          : undefined,
+          : importedSource
+            ? {
+                title: `${importedSource.file_nguon}, tr. ${importedSource.trang}`,
+                url: importedSource.link,
+              }
+            : undefined,
       },
     });
   }
@@ -223,27 +235,14 @@ export function CurriculumDialog({
           </small>
         </label>
       )}
-      {verbatimOutcomes
-        .filter((o) => o.mon === subject && o.lop === grade)
-        .map((o, i) => (
-          <label className="curriculum-check" key={i}>
-            <input
-              type="checkbox"
-              checked={selected.includes(o.yccd_nguyen_van)}
-              onChange={(e) =>
-                setSelected(
-                  e.target.checked
-                    ? [...selected, o.yccd_nguyen_van]
-                    : selected.filter((v) => v !== o.yccd_nguyen_van),
-                )
-              }
-            />
-            {o.mach_noi_dung}: {o.yccd_nguyen_van}{" "}
-            <a href={o.link} target="_blank" rel="noreferrer">
-              {o.file_nguon}, tr. {o.trang}
-            </a>
-          </label>
-        ))}
+      <OutcomePicker
+        key={subject + grade + topic}
+        subject={subject}
+        grade={grade}
+        topic={topic}
+        selected={selected}
+        onChange={setSelected}
+      />
       {!!topics.length && (
         <label>
           Gợi ý chủ đề trong chương trình
@@ -291,14 +290,20 @@ export function CurriculumDialog({
             .
           </p>
         </fieldset>
-      ) : (
+      ) : !verbatimOutcomes.some(
+          (o) => o.subject === subject && o.lop === grade,
+        ) ? (
         <p role="status">
           {subject === "Toán"
             ? "Chọn một chủ đề có trong danh mục để xem gợi ý; bài khác có thể nhập YCCĐ bên dưới."
             : "Môn này chưa có danh mục gợi ý đã đối chiếu. Thầy cô nhập YCCĐ từ chương trình môn học hoặc giáo án bên dưới."}
         </p>
-      )}
-      <p className="curriculum-source">{catalog.source.scope}</p>
+      ) : null}
+      <p className="curriculum-source">
+        {subject === "Toán"
+          ? catalog.source.scope
+          : "YCCĐ từ CSV bàn giao, giữ nguyên câu chữ và dẫn file/trang/link. Giáo viên kiểm tra sự phù hợp trước khi dùng."}
+      </p>
       <label>
         YCCĐ đã chọn / tự chỉnh sửa (mỗi dòng một yêu cầu)
         <textarea

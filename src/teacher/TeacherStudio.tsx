@@ -1,3 +1,4 @@
+import { OutcomePicker } from "../curriculum/OutcomePicker";
 import { useState } from "react";
 import { TeacherNavigation } from "../navigation/TeacherNavigation";
 import {
@@ -151,7 +152,13 @@ export function TeacherStudio() {
               <input
                 list="teacher-subjects"
                 value={context.subject}
-                onChange={(e) => changeContext({ subject: e.target.value })}
+                onChange={(e) =>
+                  changeContext({
+                    subject: e.target.value,
+                    topic: "",
+                    outcomes: [],
+                  })
+                }
               />
             </label>
             <datalist id="teacher-subjects">
@@ -210,6 +217,15 @@ export function TeacherStudio() {
               onChange={(e) => changeContext({ topic: e.target.value })}
             />
           </label>
+          <OutcomePicker
+            key={context.subject + context.grade + context.topic}
+            subject={context.subject}
+            grade={context.grade}
+            topic={context.topic}
+            selected={context.outcomes}
+            onChange={(outcomes) => changeContext({ outcomes })}
+            disabled={busy}
+          />
           <label>
             YCCĐ (mỗi dòng một yêu cầu)
             <textarea

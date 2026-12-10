@@ -1,3 +1,4 @@
+import { OutcomePicker } from "../curriculum/OutcomePicker";
 import { lessonsFor } from "../curriculum/books";
 import {
   periodicSubjects,
@@ -159,6 +160,17 @@ export function ExamStudio() {
         <AccountBar />
       </header>
       <main>
+        <OutcomePicker
+          key={m.subject + m.grade + m.topics}
+          subject={m.subject}
+          grade={m.grade}
+          topic={m.topics}
+          selected={m.curriculumOutcomes || []}
+          onChange={(curriculumOutcomes) =>
+            change({ ...m, curriculumOutcomes })
+          }
+          disabled={busy}
+        />
         {m.curriculumOutcomes !== undefined && (
           <section className="exam-card">
             <h2>YCCĐ từ bài giảng</h2>
