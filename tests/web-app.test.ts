@@ -338,6 +338,9 @@ it("gives the free uses again each month (Vietnam time) without carrying them ov
   const me = async () =>
     (await fetch(`${base}/api/me`, { headers: { cookie: session } })).json();
   expect(await me()).toMatchObject({ credits: 1, freeLeft: 1, freeMonthly: 1 });
+  // A real Google sign-in creates no registration credits in the ledger.
+  const signedInUser = store.sessionUser(session.split("=")[1])!;
+  expect(store.balance(signedInUser.id)).toBe(0);
   const used = await post("/api/lesson-ai/studio/design", session);
   expect(used.status).toBe(200);
   expect(used.headers.get("x-credits-left")).toBe("0");
