@@ -86,11 +86,58 @@ export function matrixErrors(input: unknown): string[] {
     errors.push("Chấm phân bậc cần mỗi câu Đúng/Sai có 1 điểm.");
   return errors;
 }
+const sup: Record<string, string> = {
+  "0": "⁰",
+  "1": "¹",
+  "2": "²",
+  "3": "³",
+  "4": "⁴",
+  "5": "⁵",
+  "6": "⁶",
+  "7": "⁷",
+  "8": "⁸",
+  "9": "⁹",
+  "-": "⁻",
+};
+/** x^2 → x², x^(-1) → x⁻¹: AI output is plain text and Word shows it as typed. */
+export const superscripts = (t: string) =>
+  t.replace(/\^\(?(-?\d+)\)?/g, (_, d: string) =>
+    [...d].map((c) => sup[c]).join(""),
+  );
+/** "A. 7", "a) Mệnh đề" → "7", "Mệnh đề": the exporter adds its own labels. */
+export const stripLabel = (t: string) =>
+  t.replace(/^\s*[A-Da-d]\s*[.):]\s*/, "");
+/** Tidy AI wording without changing what was asked: labels, exponents, repeated statements. */
+export function tidyAnswer(a: ExamAnswer): ExamAnswer {
+  return {
+    ...a,
+    questions: a.questions.map((q) => {
+      const options = q.options.map((o) => superscripts(stripLabel(o).trim()));
+      let prompt = q.prompt;
+      if (q.kind === "trueFalse")
+        prompt = prompt
+          .split("\n")
+          .filter((line) => {
+            const body = stripLabel(line).trim();
+            return !q.options.some((o) => stripLabel(o).trim() === body);
+          })
+          .join("\n")
+          .trim();
+      return {
+        ...q,
+        prompt: superscripts(prompt),
+        options,
+        rubric: superscripts(q.rubric),
+        requirement: superscripts(q.requirement),
+      };
+    }),
+  };
+}
 export function validateAnswer(matrix: Matrix, input: unknown): ExamAnswer {
   if (matrixErrors(matrix).length) throw new Error("AI_INPUT");
   const parsed = answerSchema.safeParse(input);
   if (!parsed.success) throw new Error("AI_EXAM_MISMATCH");
-  const a = parsed.data;
+  const a = tidyAnswer(parsed.data);
   if (
     a.questions.length !== matrix.cells.reduce((s, c) => s + c.count, 0) ||
     new Set(a.questions.map((q) => q.id)).size !== a.questions.length

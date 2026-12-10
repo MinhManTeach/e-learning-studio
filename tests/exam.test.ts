@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   matrixErrors,
   preset,
@@ -74,4 +74,47 @@ it("exports four genuine independent Word files and gates private documents", as
     }
     if (part === "answers") expect(xml).toContain("Đáp án:");
   }
+});
+
+import { tidyAnswer, superscripts, stripLabel } from "../src/exam/model";
+import { wireSchema } from "../server/exam";
+describe("dọn chữ AI trả về", () => {
+  it("bỏ nhãn lựa chọn trùng và đổi số mũ", () => {
+    expect(stripLabel("A. 7")).toBe("7");
+    expect(stripLabel("b) Mệnh đề")).toBe("Mệnh đề");
+    expect(stripLabel("Ai cũng đúng")).toBe("Ai cũng đúng");
+    expect(superscripts("3x^2y - x^(-1) + cm^3")).toBe("3x²y - x⁻¹ + cm³");
+  });
+  it("không in mệnh đề đúng/sai hai lần", () => {
+    const q = {
+      id: 1,
+      cellId: "c",
+      kind: "trueFalse",
+      level: "know",
+      points: 1,
+      requirement: "",
+      answer: "ĐSĐS",
+      rubric: "",
+      prompt: "Ghi Đ hoặc S.\na) P1\nb) P2\nc) P3\nd) P4",
+      options: ["a) P1", "b) P2", "c) P3", "d) P4"],
+    } as const;
+    const out = tidyAnswer({
+      questions: [q],
+      reading: "",
+      readingSource: "",
+    } as never);
+    expect(out.questions[0].prompt).toBe("Ghi Đ hoặc S.");
+    expect(out.questions[0].options).toEqual(["P1", "P2", "P3", "P4"]);
+  });
+  it("lược từ khoá Claude không nhận nhưng giữ tên trường", () => {
+    const s = wireSchema({
+      type: "object",
+      properties: {
+        format: { type: "string", maxLength: 5 },
+        list: { type: "array", minItems: 4, maxItems: 4 },
+      },
+    }) as any;
+    expect(s.properties.format).toEqual({ type: "string" });
+    expect(s.properties.list).toEqual({ type: "array" });
+  });
 });
