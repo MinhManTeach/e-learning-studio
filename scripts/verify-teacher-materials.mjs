@@ -33,7 +33,7 @@ try {
     outcomes: [outcome],
   };
   // Specific fixture keeps content consistent with context; editable before export.
-  context.topic = "Ôn tập phép cộng phân số";
+  context.topic = "Bài 6: Cộng, trừ hai phân số khác mẫu số";
   const worksheet = {
     title: "Cùng học phép cộng phân số",
     tasks: [
@@ -69,7 +69,8 @@ try {
   await page.goto("http://127.0.0.1:5196/#phieu-hoc-tap");
 
   await page.getByLabel("Lớp", { exact: true }).selectOption("5");
-  await page.getByLabel("Tên bài / chủ đề").fill(context.topic);
+  await page.getByLabel("Bài Kết nối tri thức", {exact:true}).selectOption("knnt-5-1-6");
+  assert.equal(await page.getByLabel("Tên bài / chủ đề").inputValue(),context.topic);
   await page.getByLabel("YCCĐ (mỗi dòng một yêu cầu)").fill(outcome);
   await page
     .getByRole("button", { name: "AI tạo phiếu học tập", exact: true })
