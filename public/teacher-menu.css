@@ -1,0 +1,145 @@
+.teacher-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    700 15px/1.5 system-ui,
+    sans-serif;
+  color: #174c3c;
+}
+.teacher-nav > a,
+.teacher-menu > summary {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.teacher-menu {
+  position: relative;
+}
+.teacher-menu > summary {
+  list-style: none;
+  background: #e8f4ee;
+}
+.teacher-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.teacher-menu > summary::after {
+  content: " ▾";
+}
+.teacher-menu[open] > summary::after {
+  content: " ▴";
+}
+.teacher-nav a:hover,
+.teacher-menu > summary:hover {
+  background: #d9eee3;
+  color: #174c3c;
+}
+.teacher-nav a:focus-visible,
+.teacher-menu summary:focus-visible {
+  outline: 3px solid #286ad0;
+  outline-offset: 2px;
+}
+.teacher-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 100;
+  width: 620px;
+  max-width: calc(100vw - 32px);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 18px;
+  padding: 22px;
+  background: #fff;
+  color: #193c32;
+  border: 1px solid #c9ded4;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px #123c2926;
+  text-align: left;
+}
+.teacher-panel section {
+  min-width: 0;
+}
+.teacher-panel h2 {
+  margin: 0 0 10px;
+  font:
+    800 16px/1.4 system-ui,
+    sans-serif;
+  color: #174c3c;
+}
+.teacher-panel a {
+  display: block;
+  padding: 9px 8px;
+  border-radius: 8px;
+  color: #304c42;
+  text-decoration: none;
+  font:
+    500 14px/1.5 system-ui,
+    sans-serif;
+  white-space: normal;
+}
+.dashboard-header {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .teacher-nav {
+    gap: 2px;
+    font-size: 14px;
+  }
+  .teacher-nav > a,
+  .teacher-menu > summary {
+    padding: 10px;
+  }
+  .teacher-panel {
+    width: 320px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .teacher-panel h2 {
+    margin-bottom: 4px;
+  }
+  .teacher-panel a {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .site-header .wrap {
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    min-height: 68px;
+    padding-block: 10px;
+  }
+  .site-header .teacher-nav {
+    margin-left: auto;
+  }
+}
+.exam-studio header .teacher-nav {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .dashboard-header,
+  .exam-studio > header {
+    position: relative;
+  }
+  .teacher-menu {
+    position: static;
+  }
+  .teacher-panel {
+    left: 16px;
+    right: 16px;
+    top: 100%;
+    width: auto;
+  }
+}
+.dashboard-header,
+.exam-studio > header {
+  position: relative;
+  z-index: 30;
+}

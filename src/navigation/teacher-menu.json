@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Soạn bài",
+    "links": [
+      {
+        "label": "Bài giảng e-learning",
+        "href": "/giao-vien"
+      }
+    ]
+  },
+  {
+    "title": "Soạn đề",
+    "links": [
+      {
+        "label": "Ma trận và đề kiểm tra",
+        "href": "/giao-vien#soan-de"
+      }
+    ]
+  },
+  {
+    "title": "Trò chơi học sinh",
+    "links": [
+      {
+        "label": "Trò chơi gọi tên học sinh",
+        "href": "/tro-choi"
+      },
+      {
+        "label": "Tất cả ứng dụng học sinh",
+        "href": "/hoc-sinh"
+      },
+      {
+        "label": "Bé vui học cộng",
+        "href": "/hoc-sinh/be-vui-hoc-cong/"
+      },
+      {
+        "label": "English Adventure",
+        "href": "/hoc-sinh/english-adventure/"
+      },
+      {
+        "label": "Học viện AI nhí 3D",
+        "href": "/hoc-sinh/hoc-vien-ai-nhi-3d/"
+      }
+    ]
+  }
+]

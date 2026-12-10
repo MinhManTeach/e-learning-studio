@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="/trang-chu/home.css" />
     <link rel="stylesheet" href="/tro-choi/tro-choi.css" />
     <script type="module" src="/tro-choi/app.js"></script>
+    <link rel="stylesheet" href="/teacher-menu.css" />
+    <script src="/teacher-menu.js" defer></script>
   </head>
   <body class="tc-page">
     <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung</a>
@@ -49,11 +51,29 @@
             >lopso<span class="brand-light">.vn</span></span
           >
         </a>
-        <nav class="site-nav" aria-label="Chính">
-          <a href="/#giao-vien">Giáo viên</a>
-          <a href="/tro-choi" aria-current="page">Trò chơi</a>
-          <a href="/hoc-sinh">Học sinh</a>
-          <a class="nav-cta" href="/giao-vien">Vào soạn bài</a>
+        <nav class="teacher-nav" aria-label="Chính">
+          <a href="/">Trang chủ</a>
+          <details class="teacher-menu">
+            <summary aria-expanded="false">Giáo viên</summary>
+            <div class="teacher-panel">
+              <section aria-label="Soạn bài">
+                <h2>Soạn bài</h2>
+                <a href="/giao-vien">Bài giảng e-learning</a>
+              </section>
+              <section aria-label="Soạn đề">
+                <h2>Soạn đề</h2>
+                <a href="/giao-vien#soan-de">Ma trận và đề kiểm tra</a>
+              </section>
+              <section aria-label="Trò chơi học sinh">
+                <h2>Trò chơi học sinh</h2>
+                <a href="/tro-choi">Trò chơi gọi tên học sinh</a>
+                <a href="/hoc-sinh">Tất cả ứng dụng học sinh</a>
+                <a href="/hoc-sinh/be-vui-hoc-cong/">Bé vui học cộng</a>
+                <a href="/hoc-sinh/english-adventure/">English Adventure</a>
+                <a href="/hoc-sinh/hoc-vien-ai-nhi-3d/">Học viện AI nhí 3D</a>
+              </section>
+            </div>
+          </details>
         </nav>
       </div>
     </header>

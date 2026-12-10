@@ -1,3 +1,4 @@
+import { TeacherNavigation } from "./navigation/TeacherNavigation";
 import { AccountBar } from "./account/AccountBar";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -128,12 +129,10 @@ export function Dashboard({
             <small>Không gian soạn bài của thầy cô</small>
           </span>
         </a>
+        <TeacherNavigation />
         <AccountBar />
       </header>
       <main className="dashboard-main">
-        <a href="/giao-vien#soan-de" className="account-signin">
-          Soạn đề kiểm tra theo ma trận →
-        </a>
         <section className="dashboard-hero">
           <div className="hero-copy">
             <span className="hero-pill">

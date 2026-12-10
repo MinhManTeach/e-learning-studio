@@ -1,3 +1,4 @@
+import { TeacherNavigation } from "../navigation/TeacherNavigation";
 import { formatPoints, formatPointText } from "./format";
 import { PointInput } from "./PointInput";
 import { useEffect, useState } from "react";
@@ -137,6 +138,7 @@ export function ExamStudio() {
       <header>
         <a href="/giao-vien">← Kho bài giảng</a>
         <strong>lopso · Soạn đề kiểm tra</strong>
+        <TeacherNavigation />
         <AccountBar />
       </header>
       <main>
