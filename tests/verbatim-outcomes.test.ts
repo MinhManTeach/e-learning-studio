@@ -47,12 +47,12 @@ const source = csv(
     "utf8",
   ),
 );
-it("keeps all 483 source rows and exact quotation/provenance bytes, with the expected per-subject counts", () => {
-  expect(verbatimOutcomes).toHaveLength(483);
-  expect(source).toHaveLength(483);
+it("keeps all 477 source rows and exact quotation/provenance bytes, with the expected per-subject counts", () => {
+  expect(verbatimOutcomes).toHaveLength(477);
+  expect(source).toHaveLength(477);
   const expected: Record<string, number[]> = {
     "Khoa học": [77, 54],
-    "Lịch sử và Địa lí": [85, 74],
+    "Lịch sử và Địa lí": [79, 74],
     "Tiếng Việt": [46, 36],
     "Tin học và Công nghệ (Tin học)": [29, 19],
     "Tin học và Công nghệ (Công nghệ)": [12, 25],
@@ -73,6 +73,7 @@ it("keeps all 483 source rows and exact quotation/provenance bytes, with the exp
       "file_nguon",
       "link",
       "nhan",
+      "sua_doi",
     ] as const)
       expect(loaded[key]).toBe(row[key]);
     expect(loaded.trang).toBe(Number(row.trang));
@@ -129,14 +130,19 @@ it("groups Vietnamese and English by class strands; keeps technology parts expli
     ),
   ).toBe(true);
 });
-it("retains review metadata only on history/geography and supports data-only amendments", () => {
-  expect(verbatimOutcomes.filter((o) => o.needsReview)).toHaveLength(159);
-  for (const o of verbatimOutcomes)
-    if (o.subject === "Lịch sử và Địa lí") {
-      expect(o.sua_doi).toContain("17/2025");
-      expect(o.needsReview).toBe(true);
-    } else expect(o.needsReview).toBe(false);
+it("shows data-driven TT17 amendments without a pending-review warning", () => {
+  expect(verbatimOutcomes.some((o) => o.needsReview)).toBe(false);
+  expect(verbatimOutcomes.filter((o) => o.sua_doi)).toHaveLength(36);
+  expect(
+    verbatimOutcomes
+      .filter((o) => o.sua_doi)
+      .every(
+        (o) =>
+          o.subject === "Lịch sử và Địa lí" && o.sua_doi.includes("TT17/2025"),
+      ),
+  ).toBe(true);
 });
+
 it("sends the exact selected requirement in both exam and worksheet provider requests", async () => {
   const chosen = verbatimOutcomes.find((o) => o.id === "YCCD-087")!;
   const matrix = {

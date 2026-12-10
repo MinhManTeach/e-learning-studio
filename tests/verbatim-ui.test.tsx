@@ -40,7 +40,7 @@ it("selects a mapped Khoa học requirement verbatim, saves source and applies i
     ),
   ).toBe(true);
 });
-it("shows amendment warning for History only and groups English by four skills", () => {
+it("shows TT17 amendment notes without pending warnings and groups English by four skills", () => {
   const { rerender } = render(
     <OutcomePicker
       subject="Lịch sử và Địa lí"
@@ -50,9 +50,8 @@ it("shows amendment warning for History only and groups English by four skills",
       onChange={() => {}}
     />,
   );
-  expect(screen.getAllByText(/cần đối chiếu Thông tư 17\/2025/).length).toBe(
-    85,
-  );
+  expect(screen.queryByText(/cần đối chiếu/)).toBeNull();
+  expect(screen.getAllByText(/Sửa theo TT17\/2025/)).toHaveLength(34);
   rerender(
     <OutcomePicker
       subject="Ngoại ngữ 1"

@@ -3206,8 +3206,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-215",
@@ -3221,8 +3221,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-216",
@@ -3236,8 +3236,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-217",
@@ -3251,8 +3251,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-218",
@@ -3266,8 +3266,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-219",
@@ -3281,8 +3281,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-220",
@@ -3296,8 +3296,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-221",
@@ -3311,8 +3311,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-222",
@@ -3326,83 +3326,83 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-223",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Quan sát lược đồ, tranh ảnh, mô tả được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, sông ngòi,...) của vùng trung du và miền núi Bắc Bộ.",
+    "yccd_nguyen_van": "Quan sát lược đồ, tranh ảnh, mô tả được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, sông ngòi,...) của vùng trung du và miền núi phía Bắc.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 10,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 5, tr.3)",
+    "needsReview": false
   },
   {
     "id": "YCCD-224",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nêu được một cách đơn giản ảnh hưởng của địa hình, khí hậu, sông ngòi đối với đời sống và sản xuất của người dân ở vùng trung du và miền núi Bắc Bộ.",
+    "yccd_nguyen_van": "Nêu được một cách đơn giản ảnh hưởng của địa hình, khí hậu, sông ngòi đối với đời sống và sản xuất của người dân ở vùng trung du và miền núi phía Bắc.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 10,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 5, tr.3)",
+    "needsReview": false
   },
   {
     "id": "YCCD-225",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Đưa ra được một số biện pháp bảo vệ thiên nhiên và phòng chống thiên tai ở vùng trung du và miền núi Bắc Bộ. Dân cư, hoạt động sản xuất và một số nét văn hoá",
+    "yccd_nguyen_van": "Đưa ra được một số biện pháp bảo vệ thiên nhiên và phòng chống thiên tai ở vùng trung du và miền núi phía Bắc. Dân cư, hoạt động sản xuất và một số nét văn hoá",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 10,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 5, tr.3)",
+    "needsReview": false
   },
   {
     "id": "YCCD-226",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Kể được tên một số dân tộc sinh sống ở vùng trung du và miền núi Bắc Bộ.",
+    "yccd_nguyen_van": "Kể được tên một số dân tộc sinh sống ở vùng trung du và miền núi phía Bắc.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 10,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 5, tr.3)",
+    "needsReview": false
   },
   {
     "id": "YCCD-227",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nhận xét được một cách đơn giản về sự phân bố dân cư ở trung du và miền núi Bắc",
+    "yccd_nguyen_van": "Nhận xét được một cách đơn giản về sự phân bố dân cư ở trung du và miền núi phía Bắc thông qua lược đồ phân bố dân cư.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 10,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 5, tr.3)",
+    "needsReview": false
   },
   {
     "id": "YCCD-228",
@@ -3416,38 +3416,38 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-229",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Mô tả được một số lễ hội văn hoá của các dân tộc ở vùng trung du và miền núi Bắc Bộ (ví dụ: lễ hội Gầu Tào, hát Then, múa xoè Thái, lễ hội Lồng Tồng, chợ phiên vùng cao,...).",
+    "yccd_nguyen_van": "Mô tả được một số nét văn hoá của các dân tộc ở vùng trung du và miền núi phía Bắc (ví dụ: lễ hội Gầu Tào, hát Then, múa xoè Thái, lễ hội Lồng Tồng, chợ phiên vùng cao,...).",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 11,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 6, tr.3–4)",
+    "needsReview": false
   },
   {
     "id": "YCCD-230",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Xác định được vị trí của khu di tích Đền Hùng trên bản đồ hoặc lược đồ, thời gian, địa điểm tổ chức lễ giỗ Tổ Hùng Vương hiện nay.",
+    "yccd_nguyen_van": "Xác định được vị trí của khu di tích Đền Hùng trên bản đồ hoặc lược đồ.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 11,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 7, tr.4)",
+    "needsReview": false
   },
   {
     "id": "YCCD-231",
@@ -3461,8 +3461,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-232",
@@ -3476,8 +3476,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-233",
@@ -3491,8 +3491,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-234",
@@ -3506,8 +3506,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-235",
@@ -3521,8 +3521,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-236",
@@ -3536,8 +3536,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-237",
@@ -3551,8 +3551,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-238",
@@ -3566,8 +3566,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-239",
@@ -3581,8 +3581,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-240",
@@ -3596,8 +3596,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-241",
@@ -3611,8 +3611,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-242",
@@ -3626,8 +3626,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-243",
@@ -3641,8 +3641,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-244",
@@ -3656,8 +3656,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-245",
@@ -3671,8 +3671,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-246",
@@ -3686,8 +3686,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-247",
@@ -3701,23 +3701,23 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-248",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Phân tích được đặc điểm tự nhiên của Thăng Long thể hiện ở Chiếu dời đô của Lý Công Uẩn.",
+    "yccd_nguyen_van": "Nêu được địa thế trung tâm thuận lợi của Thăng Long thể hiện ở Chiếu dời đô của Lý Công Uẩn.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 12,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 8, tr.4)",
+    "needsReview": false
   },
   {
     "id": "YCCD-249",
@@ -3731,8 +3731,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-250",
@@ -3746,23 +3746,23 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-251",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Sử dụng các nguồn tư liệu lịch sử và địa lí, nêu được Hà Nội là trung tâm chính trị, kinh tế, văn hoá, giáo dục quan trọng của Việt Nam.",
+    "yccd_nguyen_van": "Nêu được Hà Nội là trung tâm chính trị, kinh tế, văn hoá, giáo dục quan trọng của Việt Nam có sử dụng các nguồn tư liệu lịch sử và địa lí.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 13,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 9, tr.4)",
+    "needsReview": false
   },
   {
     "id": "YCCD-252",
@@ -3776,23 +3776,23 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-253",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Xác định được một số công trình tiêu biểu: Khuê Văn Các, nhà bia tiến sĩ, Văn Miếu, Quốc Tử Giám trên sơ đồ khu di tích Văn Miếu – Quốc Tử Giám.",
+    "yccd_nguyen_van": "Xác định được vị trí của một số công trình tiêu biểu: Khuê Văn Các, nhà bia tiến sĩ, Văn Miếu, Quốc Tử Giám trên sơ đồ khu di tích Văn Miếu – Quốc Tử Giám.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 13,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 10, tr.4)",
+    "needsReview": false
   },
   {
     "id": "YCCD-254",
@@ -3806,8 +3806,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-255",
@@ -3821,449 +3821,359 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-256",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Đề xuất được ở mức độ đơn giản một số biện pháp để giữ gìn các di tích lịch sử.",
+    "yccd_nguyen_van": "Đề xuất được ở mức độ đơn giản một số biện pháp để giữ gìn và phát huy giá trị của di tích Văn Miếu – Quốc Tử Giám.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 13,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 11, tr.4)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-257",
+    "id": "YCCD-484",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Xác định được trên bản đồ hoặc lược đồ vị trí địa lí, một số địa danh tiêu biểu (ví dụ: dãy núi Trường Sơn, dãy núi Bạch Mã, đèo Hải Vân, vườn quốc gia Phong Nha – Kẻ Bàng,...) của vùng duyên hải miền Trung.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 13,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Thiên nhiên: Xác định được trên bản đồ hoặc lược đồ vị trí địa lí, một số địa danh tiêu biểu (ví dụ: dãy núi Trường Sơn, dãy núi Bạch Mã, đèo Hải Vân, vườn quốc gia Phong Nha – Kẻ Bàng, một số cao nguyên,...) của vùng Bắc Trung Bộ và Nam Trung Bộ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 4,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.4)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-258",
+    "id": "YCCD-485",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Quan sát lược đồ hoặc bản đồ, tranh ảnh, trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, sông ngòi,...) của vùng duyên hải miền Trung.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 13,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Thiên nhiên: Quan sát lược đồ hoặc bản đồ, tranh ảnh, trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, sông ngòi, đất, rừng,...) của vùng Bắc Trung Bộ và Nam Trung Bộ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 4,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.4)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-259",
+    "id": "YCCD-486",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nêu được một số tác động của môi trường thiên nhiên đối với đời sống và hoạt động sản xuất trong vùng.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 13,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Thiên nhiên: Nêu được nét điển hình của khí hậu ở một địa điểm thông qua đọc số liệu về lượng mưa, nhiệt độ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 4,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.4)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-260",
+    "id": "YCCD-487",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Đề xuất được ở mức độ đơn giản một số biện pháp phòng chống thiên tai ở vùng duyên hải miền Trung.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 13,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Thiên nhiên: Nêu được tác động của thiên nhiên đối với hoạt động sản xuất và đời sống của người dân ở vùng Bắc Trung Bộ và Nam Trung Bộ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 4,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.4)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-261",
+    "id": "YCCD-488",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Thể hiện được thái độ cảm thông và sẵn sàng có hành động chia sẻ với người dân gặp",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 13,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Thiên nhiên: Đề xuất được ở mức độ đơn giản một số biện pháp bảo vệ thiên nhiên và phòng chống thiên tai.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-262",
+    "id": "YCCD-489",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Kể được tên một số vật dụng chủ yếu có liên quan đến đời sống của người dân ở vùng duyên hải miền Trung",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Thiên nhiên: Nêu được vai trò của rừng đối với tự nhiên, hoạt động sản xuất và đời sống của người dân ở vùng Bắc Trung Bộ và Nam Trung Bộ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-263",
+    "id": "YCCD-490",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Kể được tên một số bãi biển, cảng biển của vùng duyên hải miền Trung.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Thiên nhiên: Thể hiện được thái độ cảm thông và sẵn sàng có hành động chia sẻ với người dân gặp thiên tai.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-264",
+    "id": "YCCD-491",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nêu được một số hoạt động kinh tế biển ở vùng duyên hải miền Trung (làm muối, đánh bắt và nuôi trồng hải sản, du lịch biển, giao thông đường biển,...).",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Dân cư, hoạt động sản xuất và một số nét văn hoá: Kể được tên một số dân tộc ở Bắc Trung Bộ và Nam Trung Bộ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-265",
+    "id": "YCCD-492",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Xác định được các di sản thế giới ở vùng duyên hải miền Trung trên bản đồ hoặc lược đồ.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Dân cư, hoạt động sản xuất và một số nét văn hoá: Nêu được một số hoạt động kinh tế (làm muối, đánh bắt và nuôi trồng hải sản, du lịch biển, giao thông đường biển, trồng cây công nghiệp, chăn nuôi gia súc, phát triển thuỷ điện,...).",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-266",
+    "id": "YCCD-493",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Trình bày được một số điểm nổi bật về văn hoá của vùng duyên hải miền Trung, có sử dụng tư liệu (tranh ảnh, câu chuyện,...). Cố đô Huế – Xác định được vị trí địa lí của cố đô Huế trên bản đồ hoặc lược đồ.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Dân cư, hoạt động sản xuất và một số nét văn hoá: Xác định được một số di sản thế giới ở Bắc Trung Bộ và Nam Trung Bộ trên bản đồ hoặc lược đồ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-267",
+    "id": "YCCD-494",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Mô tả được vẻ đẹp của cố đô Huế qua hình ảnh sông Hương, núi Ngự và một số công trình tiêu biểu như: Kinh thành Huế, Chùa Thiên Mụ, các lăng của vua Nguyễn,...",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Dân cư, hoạt động sản xuất và một số nét văn hoá: Trình bày được một số điểm nổi bật về văn hoá ở Bắc Trung Bộ và Nam Trung Bộ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-268",
+    "id": "YCCD-495",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Kể lại được một số câu chuyện lịch sử liên quan đến cố đô Huế.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Dân cư, hoạt động sản xuất và một số nét văn hoá: Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Bắc Trung Bộ và Nam Trung Bộ, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử về anh hùng Núp, N'Trang Lơng, Hồ Kan Lịch,...",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-269",
+    "id": "YCCD-496",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Đề xuất được một số biện pháp để bảo tồn và gìn giữ giá trị của cố đô Huế. Phố cổ Hội An – Xác định được vị trí địa lí của phố cổ Hội An trên bản đồ hoặc lược đồ.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Cố đô Huế: Xác định được vị trí địa lí của cố đô Huế trên bản đồ hoặc lược đồ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-270",
+    "id": "YCCD-497",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Mô tả được một số công trình kiến trúc tiêu biểu ở phố cổ Hội An (ví dụ: Nhà cổ, Hội quán của người Hoa, Chùa Cầu Nhật Bản,...) có sử dụng tư liệu (tranh ảnh, câu chuyện,...).",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Cố đô Huế: Mô tả được vẻ đẹp của cố đô Huế qua hình ảnh sông Hương, núi Ngự và một số công trình tiêu biểu như: Kinh thành Huế, Chùa Thiên Mụ, các lăng của vua Nguyễn,...",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-271",
+    "id": "YCCD-498",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Đề xuất được một số biện pháp để bảo tồn và phát huy giá trị của phố cổ Hội An.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 14,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Cố đô Huế: Kể lại được một số câu chuyện lịch sử liên quan đến cố đô Huế.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-272",
+    "id": "YCCD-499",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Xác định được vị trí địa lí của vùng Tây Nguyên, các cao nguyên ở Tây Nguyên trên bản đồ hoặc lược đồ.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Cố đô Huế: Đề xuất được một số biện pháp để bảo tồn và gìn giữ giá trị của cố đô Huế.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-273",
+    "id": "YCCD-500",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, đất đai, khí hậu, rừng,...) của vùng Tây Nguyên.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Phố cổ Hội An: Xác định được vị trí địa lí của phố cổ Hội An trên bản đồ hoặc lược đồ.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-274",
+    "id": "YCCD-501",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nêu được nét điển hình của khí hậu thông qua đọc số liệu về lượng mưa, nhiệt độ của một địa điểm ở vùng Tây Nguyên.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Phố cổ Hội An: Mô tả được một số công trình kiến trúc tiêu biểu ở phố cổ Hội An (ví dụ: Nhà cổ, Hội quán của người Hoa, Chùa Cầu Nhật Bản,...) có sử dụng tư liệu (tranh ảnh, câu chuyện,...).",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-275",
+    "id": "YCCD-502",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nêu được vai trò của rừng đối với tự nhiên, hoạt động sản xuất và đời sống của người dân ở vùng Tây Nguyên.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Phố cổ Hội An: Đề xuất được một số biện pháp để bảo tồn và phát huy giá trị của phố cổ Hội An.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 5,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.5)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-276",
+    "id": "YCCD-503",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Đưa ra được một số biện pháp bảo vệ rừng ở Tây Nguyên.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Lễ hội Cồng Chiêng Tây Nguyên: Kể được tên một số dân tộc là chủ nhân của không gian văn hoá cồng chiêng Tây Nguyên.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 6,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.6)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-277",
+    "id": "YCCD-504",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Kể được tên một số dân tộc ở vùng Tây Nguyên.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Lễ hội Cồng Chiêng Tây Nguyên: Nêu được vai trò của cồng chiêng trong đời sống tinh thần của đồng bào các dân tộc Tây Nguyên.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 6,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.6)",
+    "needsReview": false
   },
   {
-    "id": "YCCD-278",
+    "id": "YCCD-505",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Sử dụng lược đồ phân bố dân cư hoặc bảng số liệu, so sánh được sự phân bố dân cư ở vùng Tây Nguyên với các vùng khác.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
+    "mach_noi_dung": "Bắc Trung Bộ và Nam Trung Bộ",
+    "yccd_nguyen_van": "Lễ hội Cồng Chiêng Tây Nguyên: Mô tả được những nét chính về lễ hội Cồng chiêng Tây Nguyên.",
+    "file_nguon": "17-bgddt.pdf (TT 17/2025/TT-BGDĐT)",
+    "trang": 6,
+    "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
-  },
-  {
-    "id": "YCCD-279",
-    "mon": "Lịch sử và Địa lí",
-    "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Trình bày được một số hoạt động kinh tế chủ yếu ở vùng Tây Nguyên (ví dụ: trồng cây công nghiệp, chăn nuôi gia súc, phát triển thủy điện,...).",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
-    "nhan": "[XÁC MINH]",
-    "subject": "Lịch sử và Địa lí",
-    "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
-  },
-  {
-    "id": "YCCD-280",
-    "mon": "Lịch sử và Địa lí",
-    "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Mô tả được một số nét chính về văn hoá các dân tộc ở vùng Tây Nguyên.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
-    "nhan": "[XÁC MINH]",
-    "subject": "Lịch sử và Địa lí",
-    "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
-  },
-  {
-    "id": "YCCD-281",
-    "mon": "Lịch sử và Địa lí",
-    "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Tây Nguyên, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử về anh hùng Núp, N'Trang Lơng, Can Lịch,…",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
-    "nhan": "[XÁC MINH]",
-    "subject": "Lịch sử và Địa lí",
-    "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
-  },
-  {
-    "id": "YCCD-282",
-    "mon": "Lịch sử và Địa lí",
-    "lop": 4,
-    "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Kể được tên một số dân tộc là chủ nhân của không gian văn hoá cồng chiêng",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
-    "nhan": "[XÁC MINH]",
-    "subject": "Lịch sử và Địa lí",
-    "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
-  },
-  {
-    "id": "YCCD-283",
-    "mon": "Lịch sử và Địa lí",
-    "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
-    "yccd_nguyen_van": "Nêu được vai trò của cồng chiêng trong đời sống tinh thần của đồng bào các dân tộc",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 15,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
-    "nhan": "[XÁC MINH]",
-    "subject": "Lịch sử và Địa lí",
-    "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
-  },
-  {
-    "id": "YCCD-284",
-    "mon": "Lịch sử và Địa lí",
-    "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
-    "yccd_nguyen_van": "Mô tả được những nét chính về lễ hội Cồng chiêng Tây Nguyên.",
-    "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
-    "trang": 16,
-    "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
-    "nhan": "[XÁC MINH]",
-    "subject": "Lịch sử và Địa lí",
-    "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 12, tr.6)",
+    "needsReview": false
   },
   {
     "id": "YCCD-285",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Xác định được vị trí địa lí của vùng Nam Bộ, một số con sông lớn của vùng Nam Bộ trên bản đồ hoặc lược đồ.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4271,14 +4181,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-286",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Quan sát lược đồ hoặc bản đồ, trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, đất và sông ngòi,...) ở vùng Nam Bộ.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4286,14 +4196,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-287",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Nêu được ảnh hưởng của môi trường thiên nhiên đến sản xuất và sinh hoạt của người dân vùng Nam Bộ.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4301,14 +4211,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-288",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Kể được tên một số dân tộc ở vùng Nam Bộ.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4316,14 +4226,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-289",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Xác định được trên bản đồ hoặc lược đồ vùng Nam Bộ sự phân bố một số ngành công nghiệp, cây trồng, vật nuôi.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4331,14 +4241,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-290",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Trình bày được một số hoạt động sản xuất của người dân ở vùng Nam Bộ (ví dụ: sản xuất lúa, nuôi trồng thuỷ sản,...).",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4346,14 +4256,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-291",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Mô tả được sự chung sống hài hòa với thiên nhiên của người dân thông qua một số nét văn hoá tiêu biểu (ví dụ: nhà ở, chợ nổi, vận tải đường sông,...).",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4361,14 +4271,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-292",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Nêu được truyền thống đấu tranh yêu nước và cách mạng của đồng bào Nam Bộ, có sử dụng một số tư liệu tranh ảnh, câu chuyện lịch sử về một số nhân vật tiêu biểu của Nam Bộ, như: Trương Định, Nguyễn Trung Trực, Nguyễn Thị Định,...",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4376,14 +4286,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-293",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Xác định được vị trí địa lí của Thành phố Hồ Chí Minh trên bản đồ hoặc lược đồ.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4391,14 +4301,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-294",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Kể được một số tên gọi khác của Thành phố Hồ Chí Minh.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4406,14 +4316,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-295",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Trình bày được một số sự kiện lịch sử có liên quan đến Thành phố Hồ Chí Minh, có sử",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 16,
@@ -4421,29 +4331,29 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-296",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
-    "yccd_nguyen_van": "Sử dụng tư liệu lịch sử và địa lí, nêu được Thành phố Hồ Chí Minh là trung tâm kinh tế, văn hoá, giáo dục quan trọng của Việt Nam. Địa đạo Củ Chi – Xác định được vị trí của Địa đạo Củ Chi trên bản đồ hoặc lược đồ.",
+    "mach_noi_dung": "Nam Bộ",
+    "yccd_nguyen_van": "Nêu được Thành phố Hồ Chí Minh là trung tâm kinh tế, văn hoá, giáo dục quan trọng của Việt Nam có sử dụng tư liệu lịch sử và địa lí. Địa đạo Củ Chi – Xác định được vị trí của Địa đạo Củ Chi trên bản đồ hoặc lược đồ.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 17,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 13, tr.6)",
+    "needsReview": false
   },
   {
     "id": "YCCD-297",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Mô tả được một số công trình tiêu biểu trong Địa đạo Củ Chi, có sử dụng tranh ảnh, tài liệu lịch sử.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 17,
@@ -4451,14 +4361,14 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-298",
     "mon": "Lịch sử và Địa lí",
     "lop": 4,
-    "mach_noi_dung": "Tây Nguyên.",
+    "mach_noi_dung": "Nam Bộ",
     "yccd_nguyen_van": "Sưu tầm và kể lại được một số câu chuyện lịch sử về đào hầm ở Củ Chi, chống Mỹ ở Địa đạo Củ Chi.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 17,
@@ -4466,8 +4376,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-299",
@@ -4481,8 +4391,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-300",
@@ -4496,8 +4406,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-301",
@@ -4511,8 +4421,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-302",
@@ -4526,8 +4436,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-303",
@@ -4541,8 +4451,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-304",
@@ -4556,8 +4466,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-305",
@@ -4571,8 +4481,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-306",
@@ -4586,8 +4496,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-307",
@@ -4601,8 +4511,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-308",
@@ -4616,8 +4526,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-309",
@@ -4631,23 +4541,23 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-310",
     "mon": "Lịch sử và Địa lí",
     "lop": 5,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Nhận xét được sự gia tăng dân số ở Việt Nam và một số hậu quả do gia tăng dân số nhanh và phân bố dân cư chưa hợp lí ở Việt Nam, có sử dụng tranh ảnh, biểu đồ hoặc bảng số liệu.",
+    "yccd_nguyen_van": "Nhận xét được sự gia tăng dân số ở Việt Nam; nêu được một số tác động của gia tăng dân số đến phát triển kinh tế - xã hội ở Việt Nam.",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 18,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 14, tr.6)",
+    "needsReview": false
   },
   {
     "id": "YCCD-311",
@@ -4661,8 +4571,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-312",
@@ -4676,8 +4586,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-313",
@@ -4691,8 +4601,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-314",
@@ -4706,8 +4616,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-315",
@@ -4721,8 +4631,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-316",
@@ -4736,23 +4646,23 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-317",
     "mon": "Lịch sử và Địa lí",
     "lop": 5,
     "mach_noi_dung": "Chung",
-    "yccd_nguyen_van": "Kể được tên và vẽ được đường thời gian thể hiện một số cuộc khởi nghĩa tiêu biểu trong thời kì Bắc thuộc (ví dụ: 179 TCN, 40, 248, 542, 938,...).",
+    "yccd_nguyen_van": "Kể được tên và vẽ được đường thời gian thể hiện một số cuộc đấu tranh tiêu biểu trong thời kì Bắc thuộc (ví dụ: 179 TCN, 40, 248, 542, 938,...).",
     "file_nguon": "6-ctlich-su-va-dia-li-th.pdf",
     "trang": 19,
     "link": "https://thcslamsonq6.hcm.edu.vn/hoat-dong-chuyen-mon/chuong-trinh-giao-duc-pho-thong-mon-lich-su-va-dia-li-cap-tieu-hoc-ban-hanh-kem/ctmb/30978/387332",
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "TT17/2025 (Phụ lục I, mục 15, tr.6)",
+    "needsReview": false
   },
   {
     "id": "YCCD-318",
@@ -4766,8 +4676,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-319",
@@ -4781,8 +4691,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-320",
@@ -4796,8 +4706,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-321",
@@ -4811,8 +4721,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-322",
@@ -4826,8 +4736,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-323",
@@ -4841,8 +4751,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-324",
@@ -4856,8 +4766,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-325",
@@ -4871,8 +4781,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-326",
@@ -4886,8 +4796,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-327",
@@ -4901,8 +4811,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-328",
@@ -4916,8 +4826,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-329",
@@ -4931,8 +4841,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-330",
@@ -4946,8 +4856,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-331",
@@ -4961,8 +4871,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-332",
@@ -4976,8 +4886,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-333",
@@ -4991,8 +4901,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-334",
@@ -5006,8 +4916,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-335",
@@ -5021,8 +4931,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-336",
@@ -5036,8 +4946,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-337",
@@ -5051,8 +4961,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-338",
@@ -5066,8 +4976,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-339",
@@ -5081,8 +4991,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-340",
@@ -5096,8 +5006,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-341",
@@ -5111,8 +5021,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-342",
@@ -5126,8 +5036,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-343",
@@ -5141,8 +5051,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-344",
@@ -5156,8 +5066,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-345",
@@ -5171,8 +5081,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-346",
@@ -5186,8 +5096,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-347",
@@ -5201,8 +5111,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-348",
@@ -5216,8 +5126,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-349",
@@ -5231,8 +5141,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-350",
@@ -5246,8 +5156,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-351",
@@ -5261,8 +5171,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-352",
@@ -5276,8 +5186,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-353",
@@ -5291,8 +5201,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-354",
@@ -5306,8 +5216,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-355",
@@ -5321,8 +5231,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-356",
@@ -5336,8 +5246,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-357",
@@ -5351,8 +5261,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-358",
@@ -5366,8 +5276,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-359",
@@ -5381,8 +5291,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-360",
@@ -5396,8 +5306,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-361",
@@ -5411,8 +5321,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-362",
@@ -5426,8 +5336,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-363",
@@ -5441,8 +5351,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-364",
@@ -5456,8 +5366,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-365",
@@ -5471,8 +5381,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-366",
@@ -5486,8 +5396,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-367",
@@ -5501,8 +5411,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-368",
@@ -5516,8 +5426,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-369",
@@ -5531,8 +5441,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-370",
@@ -5546,8 +5456,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-371",
@@ -5561,8 +5471,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-372",
@@ -5576,8 +5486,8 @@
     "nhan": "[XÁC MINH]",
     "subject": "Lịch sử và Địa lí",
     "part": "",
-    "sua_doi": "cần đối chiếu Thông tư 17/2025",
-    "needsReview": true
+    "sua_doi": "",
+    "needsReview": false
   },
   {
     "id": "YCCD-373",

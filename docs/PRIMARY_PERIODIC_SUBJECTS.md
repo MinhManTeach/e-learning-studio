@@ -1,6 +1,6 @@
 # Mở rộng các môn kiểm tra định kỳ tiểu học
 
-> Cập nhật tiếp: đã nạp 483 YCCĐ và ánh xạ bài học. Xem [báo cáo nạp nguyên văn](VERBATIM_YCCD_IMPORT.md). Các đoạn mô tả trạng thái “chưa nạp” bên dưới là trạng thái ban đầu của PR, được thay bởi báo cáo cập nhật này.
+> Cập nhật tiếp: đã nạp 477 YCCĐ sau sửa TT17/2025 và ánh xạ bài học. Xem [báo cáo nạp nguyên văn](VERBATIM_YCCD_IMPORT.md). Các đoạn mô tả trạng thái “chưa nạp” bên dưới là trạng thái ban đầu của PR, được thay bởi báo cáo cập nhật này.
 
 ## Bảng môn theo lớp và kỳ đã cài
 

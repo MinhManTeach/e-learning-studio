@@ -70,7 +70,11 @@ export function OutcomePicker({
                   <a href={o.link} target="_blank" rel="noreferrer">
                     {o.file_nguon}, tr. {o.trang}
                   </a>
-                  {o.needsReview ? " · " + (o.sua_doi || "cần đối chiếu") : ""}
+                  {o.needsReview
+                    ? " · " + (o.sua_doi || "cần đối chiếu")
+                    : o.sua_doi
+                      ? " · Sửa theo TT17/2025"
+                      : ""}
                 </small>
               </div>
             ))}

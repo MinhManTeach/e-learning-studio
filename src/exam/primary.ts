@@ -1,3 +1,4 @@
+import { historyRegionRule } from "../curriculum/regions";
 import type { Cell, Matrix } from "./model";
 export const primarySubjects = [
   "Toán",
@@ -150,5 +151,5 @@ export function subjectInstruction(m: Matrix): string {
       common +
       " Đây là MỘT môn có HAI phần Tin học và Công nghệ. Bám phần ở topic mỗi ô; mỗi prompt bắt đầu bằng [Tin học] hoặc [Công nghệ] tương ứng; đáp án và hướng dẫn chấm ghi đúng phần. Không đánh đồng hai phân môn; nêu điều kiện thiết bị và cách GV kiểm tra nếu có nhiệm vụ thực hành."
     );
-  return common;
+  return common + " " + historyRegionRule(m.subject, m.grade);
 }

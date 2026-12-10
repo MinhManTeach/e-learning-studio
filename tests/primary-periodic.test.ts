@@ -129,7 +129,7 @@ it("requires reading text for Vietnamese and both scripts for English; rejects u
 });
 it("imports only 337 book titles and provenance, preserves review flags and keeps title provenance separate from the verbatim YCCĐ dataset", () => {
   expect(titles).toHaveLength(337);
-  expect(verbatimOutcomes).toHaveLength(483);
+  expect(verbatimOutcomes).toHaveLength(477);
   expect(JSON.stringify(titles)).not.toContain("yccd_tt32_2018");
   expect(titles.every((l) => l.needsReview)).toBe(true);
   for (const subject of primarySubjects.filter((s) => s !== "Toán"))
