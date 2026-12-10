@@ -1,3 +1,4 @@
+import { formatPoints } from "./format";
 import { z } from "zod";
 export const kinds = ["choice", "trueFalse", "short", "essay"] as const;
 export const kindNames = {
@@ -243,15 +244,14 @@ export function matrixRows(m: Matrix): string[][] {
           .filter((c) => c.topic === topic && c.level === l)
           .map(
             (c) =>
-              `${kindNames[c.kind]}: ${c.count} câu (${c.numbers}); ${c.points} điểm`,
+              `${kindNames[c.kind]}: ${c.count} câu (${c.numbers}); ${formatPoints(c.points)} điểm`,
           )
           .join("\n") || "—",
     ),
-    `${m.cells.filter((c) => c.topic === topic).reduce((s, c) => s + c.count, 0)} câu; ${Number(
+    `${m.cells.filter((c) => c.topic === topic).reduce((s, c) => s + c.count, 0)} câu; ${formatPoints(
       m.cells
         .filter((c) => c.topic === topic)
-        .reduce((s, c) => s + c.points, 0)
-        .toFixed(4),
+        .reduce((s, c) => s + c.points, 0),
     )} điểm`,
   ]);
 }

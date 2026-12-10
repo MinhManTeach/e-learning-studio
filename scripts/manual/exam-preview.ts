@@ -6,7 +6,7 @@ import { sampleExam } from "../../tests/fixtures/exam";
 import { examWord, partNames } from "../../src/exam/word";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-const out = resolve("../deliverables");
+const out = resolve(process.env.EXAM_OUTPUT_DIR ?? "../deliverables");
 await mkdir(out, { recursive: true });
 for (const grade of [5, 8])
   for (const part of Object.keys(partNames) as Array<keyof typeof partNames>)

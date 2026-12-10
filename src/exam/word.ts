@@ -1,3 +1,4 @@
+import { formatPoints, formatPointText } from "./format";
 import {
   Document,
   Packer,
@@ -28,7 +29,7 @@ export type WordPart = keyof typeof partNames;
 const line = (s: string, bold = false) =>
   new Paragraph({
     spacing: { after: 100 },
-    children: [new TextRun({ text: s, bold })],
+    children: [new TextRun({ text: formatPointText(s), bold })],
   });
 const lines = (s: string) => s.split(/\r?\n/).map((t) => line(t));
 function table(rows: string[][], widths: number[]) {
@@ -111,7 +112,7 @@ export async function examWord(
               String(q.id),
               `${m.cells.find((c) => c.id === q.cellId)?.topic}\n${levelNames[q.level]}`,
               q.requirement,
-              `${kindNames[q.kind]}\n${q.points} điểm`,
+              `${kindNames[q.kind]}\n${formatPoints(q.points)} điểm`,
             ]),
           ],
           [600, 2400, 4200, 1600],
@@ -148,10 +149,16 @@ export async function examWord(
           writingStarted = true;
         }
         children.push(
-          line(
-            `Câu ${q.id}. (${Number(q.points.toFixed(4))} điểm) ${q.prompt}`,
-            true,
-          ),
+          new Paragraph({
+            spacing: { after: 100 },
+            children: [
+              new TextRun({
+                text: `Câu ${q.id}. (${formatPoints(q.points)} điểm) `,
+                bold: true,
+              }),
+              new TextRun({ text: formatPointText(q.prompt), bold: false }),
+            ],
+          }),
           ...q.options.map((o, i) =>
             line(`${q.kind === "choice" ? "ABCD"[i] : "abcd"[i]}) ${o}`),
           ),
@@ -182,7 +189,7 @@ export async function examWord(
       );
       for (const q of a.questions)
         children.push(
-          line(`Câu ${q.id}. ${q.points} điểm`, true),
+          line(`Câu ${q.id}. ${formatPoints(q.points)} điểm`, true),
           ...lines(`Đáp án: ${q.answer}`),
           ...lines(q.rubric),
         );

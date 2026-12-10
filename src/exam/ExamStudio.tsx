@@ -1,3 +1,5 @@
+import { formatPoints, formatPointText } from "./format";
+import { PointInput } from "./PointInput";
 import { useEffect, useState } from "react";
 import { AccountBar } from "../account/AccountBar";
 import {
@@ -477,20 +479,14 @@ export function ExamStudio() {
                           />
                         </td>
                         <td>
-                          <input
-                            aria-label={`Điểm ô ${i + 1}`}
-                            type="number"
-                            min="0.01"
-                            max="10"
-                            step="0.25"
+                          <PointInput
+                            label={`Điểm ô ${i + 1}`}
                             value={c.points}
-                            onChange={(e) =>
+                            onChange={(value) =>
                               change({
                                 ...m,
                                 cells: m.cells.map((v, j) =>
-                                  j === i
-                                    ? { ...v, points: number(e.target.value) }
-                                    : v,
+                                  j === i ? { ...v, points: value } : v,
                                 ),
                               })
                             }
@@ -537,12 +533,12 @@ export function ExamStudio() {
               <div className="exam-totals">
                 <strong>
                   Tổng {m.cells.reduce((s, c) => s + c.count, 0)} câu ·{" "}
-                  {Number(m.cells.reduce((s, c) => s + c.points, 0).toFixed(4))}
+                  {formatPoints(m.cells.reduce((s, c) => s + c.points, 0))}
                   /10 điểm
                 </strong>
                 {summaries(m).map((s) => (
                   <span key={s.level}>
-                    {levelNames[s.level]}: {Number((s.points * 10).toFixed(2))}%
+                    {levelNames[s.level]}: {formatPoints(s.points * 10)}%
                   </span>
                 ))}
               </div>
@@ -615,12 +611,12 @@ export function ExamStudio() {
                 <article className="exam-question" key={q.id}>
                   <h3>
                     Câu {q.id} · {kindNames[q.kind]} · {levelNames[q.level]} ·{" "}
-                    {Number(q.points.toFixed(4))} điểm
+                    {formatPoints(q.points)} điểm
                   </h3>
                   <label>
                     Yêu cầu cần đạt
                     <textarea
-                      value={q.requirement}
+                      value={formatPointText(q.requirement)}
                       onChange={(e) =>
                         updateQuestion(i, "requirement", e.target.value)
                       }
@@ -630,7 +626,7 @@ export function ExamStudio() {
                     Nội dung câu hỏi
                     <textarea
                       rows={3}
-                      value={q.prompt}
+                      value={formatPointText(q.prompt)}
                       onChange={(e) =>
                         updateQuestion(i, "prompt", e.target.value)
                       }
@@ -664,14 +660,14 @@ export function ExamStudio() {
                       Đáp án
                       {q.kind === "choice" || q.kind === "trueFalse" ? (
                         <input
-                          value={q.answer}
+                          value={formatPointText(q.answer)}
                           onChange={(e) =>
                             updateQuestion(i, "answer", e.target.value)
                           }
                         />
                       ) : (
                         <textarea
-                          value={q.answer}
+                          value={formatPointText(q.answer)}
                           onChange={(e) =>
                             updateQuestion(i, "answer", e.target.value)
                           }
@@ -682,7 +678,7 @@ export function ExamStudio() {
                       Hướng dẫn chấm
                       <textarea
                         rows={3}
-                        value={q.rubric}
+                        value={formatPointText(q.rubric)}
                         onChange={(e) =>
                           updateQuestion(i, "rubric", e.target.value)
                         }
