@@ -5,6 +5,10 @@
       {
         "label": "Bài giảng e-learning",
         "href": "/giao-vien"
+      },
+      {
+        "label": "Phiếu học tập Word",
+        "href": "/giao-vien#phieu-hoc-tap"
       }
     ]
   },
@@ -14,6 +18,10 @@
       {
         "label": "Ma trận và đề kiểm tra",
         "href": "/giao-vien#soan-de"
+      },
+      {
+        "label": "Nhận xét học sinh",
+        "href": "/giao-vien#nhan-xet"
       }
     ]
   },

@@ -1,3 +1,4 @@
+import { openWorksheet } from "../teacher/bridge";
 import { CurriculumDialog } from "../curriculum/CurriculumDialog";
 import { useEffect, useReducer, useRef, useState } from "react";
 import {
@@ -194,6 +195,21 @@ export function Editor({
           {!preview && (
             <button onClick={() => setShowCurriculum(true)}>
               Yêu cầu cần đạt
+            </button>
+          )}
+          {!preview && (
+            <button
+              onClick={() => {
+                try {
+                  openWorksheet(state.project);
+                } catch {
+                  alert(
+                    "Chọn môn, lớp, tên bài và YCCĐ trước khi mở phiếu học tập.",
+                  );
+                }
+              }}
+            >
+              Phiếu học tập
             </button>
           )}
           {!preview && <BackupButton project={state.project} />}
